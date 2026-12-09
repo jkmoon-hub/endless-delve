@@ -1,0 +1,1 @@
+{ "about": "바이옴 전용 타일 시트 목록. art/tiles/tiles-<id>.png 를 놓고 여기에 id를 더하면 그 바이옴은 물들인 촛농 시트 대신 전용 시트를 쓴다.", "sheets": ["bi_wax"] }
