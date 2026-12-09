@@ -1,0 +1,2805 @@
+{
+  "version": 1,
+  "about": "아이템 = 바탕 1 + 접두 0~2 + 접미 0~1 + 희귀도 + (전설이면) 전설 효과 1. 접두·접미의 val 은 등급(tier 1~5)에 따라 min~max 사이에서 뽑는다. 피해를 주는 아이템 효과는 모두 그 캐릭터의 매개(방패/저주/칼)로 번역한다.",
+  "slots": {
+    "head": "머리",
+    "body": "몸",
+    "feet": "발",
+    "hands": "손",
+    "ring": "반지(2칸)",
+    "neck": "목",
+    "belt": "허리",
+    "back": "등",
+    "charm": "부적(2칸)",
+    "class": "전용 장비"
+  },
+  "rarities": [
+    {
+      "id": "r_common",
+      "name": "흔함",
+      "color": "#b8b8b8",
+      "prefix": 0,
+      "suffix": 0,
+      "legend": 0,
+      "tier": [
+        1,
+        2
+      ],
+      "weight": 60
+    },
+    {
+      "id": "r_fine",
+      "name": "쓸 만함",
+      "color": "#5fbf6a",
+      "prefix": 1,
+      "suffix": 0,
+      "legend": 0,
+      "tier": [
+        1,
+        3
+      ],
+      "weight": 25,
+      "note": "접두나 접미 중 하나"
+    },
+    {
+      "id": "r_rare",
+      "name": "귀함",
+      "color": "#4f8fe0",
+      "prefix": 1,
+      "suffix": 1,
+      "legend": 0,
+      "tier": [
+        2,
+        4
+      ],
+      "weight": 11
+    },
+    {
+      "id": "r_odd",
+      "name": "기묘함",
+      "color": "#b266e0",
+      "prefix": 2,
+      "suffix": 1,
+      "legend": 0,
+      "tier": [
+        3,
+        5
+      ],
+      "weight": 3.4,
+      "note": "접두 둘이 서로 반대 뜻이면 다시 뽑는다"
+    },
+    {
+      "id": "r_legend",
+      "name": "전설",
+      "color": "#f0a030",
+      "prefix": 1,
+      "suffix": 1,
+      "legend": 1,
+      "tier": [
+        3,
+        5
+      ],
+      "weight": 0.6,
+      "note": "전설 효과 1개. 한 캐릭터가 동시에 낄 수 있는 전설은 3개"
+    }
+  ],
+  "bases": [
+    {
+      "id": "b_pothelm",
+      "name": "냄비 투구",
+      "tags": [
+        "metal"
+      ],
+      "who": "all",
+      "slot": "head",
+      "params": {
+        "armor": {
+          "min": 4,
+          "max": 12
+        }
+      },
+      "desc": "머리에 쓴 냄비. 맞으면 땡 소리가 난다."
+    },
+    {
+      "id": "b_candlecrown",
+      "name": "촛불 왕관",
+      "tags": [
+        "fire",
+        "light"
+      ],
+      "who": "all",
+      "slot": "head",
+      "params": {
+        "sight": {
+          "min": 40,
+          "max": 120
+        }
+      },
+      "desc": "머리 위 촛불이 주변을 밝힌다."
+    },
+    {
+      "id": "b_funnelhat",
+      "name": "깔때기 모자",
+      "tags": [
+        "metal"
+      ],
+      "who": "all",
+      "slot": "head",
+      "params": {
+        "cdr": {
+          "min": 0.03,
+          "max": 0.1
+        }
+      },
+      "desc": "생각이 한곳으로 모인다. 기다리는 시간이 줄어든다."
+    },
+    {
+      "id": "b_mask",
+      "name": "웃는 가면",
+      "tags": [
+        "shadow"
+      ],
+      "who": "all",
+      "slot": "head",
+      "params": {
+        "statusDur": {
+          "min": 0.08,
+          "max": 0.2
+        }
+      },
+      "desc": "내가 건 상태 이상이 오래간다."
+    },
+    {
+      "id": "b_ragmail",
+      "name": "누더기 갑옷",
+      "tags": [
+        "sticky"
+      ],
+      "who": "all",
+      "slot": "body",
+      "params": {
+        "hp": {
+          "min": 15,
+          "max": 50
+        }
+      },
+      "desc": "기운 자국투성이. 생각보다 튼튼하다."
+    },
+    {
+      "id": "b_papermail",
+      "name": "종이 갑옷",
+      "tags": [
+        "wind"
+      ],
+      "who": "all",
+      "slot": "body",
+      "params": {
+        "speed": {
+          "min": 0.05,
+          "max": 0.12
+        },
+        "fireWeak": 0.3
+      },
+      "desc": "가볍다. 불에는 약하다."
+    },
+    {
+      "id": "b_logvest",
+      "name": "통나무 조끼",
+      "tags": [
+        "stone"
+      ],
+      "who": "all",
+      "slot": "body",
+      "params": {
+        "armor": {
+          "min": 8,
+          "max": 20
+        },
+        "speed": -0.05
+      },
+      "desc": "무겁고 든든하다."
+    },
+    {
+      "id": "b_mirrorcape",
+      "name": "거울 망토",
+      "tags": [
+        "glass",
+        "light"
+      ],
+      "who": "all",
+      "slot": "body",
+      "params": {
+        "reflectChance": {
+          "min": 0.05,
+          "max": 0.15
+        }
+      },
+      "desc": "등 뒤로 날아온 탄환을 가끔 튕겨 낸다."
+    },
+    {
+      "id": "b_studboots",
+      "name": "징 박힌 장화",
+      "tags": [
+        "metal",
+        "thorn"
+      ],
+      "who": "all",
+      "slot": "feet",
+      "params": {
+        "knockResist": {
+          "min": 0.2,
+          "max": 0.5
+        }
+      },
+      "desc": "잘 안 밀린다. 얼음판에서도 덜 미끄러진다."
+    },
+    {
+      "id": "b_cottonshoes",
+      "name": "솜 신발",
+      "tags": [
+        "dream"
+      ],
+      "who": "all",
+      "slot": "feet",
+      "params": {
+        "quiet": {
+          "min": 0.3,
+          "max": 0.7
+        }
+      },
+      "desc": "발소리가 작다. 적이 늦게 알아챈다."
+    },
+    {
+      "id": "b_springshoes",
+      "name": "용수철 신발",
+      "tags": [
+        "metal",
+        "wind"
+      ],
+      "who": "all",
+      "slot": "feet",
+      "params": {
+        "dodgeDist": {
+          "min": 0.15,
+          "max": 0.4
+        }
+      },
+      "desc": "구르기가 멀리 나간다."
+    },
+    {
+      "id": "b_anchorboots",
+      "name": "닻 장화",
+      "tags": [
+        "metal",
+        "water"
+      ],
+      "who": "all",
+      "slot": "feet",
+      "params": {
+        "knockResist": 1,
+        "speed": -0.12
+      },
+      "desc": "절대 안 밀린다. 대신 느리다."
+    },
+    {
+      "id": "b_mittens",
+      "name": "벙어리장갑",
+      "tags": [
+        "ice"
+      ],
+      "who": "all",
+      "slot": "hands",
+      "params": {
+        "chargeSpeed": {
+          "min": 0.1,
+          "max": 0.3
+        }
+      },
+      "desc": "모으는 속도가 빨라진다."
+    },
+    {
+      "id": "b_tongs",
+      "name": "집게 장갑",
+      "tags": [
+        "metal"
+      ],
+      "who": "all",
+      "slot": "hands",
+      "params": {
+        "pickup": {
+          "min": 40,
+          "max": 120
+        }
+      },
+      "desc": "멀리 있는 금화와 보물이 끌려온다."
+    },
+    {
+      "id": "b_ironwrap",
+      "name": "쇠 손싸개",
+      "tags": [
+        "metal"
+      ],
+      "who": "all",
+      "slot": "hands",
+      "params": {
+        "power": {
+          "min": 0.04,
+          "max": 0.12
+        }
+      },
+      "desc": "기본 힘이 오른다."
+    },
+    {
+      "id": "b_copperring",
+      "name": "구리 반지",
+      "tags": [
+        "shock",
+        "metal"
+      ],
+      "who": "all",
+      "slot": "ring",
+      "params": {
+        "tagPower": {
+          "min": 0.06,
+          "max": 0.15
+        }
+      },
+      "desc": "태그 반응이 세진다."
+    },
+    {
+      "id": "b_bonering",
+      "name": "뼈 반지",
+      "tags": [
+        "bone"
+      ],
+      "who": "all",
+      "slot": "ring",
+      "params": {
+        "summonPower": {
+          "min": 0.1,
+          "max": 0.25
+        }
+      },
+      "desc": "불러낸 것들이 세진다."
+    },
+    {
+      "id": "b_knotring",
+      "name": "매듭 반지",
+      "tags": [
+        "sticky"
+      ],
+      "who": "all",
+      "slot": "ring",
+      "params": {
+        "dur": {
+          "min": 0.06,
+          "max": 0.15
+        }
+      },
+      "desc": "장판과 설치물이 오래 남는다."
+    },
+    {
+      "id": "b_bellneck",
+      "name": "방울 목걸이",
+      "tags": [
+        "echo"
+      ],
+      "who": "all",
+      "slot": "neck",
+      "params": {
+        "area": {
+          "min": 0.05,
+          "max": 0.15
+        }
+      },
+      "desc": "범위가 조금 넓어진다. 걸을 때 딸랑거린다."
+    },
+    {
+      "id": "b_toothneck",
+      "name": "이빨 목걸이",
+      "tags": [
+        "bone",
+        "blood"
+      ],
+      "who": "all",
+      "slot": "neck",
+      "params": {
+        "killHeal": {
+          "min": 0.002,
+          "max": 0.006
+        }
+      },
+      "desc": "적을 잡을 때마다 아주 조금 회복한다."
+    },
+    {
+      "id": "b_keyneck",
+      "name": "열쇠 목걸이",
+      "tags": [
+        "gold",
+        "metal"
+      ],
+      "who": "all",
+      "slot": "neck",
+      "params": {
+        "freeKey": 1,
+        "luck": {
+          "min": 0.03,
+          "max": 0.1
+        }
+      },
+      "desc": "층마다 잠긴 상자 하나를 그냥 연다."
+    },
+    {
+      "id": "b_pouchbelt",
+      "name": "주머니 허리띠",
+      "tags": [
+        "gold"
+      ],
+      "who": "all",
+      "slot": "belt",
+      "params": {
+        "gold": {
+          "min": 0.1,
+          "max": 0.3
+        }
+      },
+      "desc": "금화를 더 많이 줍는다."
+    },
+    {
+      "id": "b_chainbelt",
+      "name": "사슬 허리띠",
+      "tags": [
+        "metal"
+      ],
+      "who": "all",
+      "slot": "belt",
+      "params": {
+        "pull": {
+          "min": 0.1,
+          "max": 0.3
+        },
+        "push": {
+          "min": 0.1,
+          "max": 0.3
+        }
+      },
+      "desc": "밀고 당기는 힘이 세진다."
+    },
+    {
+      "id": "b_jarpack",
+      "name": "등짐 항아리",
+      "tags": [
+        "water"
+      ],
+      "who": "all",
+      "slot": "back",
+      "params": {
+        "bottle": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      "desc": "태그 병을 더 들고 다닌다."
+    },
+    {
+      "id": "b_banner",
+      "name": "해진 깃발",
+      "tags": [
+        "wind"
+      ],
+      "who": "all",
+      "slot": "back",
+      "params": {
+        "aura": {
+          "min": 0.05,
+          "max": 0.12
+        }
+      },
+      "desc": "가만히 서 있으면 주변에 내 편 오라가 깔린다."
+    },
+    {
+      "id": "b_birdcage",
+      "name": "빈 새장",
+      "tags": [
+        "dream"
+      ],
+      "who": "all",
+      "slot": "back",
+      "params": {
+        "petSlot": 1
+      },
+      "desc": "알에서 나온 동료를 하나 더 데리고 다닌다."
+    },
+    {
+      "id": "b_dryfrog",
+      "name": "마른 개구리",
+      "tags": [
+        "poison"
+      ],
+      "who": "all",
+      "slot": "charm",
+      "params": {
+        "dotResist": {
+          "min": 0.15,
+          "max": 0.4
+        }
+      },
+      "desc": "내가 받는 지속 피해가 줄어든다."
+    },
+    {
+      "id": "b_sandshard",
+      "name": "모래시계 조각",
+      "tags": [
+        "time"
+      ],
+      "who": "all",
+      "slot": "charm",
+      "params": {
+        "firstCd": {
+          "min": 0.2,
+          "max": 0.5
+        }
+      },
+      "desc": "방에 들어선 뒤 첫 스킬의 기다리는 시간이 짧다."
+    },
+    {
+      "id": "b_onecoin",
+      "name": "동전 한 닢",
+      "tags": [
+        "gold"
+      ],
+      "who": "all",
+      "slot": "charm",
+      "params": {
+        "luck": {
+          "min": 0.05,
+          "max": 0.15
+        }
+      },
+      "desc": "좋은 것이 조금 더 잘 나온다."
+    },
+    {
+      "id": "b_saltbag",
+      "name": "소금 주머니",
+      "tags": [
+        "salt"
+      ],
+      "who": "all",
+      "slot": "charm",
+      "params": {
+        "cleanse": {
+          "min": 6,
+          "max": 12
+        }
+      },
+      "desc": "몇 초마다 내 몸의 나쁜 상태 하나가 풀린다."
+    },
+    {
+      "id": "b_rim",
+      "name": "방패 테두리",
+      "tags": [
+        "shield",
+        "metal"
+      ],
+      "who": "shield",
+      "slot": "class",
+      "params": {
+        "impact": {
+          "min": 0.06,
+          "max": 0.18
+        }
+      },
+      "desc": "방패 가장자리에 두른 쇠. 부딪히는 힘이 오른다."
+    },
+    {
+      "id": "b_strap",
+      "name": "방패 손잡이 끈",
+      "tags": [
+        "shield"
+      ],
+      "who": "shield",
+      "slot": "class",
+      "params": {
+        "throwSpeed": {
+          "min": 0.1,
+          "max": 0.3
+        },
+        "returnSpeed": {
+          "min": 0.1,
+          "max": 0.3
+        }
+      },
+      "desc": "던지고 받는 것이 빨라진다."
+    },
+    {
+      "id": "b_crest",
+      "name": "방패 문장",
+      "tags": [
+        "shield",
+        "light"
+      ],
+      "who": "shield",
+      "slot": "class",
+      "params": {
+        "blockArc": {
+          "min": 10,
+          "max": 40
+        }
+      },
+      "desc": "막을 수 있는 각도가 넓어진다."
+    },
+    {
+      "id": "b_boss",
+      "name": "방패 배꼽 돌기",
+      "tags": [
+        "shield",
+        "thorn"
+      ],
+      "who": "shield",
+      "slot": "class",
+      "params": {
+        "push": {
+          "min": 0.1,
+          "max": 0.3
+        }
+      },
+      "desc": "방패 한가운데 돌기. 더 멀리 민다."
+    },
+    {
+      "id": "b_doll",
+      "name": "헝겊 인형",
+      "tags": [
+        "curse"
+      ],
+      "who": "hex",
+      "slot": "class",
+      "params": {
+        "stackCap": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      "desc": "저주 겹 상한이 오른다."
+    },
+    {
+      "id": "b_scroll",
+      "name": "얼룩진 두루마리",
+      "tags": [
+        "curse",
+        "time"
+      ],
+      "who": "hex",
+      "slot": "class",
+      "params": {
+        "curseDur": {
+          "min": 0.1,
+          "max": 0.25
+        }
+      },
+      "desc": "저주가 오래간다."
+    },
+    {
+      "id": "b_blackcandle",
+      "name": "검은 양초",
+      "tags": [
+        "curse",
+        "fire"
+      ],
+      "who": "hex",
+      "slot": "class",
+      "params": {
+        "tickPower": {
+          "min": 0.06,
+          "max": 0.18
+        }
+      },
+      "desc": "저주 틱이 세진다."
+    },
+    {
+      "id": "b_needle",
+      "name": "굽은 바늘",
+      "tags": [
+        "curse",
+        "blood"
+      ],
+      "who": "hex",
+      "slot": "class",
+      "params": {
+        "spreadRange": {
+          "min": 20,
+          "max": 60
+        }
+      },
+      "desc": "저주가 더 멀리 옮는다."
+    },
+    {
+      "id": "b_hiltcord",
+      "name": "칼자루 끈",
+      "tags": [
+        "blade"
+      ],
+      "who": "dual",
+      "slot": "class",
+      "params": {
+        "beatKeep": {
+          "min": 0.3,
+          "max": 0.8
+        }
+      },
+      "desc": "박자가 끊기기까지의 시간이 늘어난다."
+    },
+    {
+      "id": "b_whetstone",
+      "name": "숫돌",
+      "tags": [
+        "blade",
+        "stone"
+      ],
+      "who": "dual",
+      "slot": "class",
+      "params": {
+        "cut": {
+          "min": 0.06,
+          "max": 0.18
+        }
+      },
+      "desc": "베는 힘이 오른다."
+    },
+    {
+      "id": "b_sheath",
+      "name": "짝짝이 칼집",
+      "tags": [
+        "blade"
+      ],
+      "who": "dual",
+      "slot": "class",
+      "params": {
+        "firstCut": {
+          "min": 0.3,
+          "max": 0.8
+        }
+      },
+      "desc": "방에 들어선 뒤 첫 왼칼·첫 오른칼이 세다."
+    },
+    {
+      "id": "b_tuningfork",
+      "name": "소리굽쇠",
+      "tags": [
+        "blade",
+        "echo"
+      ],
+      "who": "dual",
+      "slot": "class",
+      "params": {
+        "beatWindow": {
+          "min": 0.02,
+          "max": 0.05
+        }
+      },
+      "desc": "박자를 맞출 수 있는 틈이 넉넉해진다."
+    }
+  ],
+  "prefixes": [
+    {
+      "id": "p_lit",
+      "name": "불붙은",
+      "tags": [
+        "fire"
+      ],
+      "params": {
+        "val": {
+          "min": 0.1,
+          "max": 0.3
+        }
+      },
+      "desc": "공격에 가끔 화염 태그가 붙는다. 붙는 확률 chance."
+    },
+    {
+      "id": "p_frosty",
+      "name": "서리 낀",
+      "tags": [
+        "ice"
+      ],
+      "params": {
+        "val": {
+          "min": 0.1,
+          "max": 0.3
+        }
+      },
+      "desc": "공격에 가끔 얼음 태그가 붙는다."
+    },
+    {
+      "id": "p_zappy",
+      "name": "찌릿한",
+      "tags": [
+        "shock"
+      ],
+      "params": {
+        "val": {
+          "min": 0.1,
+          "max": 0.3
+        }
+      },
+      "desc": "공격에 가끔 번개 태그가 붙는다."
+    },
+    {
+      "id": "p_gooey",
+      "name": "끈적한",
+      "tags": [
+        "sticky"
+      ],
+      "params": {
+        "val": {
+          "min": 0.5,
+          "max": 1.5
+        }
+      },
+      "desc": "밀치거나 끈 적이 잠깐 끈끈이에 걸린다."
+    },
+    {
+      "id": "p_rusty",
+      "name": "녹슨",
+      "tags": [
+        "rust"
+      ],
+      "params": {
+        "val": {
+          "min": 0.03,
+          "max": 0.08
+        }
+      },
+      "desc": "맞힌 적의 방어를 조금씩 갉아먹는다."
+    },
+    {
+      "id": "p_gilded",
+      "name": "금빛",
+      "tags": [
+        "gold"
+      ],
+      "params": {
+        "val": {
+          "min": 0.1,
+          "max": 0.3
+        }
+      },
+      "desc": "금화를 더 준다. 금화가 많을수록 힘이 아주 조금 오른다."
+    },
+    {
+      "id": "p_hollow",
+      "name": "속 빈",
+      "tags": [
+        "echo"
+      ],
+      "params": {
+        "val": {
+          "min": 0.05,
+          "max": 0.15
+        }
+      },
+      "desc": "효과가 가끔 메아리로 한 번 더 울린다."
+    },
+    {
+      "id": "p_heavy",
+      "name": "무거운",
+      "tags": [
+        "stone"
+      ],
+      "params": {
+        "val": {
+          "min": 0.08,
+          "max": 0.2
+        }
+      },
+      "desc": "힘이 오르고 이동이 조금 느려진다."
+    },
+    {
+      "id": "p_feather",
+      "name": "깃털 같은",
+      "tags": [
+        "wind"
+      ],
+      "params": {
+        "val": {
+          "min": 0.06,
+          "max": 0.15
+        }
+      },
+      "desc": "이동이 빨라지고 밀려나는 거리가 늘어난다."
+    },
+    {
+      "id": "p_hungry",
+      "name": "굶주린",
+      "tags": [
+        "blood"
+      ],
+      "params": {
+        "val": {
+          "min": 0.1,
+          "max": 0.3
+        }
+      },
+      "desc": "적을 잡으면 3초 동안 힘이 오른다."
+    },
+    {
+      "id": "p_chatty",
+      "name": "수다스러운",
+      "tags": [
+        "echo"
+      ],
+      "params": {
+        "val": {
+          "min": 0.1,
+          "max": 0.3
+        }
+      },
+      "desc": "스킬 이름을 외친다. 외친 뒤 2초 동안 주변 적이 느려진다."
+    },
+    {
+      "id": "p_timid",
+      "name": "겁 많은",
+      "tags": [
+        "dream"
+      ],
+      "params": {
+        "val": {
+          "min": 0.1,
+          "max": 0.25
+        }
+      },
+      "desc": "체력이 가득일 때 받는 피해가 줄어든다."
+    },
+    {
+      "id": "p_flipped",
+      "name": "뒤집힌",
+      "tags": [
+        "transform"
+      ],
+      "params": {
+        "val": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "desc": "이 아이템의 손해와 이득 수치가 서로 바뀐다."
+    },
+    {
+      "id": "p_twin",
+      "name": "쌍둥이",
+      "tags": [
+        "form"
+      ],
+      "params": {
+        "val": {
+          "min": 0.5,
+          "max": 0.5
+        }
+      },
+      "desc": "바탕 수치는 절반, 대신 같은 효과가 두 번 적용된다."
+    },
+    {
+      "id": "p_cracked",
+      "name": "금 간",
+      "tags": [
+        "glass"
+      ],
+      "params": {
+        "val": {
+          "min": 0.25,
+          "max": 0.5
+        }
+      },
+      "desc": "수치가 크게 오르지만 맞을 때마다 10%씩 깎인다. 층이 바뀌면 원래대로."
+    },
+    {
+      "id": "p_damp",
+      "name": "축축한",
+      "tags": [
+        "water"
+      ],
+      "params": {
+        "val": {
+          "min": 0.1,
+          "max": 0.3
+        }
+      },
+      "desc": "공격에 가끔 물 태그가 붙는다. 불에 덜 탄다."
+    },
+    {
+      "id": "p_thorny",
+      "name": "가시 돋친",
+      "tags": [
+        "thorn"
+      ],
+      "params": {
+        "val": {
+          "min": 0.1,
+          "max": 0.3
+        }
+      },
+      "desc": "나를 때린 적이 다친다(캐릭터 매개로 번역)."
+    },
+    {
+      "id": "p_sleepy",
+      "name": "졸린",
+      "tags": [
+        "dream"
+      ],
+      "params": {
+        "val": {
+          "min": 0.2,
+          "max": 0.4
+        }
+      },
+      "desc": "기다리는 시간이 길어지고 그만큼 한 방이 세진다."
+    },
+    {
+      "id": "p_hasty",
+      "name": "성급한",
+      "tags": [
+        "time"
+      ],
+      "params": {
+        "val": {
+          "min": 0.15,
+          "max": 0.3
+        }
+      },
+      "desc": "기다리는 시간이 줄고 한 방이 약해진다."
+    },
+    {
+      "id": "p_lazy",
+      "name": "느긋한",
+      "tags": [
+        "time"
+      ],
+      "params": {
+        "val": {
+          "min": 0.2,
+          "max": 0.5
+        }
+      },
+      "desc": "2초 넘게 아무 스킬도 안 쓰면 다음 스킬이 세다."
+    },
+    {
+      "id": "p_greedy",
+      "name": "욕심 많은",
+      "tags": [
+        "gold"
+      ],
+      "params": {
+        "val": {
+          "min": 0.1,
+          "max": 0.25
+        }
+      },
+      "desc": "금화를 주울 때마다 2초 동안 빨라진다."
+    },
+    {
+      "id": "p_honest",
+      "name": "정직한",
+      "tags": [
+        "light"
+      ],
+      "params": {
+        "val": {
+          "min": 0.5,
+          "max": 0.5
+        }
+      },
+      "desc": "무작위 수치가 항상 정확히 한가운데 값으로 고정된다."
+    },
+    {
+      "id": "p_liar",
+      "name": "거짓말쟁이",
+      "tags": [
+        "shadow"
+      ],
+      "params": {
+        "val": {
+          "min": -0.1,
+          "max": 0.4
+        }
+      },
+      "desc": "표시되는 수치가 엉터리다. 진짜 값은 표시보다 좋을 때가 많다."
+    },
+    {
+      "id": "p_glassy",
+      "name": "유리",
+      "tags": [
+        "glass"
+      ],
+      "params": {
+        "val": {
+          "min": 0.15,
+          "max": 0.35
+        }
+      },
+      "desc": "주는 피해와 받는 피해가 함께 오른다."
+    },
+    {
+      "id": "p_shady",
+      "name": "그늘진",
+      "tags": [
+        "shadow"
+      ],
+      "params": {
+        "val": {
+          "min": 0.1,
+          "max": 0.3
+        }
+      },
+      "desc": "어두운 곳에 있으면 힘이 오른다."
+    },
+    {
+      "id": "p_bright",
+      "name": "환한",
+      "tags": [
+        "light"
+      ],
+      "params": {
+        "val": {
+          "min": 0.1,
+          "max": 0.3
+        }
+      },
+      "desc": "밝은 곳에 있으면 힘이 오른다. 시야가 넓어진다."
+    },
+    {
+      "id": "p_salted",
+      "name": "소금 친",
+      "tags": [
+        "salt"
+      ],
+      "params": {
+        "val": {
+          "min": 1,
+          "max": 3
+        }
+      },
+      "desc": "맞힌 적이 잠깐 회복을 못 한다."
+    },
+    {
+      "id": "p_moldy",
+      "name": "곰팡이 핀",
+      "tags": [
+        "spore"
+      ],
+      "params": {
+        "val": {
+          "min": 20,
+          "max": 50
+        }
+      },
+      "desc": "잡은 적 자리에 작은 균사 장판이 핀다."
+    },
+    {
+      "id": "p_bloody",
+      "name": "피 묻은",
+      "tags": [
+        "blood"
+      ],
+      "params": {
+        "val": {
+          "min": 0.1,
+          "max": 0.4
+        }
+      },
+      "desc": "체력이 낮을수록 힘이 오른다."
+    },
+    {
+      "id": "p_worn",
+      "name": "손때 묻은",
+      "tags": [
+        "time"
+      ],
+      "params": {
+        "val": {
+          "min": 0.02,
+          "max": 0.05
+        }
+      },
+      "desc": "같은 층에 오래 머물수록 조금씩 좋아진다."
+    },
+    {
+      "id": "p_fresh",
+      "name": "갓 만든",
+      "tags": [
+        "time"
+      ],
+      "params": {
+        "val": {
+          "min": 0.2,
+          "max": 0.5
+        }
+      },
+      "desc": "층에 들어선 뒤 첫 30초 동안 크게 좋다."
+    },
+    {
+      "id": "p_hexed",
+      "name": "저주받은",
+      "tags": [
+        "curse",
+        "risk"
+      ],
+      "params": {
+        "val": {
+          "min": 0.4,
+          "max": 0.7
+        }
+      },
+      "desc": "수치가 매우 높다. 대신 나쁜 층 규칙 하나가 붙어 다닌다."
+    },
+    {
+      "id": "p_lonely",
+      "name": "외로운",
+      "tags": [
+        "position"
+      ],
+      "params": {
+        "val": {
+          "min": 0.15,
+          "max": 0.4
+        }
+      },
+      "desc": "적이 한 마리만 가까이 있을 때 힘이 오른다."
+    },
+    {
+      "id": "p_crowded",
+      "name": "북적이는",
+      "tags": [
+        "counter"
+      ],
+      "params": {
+        "val": {
+          "min": 0.15,
+          "max": 0.4
+        }
+      },
+      "desc": "가까운 적이 다섯 넘으면 힘이 오른다."
+    },
+    {
+      "id": "p_deep",
+      "name": "깊은 곳의",
+      "tags": [
+        "gravity"
+      ],
+      "params": {
+        "val": {
+          "min": 0.01,
+          "max": 0.03
+        }
+      },
+      "desc": "층 숫자가 클수록 수치가 오른다."
+    },
+    {
+      "id": "p_borrowed",
+      "name": "빌린",
+      "tags": [
+        "gold",
+        "risk"
+      ],
+      "params": {
+        "val": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "desc": "수치가 한 등급 위. 대신 층을 넘어가면 사라진다."
+    },
+    {
+      "id": "p_rolling",
+      "name": "굴러온",
+      "tags": [
+        "knock"
+      ],
+      "params": {
+        "val": {
+          "min": 0.3,
+          "max": 0.6
+        }
+      },
+      "desc": "밀려난 적이 다른 적에 부딪히면 그 적도 조금 밀린다."
+    },
+    {
+      "id": "p_magnetic",
+      "name": "자석",
+      "tags": [
+        "metal",
+        "gravity"
+      ],
+      "params": {
+        "val": {
+          "min": 10,
+          "max": 30
+        }
+      },
+      "desc": "금속 태그가 붙은 것이 내 쪽으로 조금 휜다."
+    },
+    {
+      "id": "p_smoky",
+      "name": "그을린",
+      "tags": [
+        "smoke"
+      ],
+      "params": {
+        "val": {
+          "min": 1,
+          "max": 2.5
+        }
+      },
+      "desc": "구르기 자리에 짧은 연기가 남는다."
+    },
+    {
+      "id": "p_bony",
+      "name": "뼈로 엮은",
+      "tags": [
+        "bone"
+      ],
+      "params": {
+        "val": {
+          "min": 0.3,
+          "max": 0.6
+        }
+      },
+      "desc": "적 열 마리마다 3초짜리 해골 일꾼이 일어난다."
+    },
+    {
+      "id": "p_dreamy",
+      "name": "꿈결 같은",
+      "tags": [
+        "dream"
+      ],
+      "params": {
+        "val": {
+          "min": 0.1,
+          "max": 0.25
+        }
+      },
+      "desc": "멍해진 적이 가끔 잠든다."
+    },
+    {
+      "id": "p_stubborn",
+      "name": "고집 센",
+      "tags": [
+        "stone"
+      ],
+      "params": {
+        "val": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "desc": "한 번 건 상태 이상이 정화로 안 지워진다."
+    }
+  ],
+  "suffixes": [
+    {
+      "id": "s_patience",
+      "name": "인내의",
+      "tags": [
+        "guard"
+      ],
+      "params": {
+        "val": {
+          "min": 0.1,
+          "max": 0.3
+        }
+      },
+      "desc": "3초 동안 안 맞으면 다음 스킬이 세다."
+    },
+    {
+      "id": "s_revenge",
+      "name": "앙갚음의",
+      "tags": [
+        "blood"
+      ],
+      "params": {
+        "val": {
+          "min": 0.2,
+          "max": 0.5
+        }
+      },
+      "desc": "맞은 직후 2초 동안 힘이 오른다."
+    },
+    {
+      "id": "s_harvest",
+      "name": "수확의",
+      "tags": [
+        "gold"
+      ],
+      "params": {
+        "val": {
+          "min": 1,
+          "max": 3
+        }
+      },
+      "desc": "레어몹을 잡으면 금화 더미가 덤으로 떨어진다."
+    },
+    {
+      "id": "s_corner",
+      "name": "구석의",
+      "tags": [
+        "wall"
+      ],
+      "params": {
+        "val": {
+          "min": 0.1,
+          "max": 0.3
+        }
+      },
+      "desc": "벽 가까이 있으면 힘이 오른다."
+    },
+    {
+      "id": "s_open",
+      "name": "한복판의",
+      "tags": [
+        "position"
+      ],
+      "params": {
+        "val": {
+          "min": 0.1,
+          "max": 0.3
+        }
+      },
+      "desc": "벽에서 멀리 있으면 힘이 오른다."
+    },
+    {
+      "id": "s_doorway",
+      "name": "문턱의",
+      "tags": [
+        "world"
+      ],
+      "params": {
+        "val": {
+          "min": 2,
+          "max": 5
+        }
+      },
+      "desc": "방에 들어선 뒤 몇 초 동안 받는 피해가 줄어든다."
+    },
+    {
+      "id": "s_lastone",
+      "name": "마지막 한 마리의",
+      "tags": [
+        "counter"
+      ],
+      "params": {
+        "val": {
+          "min": 0.3,
+          "max": 0.8
+        }
+      },
+      "desc": "방에 남은 마지막 적에게 주는 피해가 오른다."
+    },
+    {
+      "id": "s_firstblood",
+      "name": "첫 손님의",
+      "tags": [
+        "counter"
+      ],
+      "params": {
+        "val": {
+          "min": 0.3,
+          "max": 0.8
+        }
+      },
+      "desc": "방의 첫 번째 적에게 주는 피해가 오른다."
+    },
+    {
+      "id": "s_finder",
+      "name": "보물 사냥꾼의",
+      "tags": [
+        "gold"
+      ],
+      "params": {
+        "val": {
+          "min": 3,
+          "max": 6
+        }
+      },
+      "desc": "보물을 주운 뒤 몇 초 동안 빨라지고 세진다."
+    },
+    {
+      "id": "s_roll",
+      "name": "구르는 자의",
+      "tags": [
+        "move"
+      ],
+      "params": {
+        "val": {
+          "min": 0.1,
+          "max": 0.3
+        }
+      },
+      "desc": "구르기 직후 첫 스킬이 세다."
+    },
+    {
+      "id": "s_stand",
+      "name": "버티는 자의",
+      "tags": [
+        "state"
+      ],
+      "params": {
+        "val": {
+          "min": 0.1,
+          "max": 0.3
+        }
+      },
+      "desc": "서 있는 동안 1초마다 힘이 쌓인다(3겹까지)."
+    },
+    {
+      "id": "s_runner",
+      "name": "달리는 자의",
+      "tags": [
+        "move"
+      ],
+      "params": {
+        "val": {
+          "min": 0.1,
+          "max": 0.3
+        }
+      },
+      "desc": "쉬지 않고 움직인 시간만큼 힘이 쌓인다(3겹까지)."
+    },
+    {
+      "id": "s_echo",
+      "name": "메아리의",
+      "tags": [
+        "echo"
+      ],
+      "params": {
+        "val": {
+          "min": 0.05,
+          "max": 0.12
+        }
+      },
+      "desc": "스킬이 가끔 공짜로 한 번 더 나간다."
+    },
+    {
+      "id": "s_frost",
+      "name": "서릿발의",
+      "tags": [
+        "ice"
+      ],
+      "params": {
+        "val": {
+          "min": 0.3,
+          "max": 0.8
+        }
+      },
+      "desc": "느려진 적에게 주는 피해가 오른다."
+    },
+    {
+      "id": "s_spark",
+      "name": "불티의",
+      "tags": [
+        "fire"
+      ],
+      "params": {
+        "val": {
+          "min": 20,
+          "max": 50
+        }
+      },
+      "desc": "불붙은 적이 죽으면 작은 불 장판이 남는다."
+    },
+    {
+      "id": "s_storm",
+      "name": "소나기의",
+      "tags": [
+        "water",
+        "shock"
+      ],
+      "params": {
+        "val": {
+          "min": 4,
+          "max": 8
+        }
+      },
+      "desc": "몇 초마다 내 주변에 물 태그가 뿌려진다."
+    },
+    {
+      "id": "s_oil",
+      "name": "기름장수의",
+      "tags": [
+        "oil"
+      ],
+      "params": {
+        "val": {
+          "min": 3,
+          "max": 6
+        }
+      },
+      "desc": "구르기가 지나간 길에 기름이 남는다."
+    },
+    {
+      "id": "s_gravity",
+      "name": "무게의",
+      "tags": [
+        "gravity"
+      ],
+      "params": {
+        "val": {
+          "min": 0.1,
+          "max": 0.3
+        }
+      },
+      "desc": "공중에 뜬 적과 밀려나는 적에게 주는 피해가 오른다."
+    },
+    {
+      "id": "s_clock",
+      "name": "시계의",
+      "tags": [
+        "time"
+      ],
+      "params": {
+        "val": {
+          "min": 0.05,
+          "max": 0.15
+        }
+      },
+      "desc": "모든 기다리는 시간이 줄어든다."
+    },
+    {
+      "id": "s_hourglass",
+      "name": "모래의",
+      "tags": [
+        "time"
+      ],
+      "params": {
+        "val": {
+          "min": 0.1,
+          "max": 0.25
+        }
+      },
+      "desc": "모든 지속 시간이 늘어난다."
+    },
+    {
+      "id": "s_giant",
+      "name": "거인의",
+      "tags": [
+        "giant"
+      ],
+      "params": {
+        "val": {
+          "min": 0.1,
+          "max": 0.25
+        }
+      },
+      "desc": "내 스킬 범위와 내 몸이 함께 커진다."
+    },
+    {
+      "id": "s_mouse",
+      "name": "생쥐의",
+      "tags": [
+        "shrunk"
+      ],
+      "params": {
+        "val": {
+          "min": 0.1,
+          "max": 0.25
+        }
+      },
+      "desc": "내 몸이 작아지고 빨라진다. 좁은 틈을 지난다."
+    },
+    {
+      "id": "s_thief",
+      "name": "도둑의",
+      "tags": [
+        "gold",
+        "shadow"
+      ],
+      "params": {
+        "val": {
+          "min": 0.05,
+          "max": 0.15
+        }
+      },
+      "desc": "적을 맞힐 때 가끔 금화가 튀어나온다."
+    },
+    {
+      "id": "s_doctor",
+      "name": "약사의",
+      "tags": [
+        "heal"
+      ],
+      "params": {
+        "val": {
+          "min": 0.1,
+          "max": 0.3
+        }
+      },
+      "desc": "모든 회복이 더 잘 듣는다."
+    },
+    {
+      "id": "s_fasting",
+      "name": "굶는 자의",
+      "tags": [
+        "risk"
+      ],
+      "params": {
+        "val": {
+          "min": 0.2,
+          "max": 0.5
+        }
+      },
+      "desc": "회복을 안 받고 지나친 방마다 힘이 쌓인다. 회복하면 사라진다."
+    },
+    {
+      "id": "s_collector",
+      "name": "수집가의",
+      "tags": [
+        "tag"
+      ],
+      "params": {
+        "val": {
+          "min": 0.03,
+          "max": 0.06
+        }
+      },
+      "desc": "내 장비와 스킬에 있는 서로 다른 태그 하나마다 힘이 오른다."
+    },
+    {
+      "id": "s_purist",
+      "name": "외곬의",
+      "tags": [
+        "tag"
+      ],
+      "params": {
+        "val": {
+          "min": 0.2,
+          "max": 0.5
+        }
+      },
+      "desc": "내 스킬이 모두 같은 태그 하나를 가지면 그 태그 효과가 크게 오른다."
+    },
+    {
+      "id": "s_chemist",
+      "name": "연금술사의",
+      "tags": [
+        "tag"
+      ],
+      "params": {
+        "val": {
+          "min": 0.15,
+          "max": 0.4
+        }
+      },
+      "desc": "태그 반응이 세진다."
+    },
+    {
+      "id": "s_shepherd",
+      "name": "목동의",
+      "tags": [
+        "summon"
+      ],
+      "params": {
+        "val": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      "desc": "불러낸 것을 더 많이 거느린다."
+    },
+    {
+      "id": "s_mason",
+      "name": "석공의",
+      "tags": [
+        "wall",
+        "stone"
+      ],
+      "params": {
+        "val": {
+          "min": 0.2,
+          "max": 0.5
+        }
+      },
+      "desc": "내가 세운 벽과 설치물이 더 튼튼하다."
+    },
+    {
+      "id": "s_trapper",
+      "name": "덫꾼의",
+      "tags": [
+        "trap"
+      ],
+      "params": {
+        "val": {
+          "min": 0.2,
+          "max": 0.5
+        }
+      },
+      "desc": "던전의 함정이 적에게 주는 피해가 오른다."
+    },
+    {
+      "id": "s_gambler",
+      "name": "노름꾼의",
+      "tags": [
+        "gold",
+        "risk"
+      ],
+      "params": {
+        "val": {
+          "min": 0.1,
+          "max": 0.3
+        }
+      },
+      "desc": "방마다 주사위를 굴려 이 값만큼 좋아지거나 나빠진다."
+    },
+    {
+      "id": "s_miser",
+      "name": "구두쇠의",
+      "tags": [
+        "gold"
+      ],
+      "params": {
+        "val": {
+          "min": 0.01,
+          "max": 0.02
+        }
+      },
+      "desc": "들고 있는 금화 100닢마다 힘이 오른다. 쓰면 줄어든다."
+    },
+    {
+      "id": "s_spender",
+      "name": "씀씀이 큰 자의",
+      "tags": [
+        "gold"
+      ],
+      "params": {
+        "val": {
+          "min": 0.05,
+          "max": 0.15
+        }
+      },
+      "desc": "금화를 쓸 때마다 이번 층 동안 힘이 오른다."
+    },
+    {
+      "id": "s_witness",
+      "name": "목격자의",
+      "tags": [
+        "light"
+      ],
+      "params": {
+        "val": {
+          "min": 0.1,
+          "max": 0.3
+        }
+      },
+      "desc": "화면 안의 적이 많을수록 방어가 오른다."
+    },
+    {
+      "id": "s_hermit",
+      "name": "은둔자의",
+      "tags": [
+        "shadow"
+      ],
+      "params": {
+        "val": {
+          "min": 0.1,
+          "max": 0.3
+        }
+      },
+      "desc": "화면 안의 적이 적을수록 힘이 오른다."
+    },
+    {
+      "id": "s_understudy",
+      "name": "따라쟁이의",
+      "tags": [
+        "echo"
+      ],
+      "params": {
+        "val": {
+          "min": 0.3,
+          "max": 0.6
+        }
+      },
+      "desc": "마지막에 죽은 적의 공격 태그를 10초 동안 빌려 쓴다."
+    },
+    {
+      "id": "s_twilight",
+      "name": "해거름의",
+      "tags": [
+        "light",
+        "shadow"
+      ],
+      "params": {
+        "val": {
+          "min": 0.2,
+          "max": 0.5
+        }
+      },
+      "desc": "빛과 그림자 태그를 함께 쓰면 둘 다 세진다."
+    },
+    {
+      "id": "s_ruin",
+      "name": "폐허의",
+      "tags": [
+        "stone"
+      ],
+      "params": {
+        "val": {
+          "min": 0.3,
+          "max": 0.8
+        }
+      },
+      "desc": "부술 수 있는 물건을 부수면 파편이 주변 적을 밀친다."
+    },
+    {
+      "id": "s_comeback",
+      "name": "역전의",
+      "tags": [
+        "blood",
+        "risk"
+      ],
+      "params": {
+        "val": {
+          "min": 0.5,
+          "max": 1.2
+        }
+      },
+      "desc": "체력이 20% 아래일 때 힘이 크게 오른다."
+    },
+    {
+      "id": "s_stillwater",
+      "name": "고인 물의",
+      "tags": [
+        "water"
+      ],
+      "params": {
+        "val": {
+          "min": 0.2,
+          "max": 0.5
+        }
+      },
+      "desc": "장판 위에 서 있으면 그 장판의 태그 저항을 얻는다."
+    },
+    {
+      "id": "s_ninth",
+      "name": "아홉 번째의",
+      "tags": [
+        "counter"
+      ],
+      "params": {
+        "val": {
+          "min": 1.5,
+          "max": 3
+        }
+      },
+      "desc": "아홉 번째로 쓰는 스킬마다 이만큼 곱해진다."
+    }
+  ],
+  "legends": [
+    {
+      "id": "l_blockhex",
+      "name": "빚 장부",
+      "tags": [
+        "shield",
+        "curse"
+      ],
+      "ops": [
+        "absorb",
+        "dot"
+      ],
+      "who": "shield",
+      "params": {
+        "pct": {
+          "min": 0.6,
+          "max": 1
+        },
+        "dur": 5
+      },
+      "desc": "막은 피해가 사라지지 않는다. 때린 적에게 그만큼의 지속 피해로 돌아간다."
+    },
+    {
+      "id": "l_noreturn",
+      "name": "돌아오지 않는 방패",
+      "tags": [
+        "shield",
+        "thrown"
+      ],
+      "ops": [
+        "teleport"
+      ],
+      "who": "shield",
+      "params": {
+        "range": 600
+      },
+      "desc": "던진 방패는 안 돌아온다. 대신 다시 누르면 내가 방패 있는 곳으로 날아가며 길 위의 적을 친다."
+    },
+    {
+      "id": "l_twoshields",
+      "name": "반쪽 방패 둘",
+      "tags": [
+        "shield",
+        "form"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "who": "shield",
+      "params": {
+        "scale": 0.55
+      },
+      "desc": "방패가 두 장이 된다. 하나를 던져도 다른 하나로 막을 수 있다. 각각 작다."
+    },
+    {
+      "id": "l_pushdmg",
+      "name": "멀리 갈수록",
+      "tags": [
+        "shield",
+        "knock"
+      ],
+      "ops": [
+        "convert"
+      ],
+      "who": "shield",
+      "params": {
+        "per": 0.004
+      },
+      "desc": "적이 밀려난 거리가 그대로 피해가 된다. 기본 충돌 피해는 절반."
+    },
+    {
+      "id": "l_shrink",
+      "name": "쪼그라드는 문장",
+      "tags": [
+        "shield",
+        "shrunk"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "who": "shield",
+      "params": {
+        "hits": 3,
+        "dur": 6
+      },
+      "desc": "방패에 세 번 맞은 적은 작아진다. 작아진 적은 밟을 수 있다."
+    },
+    {
+      "id": "l_wallfriend",
+      "name": "벽의 편애",
+      "tags": [
+        "wall",
+        "sticky"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "who": "shield",
+      "params": {
+        "dur": 2
+      },
+      "desc": "벽에 부딪힌 적이 벽에 붙는다. 붙은 적은 벽의 일부라 방패가 튕길 수 있다."
+    },
+    {
+      "id": "l_catchall",
+      "name": "뭐든 잡는 손",
+      "tags": [
+        "shield",
+        "projectile"
+      ],
+      "ops": [
+        "absorb",
+        "transform"
+      ],
+      "who": "all",
+      "params": {
+        "hold": 1
+      },
+      "desc": "적의 탄환을 주울 수 있다. 주운 탄환은 내 캐릭터의 매개(방패 조각·저주·칼날)로 바뀌어 던져진다."
+    },
+    {
+      "id": "l_selfcurse",
+      "name": "같이 앓는 병",
+      "tags": [
+        "curse",
+        "risk"
+      ],
+      "ops": [
+        "buff"
+      ],
+      "who": "hex",
+      "params": {
+        "per": 0.06
+      },
+      "desc": "내 저주가 나에게도 걸린다(약하게). 내 몸의 저주 겹마다 이동과 틱이 빨라진다."
+    },
+    {
+      "id": "l_offscreen",
+      "name": "안 보이면 더 아프다",
+      "tags": [
+        "curse",
+        "shadow"
+      ],
+      "ops": [
+        "buff"
+      ],
+      "who": "hex",
+      "params": {
+        "mult": 3
+      },
+      "desc": "화면 밖 적이 받는 틱이 세 배. 걸어 두고 떠나는 싸움이 된다."
+    },
+    {
+      "id": "l_fuse",
+      "name": "심지",
+      "tags": [
+        "curse",
+        "time"
+      ],
+      "ops": [
+        "delay",
+        "spread"
+      ],
+      "who": "hex",
+      "params": {
+        "radius": 140
+      },
+      "desc": "저주의 남은 시간이 머리 위 심지로 보인다. 다 타면 사라지는 대신 주변 모두에게 옮겨 붙는다."
+    },
+    {
+      "id": "l_frogs",
+      "name": "개구리 열 겹",
+      "tags": [
+        "curse",
+        "transform"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "who": "hex",
+      "params": {
+        "stacks": 10,
+        "dur": 5
+      },
+      "desc": "저주 열 겹인 적은 개구리가 된다. 개구리는 공격을 못 하고, 뛰어다니며 저주를 옮긴다."
+    },
+    {
+      "id": "l_roulette",
+      "name": "바뀌는 저주",
+      "tags": [
+        "curse",
+        "risk"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "who": "hex",
+      "params": {
+        "mult": 1.4
+      },
+      "desc": "겹이 쌓일 때마다 저주 종류가 무작위로 바뀐다. 대신 모든 틱이 세다."
+    },
+    {
+      "id": "l_curseloot",
+      "name": "저주받은 보물",
+      "tags": [
+        "curse",
+        "gold"
+      ],
+      "ops": [
+        "spread"
+      ],
+      "who": "hex",
+      "params": {
+        "radius": 200
+      },
+      "desc": "내가 상자를 열면 그 방의 모든 적에게 내 저주 하나가 걸린다."
+    },
+    {
+      "id": "l_lazyblade",
+      "name": "덜 쓴 칼",
+      "tags": [
+        "blade",
+        "rhythm"
+      ],
+      "ops": [
+        "buff"
+      ],
+      "who": "dual",
+      "params": {
+        "per": 0.08,
+        "cap": 1.5
+      },
+      "desc": "왼칼과 오른칼이 쓴 횟수를 따로 센다. 덜 쓴 쪽이 점점 세진다."
+    },
+    {
+      "id": "l_onehand",
+      "name": "한 칼은 저기",
+      "tags": [
+        "blade",
+        "planted"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "who": "dual",
+      "params": {
+        "dur": 99
+      },
+      "desc": "칼 한 자루가 늘 혼자 떠다니며 싸운다. 나는 한 칼로 싸우고, 교차는 두 칼이 만나는 자리에서 일어난다."
+    },
+    {
+      "id": "l_metronome",
+      "name": "똑딱이",
+      "tags": [
+        "blade",
+        "rhythm",
+        "time"
+      ],
+      "ops": [
+        "buff"
+      ],
+      "who": "dual",
+      "params": {
+        "bpm": 120,
+        "mult": 1.6
+      },
+      "desc": "화면에 박자 표시가 생긴다. 박자에 맞춘 공격만 세고, 어긋난 공격은 약하다."
+    },
+    {
+      "id": "l_titlethief",
+      "name": "칭호 도둑",
+      "tags": [
+        "rare",
+        "transform"
+      ],
+      "ops": [
+        "steal"
+      ],
+      "who": "all",
+      "params": {
+        "max": 3
+      },
+      "desc": "레어몹을 잡으면 그 칭호 블록 하나를 내 스킬의 변형자로 훔친다(판이 끝날 때까지)."
+    },
+    {
+      "id": "l_gaugeflip",
+      "name": "거꾸로 도는 계기",
+      "tags": [
+        "world",
+        "time"
+      ],
+      "ops": [
+        "convert"
+      ],
+      "who": "all",
+      "params": {
+        "reward": 1.5
+      },
+      "desc": "보스 게이지가 시간으로 차고, 적을 잡으면 줄어든다. 보스를 미룰수록 층 보상이 커진다."
+    },
+    {
+      "id": "l_walkchest",
+      "name": "따라오는 상자",
+      "tags": [
+        "gold",
+        "summon"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "who": "all",
+      "params": {
+        "hp": 3
+      },
+      "desc": "상자가 다리가 돋아 나를 따라온다. 내 대신 세 번 맞아 주고, 그때마다 금화를 흘린다."
+    },
+    {
+      "id": "l_lateshadow",
+      "name": "늦은 그림자",
+      "tags": [
+        "shadow",
+        "echo"
+      ],
+      "ops": [
+        "repeat",
+        "delay"
+      ],
+      "who": "all",
+      "params": {
+        "delay": 2,
+        "mult": 0.5
+      },
+      "desc": "내 그림자가 2초 늦게 내 스킬을 그대로 따라 한다."
+    },
+    {
+      "id": "l_ghostturn",
+      "name": "갚는 유령",
+      "tags": [
+        "bone",
+        "summon"
+      ],
+      "ops": [
+        "spawn",
+        "delay"
+      ],
+      "who": "all",
+      "params": {
+        "delay": 3
+      },
+      "desc": "죽은 적이 3초 뒤 유령으로 일어나 한 번 내 편으로 공격하고 사라진다(캐릭터 매개로 번역)."
+    },
+    {
+      "id": "l_stepcharge",
+      "name": "걸음 충전",
+      "tags": [
+        "move",
+        "time"
+      ],
+      "ops": [
+        "convert"
+      ],
+      "who": "all",
+      "params": {
+        "steps": {
+          "min": 30,
+          "max": 60
+        }
+      },
+      "desc": "기다리는 시간이 없어진다. 대신 걸은 걸음 수로 스킬이 찬다."
+    },
+    {
+      "id": "l_linked",
+      "name": "한 몸 두 스킬",
+      "tags": [
+        "form"
+      ],
+      "ops": [
+        "repeat"
+      ],
+      "who": "all",
+      "params": {
+        "cd": 2
+      },
+      "desc": "1번 스킬을 쓰면 4번 스킬도 함께 나간다. 둘의 기다리는 시간은 두 배."
+    },
+    {
+      "id": "l_carry",
+      "name": "묻혀 가기",
+      "tags": [
+        "tag"
+      ],
+      "ops": [
+        "absorb",
+        "transform"
+      ],
+      "who": "all",
+      "params": {
+        "dur": 6
+      },
+      "desc": "내가 받은 상태 이상이 내 다음 스킬에 실려 나간다. 불타는 동안 내 스킬은 화염 태그."
+    },
+    {
+      "id": "l_goldhp",
+      "name": "금화 목숨",
+      "tags": [
+        "gold",
+        "risk"
+      ],
+      "ops": [
+        "convert"
+      ],
+      "who": "all",
+      "params": {
+        "rate": 5
+      },
+      "desc": "체력이 없어지고 금화가 체력이 된다. 맞으면 금화를 흘리고, 다시 주울 수 있다."
+    },
+    {
+      "id": "l_twice",
+      "name": "두 번 반응",
+      "tags": [
+        "tag",
+        "echo"
+      ],
+      "ops": [
+        "repeat"
+      ],
+      "who": "all",
+      "params": {
+        "mult": 0.5
+      },
+      "desc": "모든 태그 반응이 절반 힘으로 한 번 더 일어난다."
+    },
+    {
+      "id": "l_copycat",
+      "name": "막내의 흉내",
+      "tags": [
+        "echo"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "who": "all",
+      "params": {},
+      "desc": "가장 등급이 낮은 내 스킬이 가장 높은 스킬의 변형자를 모두 따라 쓴다."
+    },
+    {
+      "id": "l_stilltime",
+      "name": "숨죽인 시계",
+      "tags": [
+        "time"
+      ],
+      "ops": [
+        "aura"
+      ],
+      "who": "all",
+      "params": {
+        "slow": 0.4,
+        "fast": 1.2
+      },
+      "desc": "내가 멈추면 세상이 느려지고, 움직이면 세상이 조금 빨라진다."
+    },
+    {
+      "id": "l_trapfriend",
+      "name": "함정의 친구",
+      "tags": [
+        "trap"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "who": "all",
+      "params": {},
+      "desc": "던전 함정이 나를 못 본다. 함정이 적에게 주는 피해는 내 캐릭터의 매개로 번역되어 내 것으로 친다."
+    },
+    {
+      "id": "l_oneheart",
+      "name": "한 칸 심장",
+      "tags": [
+        "risk",
+        "guard"
+      ],
+      "ops": [
+        "convert"
+      ],
+      "who": "all",
+      "params": {
+        "period": 1.2
+      },
+      "desc": "최대 체력이 1이 된다. 대신 1.2초마다 피해 한 번을 통째로 막는 막이 다시 생긴다."
+    },
+    {
+      "id": "l_pockettrap",
+      "name": "주머니 속 함정",
+      "tags": [
+        "trap",
+        "world"
+      ],
+      "ops": [
+        "steal",
+        "spawn"
+      ],
+      "who": "all",
+      "params": {
+        "hold": 1
+      },
+      "desc": "치운 방의 함정 하나를 떼어 들고 가 다음 방에 설치할 수 있다."
+    },
+    {
+      "id": "l_merge",
+      "name": "뭉치는 적들",
+      "tags": [
+        "knock",
+        "giant"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "who": "all",
+      "params": {
+        "max": 4
+      },
+      "desc": "서로 부딪힌 적 둘이 하나로 합쳐진다. 커지고 세지지만 보상도 합쳐진다."
+    },
+    {
+      "id": "l_statue",
+      "name": "얼음 조각상",
+      "tags": [
+        "ice",
+        "slow"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "who": "all",
+      "params": {
+        "dur": 4
+      },
+      "desc": "내가 건 느림이 100%까지 쌓이면 적이 얼음 조각상이 된다. 조각상은 밀고 던질 수 있는 물건이다."
+    },
+    {
+      "id": "l_reroll",
+      "name": "이름 굴리기",
+      "tags": [
+        "gold",
+        "time"
+      ],
+      "ops": [
+        "buff"
+      ],
+      "who": "all",
+      "params": {
+        "per": 0.03,
+        "cap": 0.6
+      },
+      "desc": "보상을 다시 굴릴 때마다 이번 판의 모든 수치가 조금씩 오른다."
+    },
+    {
+      "id": "l_zonepet",
+      "name": "따라오는 장판",
+      "tags": [
+        "zone",
+        "move"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "who": "all",
+      "params": {
+        "speed": 60
+      },
+      "desc": "내가 만든 가장 최근 장판 하나가 나를 천천히 따라다닌다."
+    },
+    {
+      "id": "l_stranger",
+      "name": "첫 만남",
+      "tags": [
+        "counter"
+      ],
+      "ops": [
+        "buff"
+      ],
+      "who": "all",
+      "params": {
+        "mult": 5
+      },
+      "desc": "이번 판에서 처음 보는 조합의 적에게 주는 첫 타가 다섯 배."
+    },
+    {
+      "id": "l_throwchest",
+      "name": "던지는 상자",
+      "tags": [
+        "gold",
+        "knock"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "who": "all",
+      "params": {
+        "dist": 260
+      },
+      "desc": "상자를 들어 던질 수 있다. 부딪힌 적은 밀려나고, 상자는 깨지며 보물을 쏟는다."
+    },
+    {
+      "id": "l_gaugelife",
+      "name": "게이지로 산 목숨",
+      "tags": [
+        "world",
+        "risk"
+      ],
+      "ops": [
+        "convert"
+      ],
+      "who": "all",
+      "params": {
+        "uses": 1
+      },
+      "desc": "죽으면 그 층의 보스 게이지를 모두 태워 한 번 되살아난다. 게이지는 처음부터 다시."
+    },
+    {
+      "id": "l_borrowmut",
+      "name": "빌린 돌연변이",
+      "tags": [
+        "mutation"
+      ],
+      "ops": [
+        "steal"
+      ],
+      "who": "all",
+      "params": {
+        "dur": 5
+      },
+      "desc": "적을 잡으면 그 적의 돌연변이 하나를 5초 동안 내가 쓴다."
+    },
+    {
+      "id": "l_dark",
+      "name": "눈 가린 자",
+      "tags": [
+        "shadow",
+        "risk"
+      ],
+      "ops": [
+        "buff"
+      ],
+      "who": "all",
+      "params": {
+        "sight": 0.5,
+        "mult": 1.6
+      },
+      "desc": "시야가 절반이 된다. 시야 밖의 적이 받는 피해가 크게 오른다."
+    },
+    {
+      "id": "l_extrarule",
+      "name": "규칙 한 장 더",
+      "tags": [
+        "world",
+        "risk"
+      ],
+      "ops": [
+        "convert"
+      ],
+      "who": "all",
+      "params": {
+        "reward": 2
+      },
+      "desc": "층마다 층 규칙을 하나 더 뽑는다. 층 보상이 두 배."
+    },
+    {
+      "id": "l_sizenotcount",
+      "name": "개수 대신 크기",
+      "tags": [
+        "form",
+        "giant"
+      ],
+      "ops": [
+        "convert"
+      ],
+      "who": "all",
+      "params": {
+        "per": 0.35
+      },
+      "desc": "내 스킬의 '몇 개 더'가 모두 '그만큼 더 크게'로 바뀐다."
+    },
+    {
+      "id": "l_wearzone",
+      "name": "장판을 입다",
+      "tags": [
+        "zone",
+        "tag"
+      ],
+      "ops": [
+        "aura"
+      ],
+      "who": "all",
+      "params": {
+        "dur": 4
+      },
+      "desc": "반응으로 생긴 장판을 밟으면 그 태그를 몸에 두른다. 나에게 닿는 적에게 그 태그가 묻는다."
+    },
+    {
+      "id": "l_slowmissile",
+      "name": "굼뜬 탄환",
+      "tags": [
+        "time",
+        "projectile"
+      ],
+      "ops": [
+        "convert"
+      ],
+      "who": "all",
+      "params": {
+        "speed": 0.4,
+        "mult": 1.8
+      },
+      "desc": "내 것이든 적의 것이든 모든 탄환이 느려지고 더 아파진다."
+    },
+    {
+      "id": "l_bossblock",
+      "name": "보스의 유품",
+      "tags": [
+        "boss"
+      ],
+      "ops": [
+        "steal"
+      ],
+      "who": "all",
+      "params": {
+        "max": 1
+      },
+      "desc": "보스를 잡으면 그 보스의 페이즈 블록 하나가 내 다섯 번째 스킬이 된다(캐릭터 매개로 번역)."
+    },
+    {
+      "id": "l_thirdblade",
+      "name": "입에 문 세 번째 칼",
+      "tags": [
+        "blade",
+        "cross"
+      ],
+      "ops": [
+        "repeat"
+      ],
+      "who": "dual",
+      "params": {
+        "mult": 0.5
+      },
+      "desc": "교차를 쓸 때마다 세 번째 칼이 한 번 더 긋는다. 세 번째 칼은 왼칼과 오른칼의 태그를 둘 다 가진다."
+    },
+    {
+      "id": "l_quarrel",
+      "name": "스승의 다툼",
+      "tags": [
+        "blade",
+        "heritage"
+      ],
+      "ops": [
+        "buff"
+      ],
+      "who": "dual",
+      "params": {
+        "cdr": 1
+      },
+      "desc": "왼칼 유산이 발동하면 오른칼 유산의 기다림이 사라지고, 오른칼 유산이 발동하면 왼칼 유산의 기다림이 사라진다."
+    },
+    {
+      "id": "l_neverstop",
+      "name": "멈추지 않는 노래",
+      "tags": [
+        "blade",
+        "rhythm",
+        "risk"
+      ],
+      "ops": [
+        "convert"
+      ],
+      "who": "dual",
+      "params": {
+        "per": 0.04
+      },
+      "desc": "박자가 저절로는 끊기지 않는다. 대신 박자 하나마다 받는 피해가 4%씩 는다. 맞으면 박자가 절반이 된다."
+    },
+    {
+      "id": "l_rest",
+      "name": "쉼표",
+      "tags": [
+        "blade",
+        "rhythm",
+        "timing"
+      ],
+      "ops": [
+        "buff"
+      ],
+      "who": "dual",
+      "params": {
+        "rest": 0.5,
+        "per": 0.25
+      },
+      "desc": "반 초를 일부러 쉬고 친 한 방은 쌓인 박자만큼 세진다. 쉬어도 박자가 끊기지 않는다."
+    },
+    {
+      "id": "l_swaphands",
+      "name": "바뀌는 손",
+      "tags": [
+        "blade",
+        "transform"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "who": "dual",
+      "params": {
+        "every": 8
+      },
+      "desc": "여덟 박자마다 왼칼과 오른칼의 유산·태그가 서로 바뀐다. 바뀐 직후 3초 동안 두 칼 모두 세다."
+    },
+    {
+      "id": "l_trancewalk",
+      "name": "겹박의 길",
+      "tags": [
+        "blade",
+        "trance",
+        "zone"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "who": "dual",
+      "params": {
+        "dur": 4
+      },
+      "desc": "겹박 동안 지나간 길에 두 칼의 태그가 함께 든 장판이 남는다."
+    }
+  ]
+}

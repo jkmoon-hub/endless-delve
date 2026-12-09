@@ -1,0 +1,4101 @@
+{
+  "version": 1,
+  "about": "스킬 = 발동 조건 1 + 형태 1 + 효과 1~2 + 변형자 0~3. who 가 common 이면 누구나, 아니면 그 캐릭터만 쓴다. mult 는 캐릭터 기본 공격력에 곱하는 값, {min,max} 는 등급에 따라 그 사이에서 뽑는다. cost 는 조립 예산 점수.",
+  "who": {
+    "common": "공용",
+    "shield": "방패전사",
+    "hex": "저주마법사",
+    "dual": "쌍검사"
+  },
+  "triggers": [
+    {
+      "id": "t_press",
+      "name": "버튼 누름",
+      "who": "common",
+      "tags": [
+        "active"
+      ],
+      "cost": 0,
+      "params": {
+        "cd": {
+          "min": 2,
+          "max": 6
+        }
+      },
+      "desc": "버튼을 누르면 바로 발동한다. 가장 기본."
+    },
+    {
+      "id": "t_hold",
+      "name": "모아서 놓기",
+      "who": "common",
+      "tags": [
+        "active",
+        "charge"
+      ],
+      "cost": 1,
+      "params": {
+        "charge": {
+          "min": 0.4,
+          "max": 1.5
+        },
+        "mult": {
+          "min": 1.5,
+          "max": 3
+        },
+        "cd": {
+          "min": 3,
+          "max": 7
+        }
+      },
+      "desc": "누르고 있는 만큼 세진다. 다 모으면 반짝인다."
+    },
+    {
+      "id": "t_dodge",
+      "name": "구르기 끝",
+      "who": "common",
+      "tags": [
+        "move"
+      ],
+      "cost": 1,
+      "params": {
+        "icd": 1.5
+      },
+      "desc": "구르기가 끝난 자리에서 저절로 발동."
+    },
+    {
+      "id": "t_kill",
+      "name": "처치 순간",
+      "who": "common",
+      "tags": [
+        "onkill"
+      ],
+      "cost": 2,
+      "params": {
+        "icd": 0.3
+      },
+      "desc": "적을 쓰러뜨릴 때마다 발동."
+    },
+    {
+      "id": "t_hurt",
+      "name": "맞았을 때",
+      "who": "common",
+      "tags": [
+        "ontaken"
+      ],
+      "cost": 1,
+      "params": {
+        "icd": 2
+      },
+      "desc": "내가 피해를 받으면 발동."
+    },
+    {
+      "id": "t_lowhp",
+      "name": "아슬아슬",
+      "who": "common",
+      "tags": [
+        "state"
+      ],
+      "cost": 1,
+      "params": {
+        "hp": 0.3,
+        "icd": 8
+      },
+      "desc": "체력이 30% 아래로 떨어지는 순간 발동."
+    },
+    {
+      "id": "t_still",
+      "name": "숨 고르기",
+      "who": "common",
+      "tags": [
+        "state"
+      ],
+      "cost": 1,
+      "params": {
+        "still": 1,
+        "icd": 2
+      },
+      "desc": "1초 동안 가만히 서 있으면 발동."
+    },
+    {
+      "id": "t_every",
+      "name": "저절로 N초마다",
+      "who": "common",
+      "tags": [
+        "passive"
+      ],
+      "cost": 2,
+      "params": {
+        "period": {
+          "min": 3,
+          "max": 8
+        }
+      },
+      "desc": "손대지 않아도 일정 시간마다 발동."
+    },
+    {
+      "id": "t_nth",
+      "name": "N번째마다",
+      "who": "common",
+      "tags": [
+        "counter"
+      ],
+      "cost": 1,
+      "params": {
+        "n": {
+          "min": 3,
+          "max": 5
+        }
+      },
+      "desc": "다른 스킬을 N번 쓸 때마다 덤으로 발동."
+    },
+    {
+      "id": "t_pickup",
+      "name": "보물 주움",
+      "who": "common",
+      "tags": [
+        "world",
+        "gold"
+      ],
+      "cost": 1,
+      "params": {
+        "icd": 1
+      },
+      "desc": "금화나 보물을 주울 때 발동."
+    },
+    {
+      "id": "t_room",
+      "name": "방에 들어섬",
+      "who": "common",
+      "tags": [
+        "world"
+      ],
+      "cost": 1,
+      "params": {},
+      "desc": "새 방에 처음 들어갈 때 한 번 발동."
+    },
+    {
+      "id": "t_streak",
+      "name": "연속 처치 10",
+      "who": "common",
+      "tags": [
+        "counter",
+        "onkill"
+      ],
+      "cost": 2,
+      "params": {
+        "n": 10,
+        "window": 4
+      },
+      "desc": "4초 안에 끊기지 않고 10마리를 잡으면 발동."
+    },
+    {
+      "id": "ts_block",
+      "name": "막아낸 순간",
+      "who": "shield",
+      "tags": [
+        "guard",
+        "shield"
+      ],
+      "cost": 1,
+      "params": {
+        "icd": 0.5
+      },
+      "desc": "방패로 공격을 막으면 발동."
+    },
+    {
+      "id": "ts_perfect",
+      "name": "딱 맞춰 막기",
+      "who": "shield",
+      "tags": [
+        "guard",
+        "shield",
+        "timing"
+      ],
+      "cost": 2,
+      "params": {
+        "window": {
+          "min": 0.15,
+          "max": 0.25
+        },
+        "mult": 2
+      },
+      "desc": "맞기 직전에 막으면 두 배로 발동."
+    },
+    {
+      "id": "ts_catch",
+      "name": "방패 받기",
+      "who": "shield",
+      "tags": [
+        "thrown",
+        "shield"
+      ],
+      "cost": 1,
+      "params": {},
+      "desc": "던진 방패가 돌아와 손에 잡히는 순간 발동."
+    },
+    {
+      "id": "ts_wallhit",
+      "name": "벽에 쾅",
+      "who": "shield",
+      "tags": [
+        "thrown",
+        "shield",
+        "wall"
+      ],
+      "cost": 1,
+      "params": {},
+      "desc": "던진 방패가 벽에 부딪힐 때 그 자리에서 발동."
+    },
+    {
+      "id": "ts_planted",
+      "name": "방패 꽂기",
+      "who": "shield",
+      "tags": [
+        "planted",
+        "shield"
+      ],
+      "cost": 1,
+      "params": {
+        "cd": {
+          "min": 4,
+          "max": 8
+        }
+      },
+      "desc": "방패를 땅에 꽂으면 꽂힌 자리에서 발동."
+    },
+    {
+      "id": "ts_rushend",
+      "name": "돌진 끝",
+      "who": "shield",
+      "tags": [
+        "move",
+        "shield"
+      ],
+      "cost": 1,
+      "params": {},
+      "desc": "방패 돌진이 멈추는 순간 발동."
+    },
+    {
+      "id": "ts_full",
+      "name": "흡수통 가득",
+      "who": "shield",
+      "tags": [
+        "guard",
+        "shield",
+        "stored"
+      ],
+      "cost": 2,
+      "params": {
+        "need": {
+          "min": 80,
+          "max": 200
+        }
+      },
+      "desc": "막은 피해를 모아 통이 차면 발동."
+    },
+    {
+      "id": "ts_bare",
+      "name": "맨손 3초",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "risk"
+      ],
+      "cost": 2,
+      "params": {
+        "bare": 3
+      },
+      "desc": "방패가 손에 없는 채로 3초를 버티면 발동."
+    },
+    {
+      "id": "ts_bounce",
+      "name": "N번 튕김",
+      "who": "shield",
+      "tags": [
+        "thrown",
+        "shield"
+      ],
+      "cost": 2,
+      "params": {
+        "n": {
+          "min": 3,
+          "max": 5
+        }
+      },
+      "desc": "방패가 N번 튕길 때마다 발동."
+    },
+    {
+      "id": "tc_stack",
+      "name": "저주 N겹 도달",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "stack"
+      ],
+      "cost": 1,
+      "params": {
+        "n": {
+          "min": 3,
+          "max": 8
+        }
+      },
+      "desc": "한 적의 저주가 N겹이 되는 순간 발동."
+    },
+    {
+      "id": "tc_tick",
+      "name": "N번째 틱",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "tick"
+      ],
+      "cost": 2,
+      "params": {
+        "n": {
+          "min": 4,
+          "max": 8
+        }
+      },
+      "desc": "저주가 N번 아프게 할 때마다 발동."
+    },
+    {
+      "id": "tc_expire",
+      "name": "저주가 끝날 때",
+      "who": "hex",
+      "tags": [
+        "curse"
+      ],
+      "cost": 1,
+      "params": {},
+      "desc": "저주 시간이 다 되어 사라질 때 발동."
+    },
+    {
+      "id": "tc_death",
+      "name": "저주받은 죽음",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "onkill"
+      ],
+      "cost": 2,
+      "params": {},
+      "desc": "저주 걸린 적이 죽으면 그 자리에서 발동."
+    },
+    {
+      "id": "tc_spread",
+      "name": "옮겨 붙을 때",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "spread"
+      ],
+      "cost": 2,
+      "params": {
+        "icd": 0.5
+      },
+      "desc": "저주가 다른 적에게 옮겨 갈 때마다 발동."
+    },
+    {
+      "id": "tc_gaze",
+      "name": "2초 노려봄",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "aim"
+      ],
+      "cost": 1,
+      "params": {
+        "gaze": 2
+      },
+      "desc": "조준선에 같은 적을 2초 두면 발동."
+    },
+    {
+      "id": "tc_name",
+      "name": "세 번 부르기",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "counter"
+      ],
+      "cost": 1,
+      "params": {
+        "n": 3
+      },
+      "desc": "같은 적에게 세 번 연달아 걸면 발동."
+    },
+    {
+      "id": "tc_self",
+      "name": "내가 저주받음",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "risk"
+      ],
+      "cost": 1,
+      "params": {},
+      "desc": "내 몸에 저주가 걸리면 발동."
+    },
+    {
+      "id": "tc_three",
+      "name": "세 가지 저주",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "stack"
+      ],
+      "cost": 2,
+      "params": {
+        "kinds": 3
+      },
+      "desc": "한 적에게 서로 다른 저주 셋이 모이면 발동."
+    },
+    {
+      "id": "td_left",
+      "name": "왼칼",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "left"
+      ],
+      "cost": 0,
+      "params": {
+        "cd": {
+          "min": 0.4,
+          "max": 0.8
+        }
+      },
+      "desc": "왼칼 버튼. 빠르고 가볍다."
+    },
+    {
+      "id": "td_right",
+      "name": "오른칼",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "right"
+      ],
+      "cost": 0,
+      "params": {
+        "cd": {
+          "min": 0.5,
+          "max": 1
+        }
+      },
+      "desc": "오른칼 버튼. 느리고 묵직하다."
+    },
+    {
+      "id": "td_cross",
+      "name": "교차",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "cross"
+      ],
+      "cost": 1,
+      "params": {
+        "beat": {
+          "min": 3,
+          "max": 6
+        },
+        "cd": {
+          "min": 2,
+          "max": 5
+        }
+      },
+      "desc": "두 버튼을 함께. 쌓은 박자를 써서 발동."
+    },
+    {
+      "id": "td_alt",
+      "name": "번갈아 N타",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "rhythm"
+      ],
+      "cost": 1,
+      "params": {
+        "n": {
+          "min": 4,
+          "max": 8
+        }
+      },
+      "desc": "왼·오를 번갈아 N번 맞히면 발동."
+    },
+    {
+      "id": "td_beat",
+      "name": "박자 딱",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "rhythm",
+        "timing"
+      ],
+      "cost": 2,
+      "params": {
+        "window": 0.12
+      },
+      "desc": "앞 공격이 끝나는 순간에 다음 공격을 넣으면 발동."
+    },
+    {
+      "id": "td_break",
+      "name": "박자 끊김",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "rhythm",
+        "risk"
+      ],
+      "cost": 1,
+      "params": {},
+      "desc": "박자가 끊기는 순간, 쌓였던 박자만큼 발동."
+    },
+    {
+      "id": "td_back",
+      "name": "등 뒤에서",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "position"
+      ],
+      "cost": 1,
+      "params": {},
+      "desc": "적의 등 뒤에서 맞히면 발동."
+    },
+    {
+      "id": "td_parry",
+      "name": "칼로 쳐냄",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "timing"
+      ],
+      "cost": 2,
+      "params": {
+        "window": 0.15
+      },
+      "desc": "적 공격을 칼로 받아치면 발동."
+    },
+    {
+      "id": "td_dash",
+      "name": "스쳐 지나감",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "move"
+      ],
+      "cost": 1,
+      "params": {},
+      "desc": "대시로 적을 통과하는 순간 발동."
+    },
+    {
+      "id": "td_full",
+      "name": "박자 꽉 참",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "rhythm",
+        "trance"
+      ],
+      "cost": 2,
+      "params": {
+        "beat": 12
+      },
+      "desc": "박자가 12에 닿아 겹박이 시작되는 순간 발동."
+    },
+    {
+      "id": "td_tranceend",
+      "name": "겹박이 끝날 때",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "rhythm",
+        "trance"
+      ],
+      "cost": 1,
+      "params": {},
+      "desc": "겹박이 끝나며 숨이 차는 순간, 겹박 동안 벤 횟수만큼 발동."
+    },
+    {
+      "id": "td_twotags",
+      "name": "두 칼이 다를 때",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "cross",
+        "tag"
+      ],
+      "cost": 1,
+      "params": {
+        "icd": 1.5
+      },
+      "desc": "왼칼과 오른칼에 서로 다른 태그가 묻어 있는 채로 교차하면 발동."
+    }
+  ],
+  "shapes": [
+    {
+      "id": "f_self",
+      "name": "내 주변 원",
+      "who": "common",
+      "tags": [
+        "area"
+      ],
+      "cost": 1,
+      "params": {
+        "radius": {
+          "min": 60,
+          "max": 140
+        }
+      },
+      "desc": "나를 중심으로 둥글게."
+    },
+    {
+      "id": "f_cone",
+      "name": "앞쪽 부채꼴",
+      "who": "common",
+      "tags": [
+        "area"
+      ],
+      "cost": 1,
+      "params": {
+        "range": {
+          "min": 80,
+          "max": 160
+        },
+        "angle": {
+          "min": 50,
+          "max": 120
+        }
+      },
+      "desc": "바라보는 쪽으로 부채 모양."
+    },
+    {
+      "id": "f_line",
+      "name": "곧은 줄",
+      "who": "common",
+      "tags": [
+        "line"
+      ],
+      "cost": 1,
+      "params": {
+        "range": {
+          "min": 200,
+          "max": 420
+        },
+        "width": {
+          "min": 20,
+          "max": 50
+        }
+      },
+      "desc": "앞으로 길게 뻗는다."
+    },
+    {
+      "id": "f_ground",
+      "name": "바닥 장판",
+      "who": "common",
+      "tags": [
+        "zone"
+      ],
+      "cost": 2,
+      "params": {
+        "radius": {
+          "min": 50,
+          "max": 120
+        },
+        "dur": {
+          "min": 3,
+          "max": 8
+        }
+      },
+      "desc": "바닥에 남아 계속 작동한다."
+    },
+    {
+      "id": "f_point",
+      "name": "찍은 자리",
+      "who": "common",
+      "tags": [
+        "area"
+      ],
+      "cost": 1,
+      "params": {
+        "range": 300,
+        "radius": {
+          "min": 40,
+          "max": 90
+        }
+      },
+      "desc": "조준한 곳에 바로 생긴다."
+    },
+    {
+      "id": "f_near",
+      "name": "가장 가까운 적",
+      "who": "common",
+      "tags": [
+        "single"
+      ],
+      "cost": 1,
+      "params": {
+        "range": {
+          "min": 250,
+          "max": 400
+        }
+      },
+      "desc": "알아서 가장 가까운 적을 고른다."
+    },
+    {
+      "id": "fs_bash",
+      "name": "방패 후려치기",
+      "who": "shield",
+      "tags": [
+        "melee",
+        "shield",
+        "held"
+      ],
+      "cost": 1,
+      "params": {
+        "range": {
+          "min": 50,
+          "max": 80
+        },
+        "angle": {
+          "min": 100,
+          "max": 160
+        }
+      },
+      "desc": "손에 든 방패로 넓게 친다."
+    },
+    {
+      "id": "fs_rush",
+      "name": "방패 돌진",
+      "who": "shield",
+      "tags": [
+        "melee",
+        "shield",
+        "held",
+        "move"
+      ],
+      "cost": 2,
+      "params": {
+        "dist": {
+          "min": 140,
+          "max": 300
+        },
+        "width": 40
+      },
+      "desc": "방패를 앞세워 달려가 부딪힌 적을 민다."
+    },
+    {
+      "id": "fs_throw",
+      "name": "곧게 던지기",
+      "who": "shield",
+      "tags": [
+        "projectile",
+        "shield",
+        "thrown"
+      ],
+      "cost": 1,
+      "params": {
+        "range": {
+          "min": 300,
+          "max": 500
+        },
+        "speed": 500
+      },
+      "desc": "방패를 곧게 던진다. 주우러 가거나 불러와야 한다."
+    },
+    {
+      "id": "fs_boomer",
+      "name": "부메랑 던지기",
+      "who": "shield",
+      "tags": [
+        "projectile",
+        "shield",
+        "thrown"
+      ],
+      "cost": 2,
+      "params": {
+        "range": {
+          "min": 220,
+          "max": 360
+        }
+      },
+      "desc": "휘어져 날아갔다가 손으로 돌아온다."
+    },
+    {
+      "id": "fs_disc",
+      "name": "튕기는 원반",
+      "who": "shield",
+      "tags": [
+        "projectile",
+        "shield",
+        "thrown",
+        "wall"
+      ],
+      "cost": 2,
+      "params": {
+        "bounce": {
+          "min": 2,
+          "max": 6
+        }
+      },
+      "desc": "벽에 튕기며 방 안을 돌아다닌다."
+    },
+    {
+      "id": "fs_plant",
+      "name": "꽂아 세우기",
+      "who": "shield",
+      "tags": [
+        "wall",
+        "shield",
+        "planted"
+      ],
+      "cost": 2,
+      "params": {
+        "dur": {
+          "min": 4,
+          "max": 10
+        },
+        "width": {
+          "min": 70,
+          "max": 140
+        }
+      },
+      "desc": "방패를 땅에 꽂아 벽으로 쓴다. 그동안 나는 맨손."
+    },
+    {
+      "id": "fs_orbit",
+      "name": "맴도는 방패",
+      "who": "shield",
+      "tags": [
+        "orbit",
+        "shield"
+      ],
+      "cost": 2,
+      "params": {
+        "radius": {
+          "min": 60,
+          "max": 110
+        },
+        "turns": {
+          "min": 2,
+          "max": 6
+        }
+      },
+      "desc": "방패가 내 주위를 빙빙 돈다."
+    },
+    {
+      "id": "fs_slam",
+      "name": "내려찍기",
+      "who": "shield",
+      "tags": [
+        "area",
+        "shield",
+        "held"
+      ],
+      "cost": 1,
+      "params": {
+        "radius": {
+          "min": 70,
+          "max": 130
+        }
+      },
+      "desc": "방패 모서리로 땅을 찍어 둥글게 퍼진다."
+    },
+    {
+      "id": "fs_shove",
+      "name": "벽처럼 밀기",
+      "who": "shield",
+      "tags": [
+        "melee",
+        "shield",
+        "held",
+        "move"
+      ],
+      "cost": 2,
+      "params": {
+        "dist": {
+          "min": 100,
+          "max": 220
+        },
+        "width": {
+          "min": 90,
+          "max": 160
+        }
+      },
+      "desc": "넓은 방패 면으로 적 여럿을 한꺼번에 민다."
+    },
+    {
+      "id": "fs_sled",
+      "name": "방패 썰매",
+      "who": "shield",
+      "tags": [
+        "move",
+        "shield"
+      ],
+      "cost": 2,
+      "params": {
+        "dist": {
+          "min": 250,
+          "max": 450
+        }
+      },
+      "desc": "방패를 타고 미끄러진다. 지나간 길의 적이 튕겨 나간다."
+    },
+    {
+      "id": "fs_shards",
+      "name": "방패 조각",
+      "who": "shield",
+      "tags": [
+        "projectile",
+        "shield",
+        "thrown"
+      ],
+      "cost": 2,
+      "params": {
+        "count": {
+          "min": 3,
+          "max": 7
+        },
+        "angle": 60
+      },
+      "desc": "방패 겉면 조각이 부채꼴로 날아간다. 본체는 손에 남는다."
+    },
+    {
+      "id": "fs_chain",
+      "name": "사슬 방패",
+      "who": "shield",
+      "tags": [
+        "melee",
+        "shield",
+        "thrown"
+      ],
+      "cost": 2,
+      "params": {
+        "radius": {
+          "min": 110,
+          "max": 170
+        },
+        "turns": {
+          "min": 1,
+          "max": 3
+        }
+      },
+      "desc": "사슬에 매단 방패를 머리 위로 휘돌린다."
+    },
+    {
+      "id": "fs_top",
+      "name": "팽이 방패",
+      "who": "shield",
+      "tags": [
+        "summon",
+        "shield",
+        "planted"
+      ],
+      "cost": 3,
+      "params": {
+        "dur": {
+          "min": 4,
+          "max": 8
+        },
+        "wander": 120
+      },
+      "desc": "방패가 팽이처럼 돌며 방 안을 떠돈다."
+    },
+    {
+      "id": "fs_mirror",
+      "name": "거울 면",
+      "who": "shield",
+      "tags": [
+        "beam",
+        "shield",
+        "held",
+        "light"
+      ],
+      "cost": 2,
+      "params": {
+        "range": 350
+      },
+      "desc": "방패 면에 닿은 빛과 광선을 곧게 되쏜다."
+    },
+    {
+      "id": "fc_finger",
+      "name": "손가락질",
+      "who": "hex",
+      "tags": [
+        "single",
+        "curse"
+      ],
+      "cost": 1,
+      "params": {
+        "range": {
+          "min": 300,
+          "max": 450
+        }
+      },
+      "desc": "한 적을 가리켜 건다."
+    },
+    {
+      "id": "fc_fog",
+      "name": "저주 안개",
+      "who": "hex",
+      "tags": [
+        "zone",
+        "curse",
+        "smoke"
+      ],
+      "cost": 2,
+      "params": {
+        "radius": {
+          "min": 70,
+          "max": 130
+        },
+        "dur": {
+          "min": 5,
+          "max": 10
+        },
+        "drift": 30
+      },
+      "desc": "천천히 떠다니는 구름. 안에 있으면 계속 겹이 쌓인다."
+    },
+    {
+      "id": "fc_sigil",
+      "name": "바닥 문양",
+      "who": "hex",
+      "tags": [
+        "zone",
+        "curse"
+      ],
+      "cost": 2,
+      "params": {
+        "radius": {
+          "min": 60,
+          "max": 110
+        },
+        "dur": {
+          "min": 4,
+          "max": 8
+        }
+      },
+      "desc": "바닥에 그린 원. 밟은 적이 걸린다."
+    },
+    {
+      "id": "fc_stare",
+      "name": "노려보기",
+      "who": "hex",
+      "tags": [
+        "area",
+        "curse"
+      ],
+      "cost": 1,
+      "params": {
+        "range": {
+          "min": 200,
+          "max": 320
+        },
+        "angle": {
+          "min": 30,
+          "max": 60
+        }
+      },
+      "desc": "바라보는 동안 부채꼴 안의 적이 걸린다."
+    },
+    {
+      "id": "fc_ring",
+      "name": "전염 고리",
+      "who": "hex",
+      "tags": [
+        "area",
+        "curse",
+        "spread"
+      ],
+      "cost": 2,
+      "params": {
+        "radius": {
+          "min": 80,
+          "max": 150
+        }
+      },
+      "desc": "걸린 적을 중심으로 고리가 퍼진다."
+    },
+    {
+      "id": "fc_doll",
+      "name": "저주 인형",
+      "who": "hex",
+      "tags": [
+        "summon",
+        "curse",
+        "link"
+      ],
+      "cost": 3,
+      "params": {
+        "dur": {
+          "min": 8,
+          "max": 15
+        },
+        "links": {
+          "min": 3,
+          "max": 6
+        }
+      },
+      "desc": "인형을 세운다. 인형과 이어진 적은 인형이 받은 저주를 같이 받는다."
+    },
+    {
+      "id": "fc_thread",
+      "name": "그림자 실",
+      "who": "hex",
+      "tags": [
+        "link",
+        "curse",
+        "shadow"
+      ],
+      "cost": 2,
+      "params": {
+        "links": {
+          "min": 2,
+          "max": 6
+        },
+        "range": 200
+      },
+      "desc": "적과 적 사이를 실로 잇는다. 한쪽의 저주가 실을 타고 간다."
+    },
+    {
+      "id": "fc_whisper",
+      "name": "속삭임 물결",
+      "who": "hex",
+      "tags": [
+        "area",
+        "curse",
+        "echo"
+      ],
+      "cost": 2,
+      "params": {
+        "radius": {
+          "min": 150,
+          "max": 300
+        },
+        "speed": 120
+      },
+      "desc": "천천히 커지는 고리. 닿는 순서대로 걸린다."
+    },
+    {
+      "id": "fc_seed",
+      "name": "저주 씨앗",
+      "who": "hex",
+      "tags": [
+        "trap",
+        "curse"
+      ],
+      "cost": 1,
+      "params": {
+        "dur": 20,
+        "radius": 60
+      },
+      "desc": "땅이나 시체에 심는다. 밟으면 싹이 튼다."
+    },
+    {
+      "id": "fc_crow",
+      "name": "따라가는 까마귀",
+      "who": "hex",
+      "tags": [
+        "projectile",
+        "curse",
+        "homing"
+      ],
+      "cost": 2,
+      "params": {
+        "count": {
+          "min": 1,
+          "max": 3
+        },
+        "speed": 220
+      },
+      "desc": "적을 쫓아가 쪼지 않고 저주만 묻히고 사라진다."
+    },
+    {
+      "id": "fc_steps",
+      "name": "내 발자국",
+      "who": "hex",
+      "tags": [
+        "zone",
+        "curse",
+        "move"
+      ],
+      "cost": 2,
+      "params": {
+        "dur": {
+          "min": 3,
+          "max": 6
+        },
+        "width": 30
+      },
+      "desc": "내가 걸어간 길이 저주 길이 된다."
+    },
+    {
+      "id": "fc_rain",
+      "name": "검은 비",
+      "who": "hex",
+      "tags": [
+        "area",
+        "curse",
+        "water"
+      ],
+      "cost": 2,
+      "params": {
+        "radius": {
+          "min": 140,
+          "max": 220
+        },
+        "drops": {
+          "min": 8,
+          "max": 20
+        }
+      },
+      "desc": "넓은 곳에 빗방울처럼 떨어진다."
+    },
+    {
+      "id": "fc_shadow",
+      "name": "그림자에 걸기",
+      "who": "hex",
+      "tags": [
+        "single",
+        "curse",
+        "shadow"
+      ],
+      "cost": 2,
+      "params": {
+        "range": 350
+      },
+      "desc": "적 본체가 아닌 그림자에 건다. 방어막과 정면 방패를 무시한다."
+    },
+    {
+      "id": "fd_lslash",
+      "name": "왼 베기",
+      "who": "dual",
+      "tags": [
+        "melee",
+        "blade",
+        "left"
+      ],
+      "cost": 1,
+      "params": {
+        "range": {
+          "min": 55,
+          "max": 80
+        },
+        "angle": {
+          "min": 90,
+          "max": 140
+        }
+      },
+      "desc": "왼쪽에서 오른쪽으로 긋는 빠른 호."
+    },
+    {
+      "id": "fd_rslash",
+      "name": "오른 베기",
+      "who": "dual",
+      "tags": [
+        "melee",
+        "blade",
+        "right"
+      ],
+      "cost": 1,
+      "params": {
+        "range": {
+          "min": 65,
+          "max": 95
+        },
+        "angle": {
+          "min": 70,
+          "max": 120
+        }
+      },
+      "desc": "오른쪽에서 왼쪽으로 긋는 무거운 호."
+    },
+    {
+      "id": "fd_x",
+      "name": "십자 베기",
+      "who": "dual",
+      "tags": [
+        "melee",
+        "blade",
+        "cross"
+      ],
+      "cost": 2,
+      "params": {
+        "range": {
+          "min": 80,
+          "max": 120
+        }
+      },
+      "desc": "두 칼이 엑스 자로 겹친다. 겹친 한가운데가 가장 아프다."
+    },
+    {
+      "id": "fd_thrust",
+      "name": "찌르며 돌파",
+      "who": "dual",
+      "tags": [
+        "line",
+        "blade",
+        "move"
+      ],
+      "cost": 2,
+      "params": {
+        "dist": {
+          "min": 120,
+          "max": 260
+        }
+      },
+      "desc": "앞으로 쏘아져 나가며 꿰뚫는다."
+    },
+    {
+      "id": "fd_whirl",
+      "name": "회오리",
+      "who": "dual",
+      "tags": [
+        "area",
+        "blade"
+      ],
+      "cost": 2,
+      "params": {
+        "radius": {
+          "min": 70,
+          "max": 120
+        },
+        "turns": {
+          "min": 2,
+          "max": 5
+        }
+      },
+      "desc": "두 칼을 펴고 돈다. 왼·오가 번갈아 맞는다."
+    },
+    {
+      "id": "fd_pin",
+      "name": "칼 던져 꽂기",
+      "who": "dual",
+      "tags": [
+        "projectile",
+        "blade",
+        "planted"
+      ],
+      "cost": 2,
+      "params": {
+        "range": {
+          "min": 250,
+          "max": 400
+        }
+      },
+      "desc": "칼 한 자루를 던져 꽂는다. 다시 누르면 그 자리로 간다."
+    },
+    {
+      "id": "fd_after",
+      "name": "잔상 베기",
+      "who": "dual",
+      "tags": [
+        "line",
+        "blade",
+        "delay"
+      ],
+      "cost": 2,
+      "params": {
+        "dist": {
+          "min": 150,
+          "max": 280
+        },
+        "delay": 0.6
+      },
+      "desc": "지나간 길이 조금 뒤에 한꺼번에 베인다."
+    },
+    {
+      "id": "fd_scissor",
+      "name": "가위",
+      "who": "dual",
+      "tags": [
+        "area",
+        "blade",
+        "cross"
+      ],
+      "cost": 2,
+      "params": {
+        "range": {
+          "min": 140,
+          "max": 220
+        }
+      },
+      "desc": "두 칼날이 양옆에서 가운데로 닫힌다. 가운데에 낀 적이 크게 다친다."
+    },
+    {
+      "id": "fd_zigzag",
+      "name": "지그재그",
+      "who": "dual",
+      "tags": [
+        "line",
+        "blade",
+        "move"
+      ],
+      "cost": 3,
+      "params": {
+        "hops": {
+          "min": 3,
+          "max": 5
+        },
+        "dist": 80
+      },
+      "desc": "적에서 적으로 꺾이며 뛰어다닌다."
+    },
+    {
+      "id": "fd_fan",
+      "name": "칼비",
+      "who": "dual",
+      "tags": [
+        "projectile",
+        "blade"
+      ],
+      "cost": 2,
+      "params": {
+        "count": {
+          "min": 6,
+          "max": 12
+        },
+        "range": 200
+      },
+      "desc": "작은 칼을 둥글게 뿌린다. 홀수 번째는 왼칼, 짝수 번째는 오른칼."
+    },
+    {
+      "id": "fd_twin",
+      "name": "그림자 짝",
+      "who": "dual",
+      "tags": [
+        "summon",
+        "blade",
+        "shadow"
+      ],
+      "cost": 3,
+      "params": {
+        "dur": {
+          "min": 4,
+          "max": 8
+        }
+      },
+      "desc": "내 반대 손 칼을 든 그림자가 맞은편에서 똑같이 벤다."
+    },
+    {
+      "id": "fd_arc",
+      "name": "등 뒤로 돌기",
+      "who": "dual",
+      "tags": [
+        "move",
+        "blade",
+        "position"
+      ],
+      "cost": 2,
+      "params": {
+        "range": 200
+      },
+      "desc": "반원을 그리며 적 등 뒤로 돌아가 벤다."
+    }
+  ],
+  "effects": [
+    {
+      "id": "e_push",
+      "name": "밀치기",
+      "who": "common",
+      "tags": [
+        "knock"
+      ],
+      "ops": [
+        "push"
+      ],
+      "cost": 1,
+      "params": {
+        "dist": {
+          "min": 60,
+          "max": 220
+        }
+      },
+      "desc": "적을 뒤로 민다."
+    },
+    {
+      "id": "e_pull",
+      "name": "끌어오기",
+      "who": "common",
+      "tags": [
+        "knock"
+      ],
+      "ops": [
+        "pull"
+      ],
+      "cost": 1,
+      "params": {
+        "dist": {
+          "min": 60,
+          "max": 200
+        }
+      },
+      "desc": "적을 내 쪽이나 중심으로 당긴다."
+    },
+    {
+      "id": "e_stun",
+      "name": "멍하게",
+      "who": "common",
+      "tags": [
+        "stun"
+      ],
+      "ops": [
+        "stun"
+      ],
+      "cost": 2,
+      "params": {
+        "dur": {
+          "min": 0.5,
+          "max": 1.5
+        }
+      },
+      "desc": "잠깐 아무것도 못 하게 한다."
+    },
+    {
+      "id": "e_slow",
+      "name": "느리게",
+      "who": "common",
+      "tags": [
+        "slow"
+      ],
+      "ops": [
+        "slow"
+      ],
+      "cost": 1,
+      "params": {
+        "pct": {
+          "min": 0.2,
+          "max": 0.6
+        },
+        "dur": {
+          "min": 2,
+          "max": 5
+        }
+      },
+      "desc": "움직임을 늦춘다."
+    },
+    {
+      "id": "e_mark",
+      "name": "표식",
+      "who": "common",
+      "tags": [
+        "mark"
+      ],
+      "ops": [
+        "mark"
+      ],
+      "cost": 1,
+      "params": {
+        "dur": {
+          "min": 5,
+          "max": 10
+        },
+        "amp": {
+          "min": 0.15,
+          "max": 0.4
+        }
+      },
+      "desc": "표식이 붙은 적은 내 다음 공격을 더 아프게 받는다."
+    },
+    {
+      "id": "e_guard",
+      "name": "보호막",
+      "who": "common",
+      "tags": [
+        "ward"
+      ],
+      "ops": [
+        "shield"
+      ],
+      "cost": 1,
+      "params": {
+        "amount": {
+          "min": 10,
+          "max": 40
+        },
+        "dur": 4
+      },
+      "desc": "잠깐 피해를 대신 받는 막."
+    },
+    {
+      "id": "e_mend",
+      "name": "숨 돌리기",
+      "who": "common",
+      "tags": [
+        "heal"
+      ],
+      "ops": [
+        "heal"
+      ],
+      "cost": 2,
+      "params": {
+        "pct": {
+          "min": 0.01,
+          "max": 0.04
+        }
+      },
+      "desc": "체력을 아주 조금 되찾는다. 초당 상한이 있다."
+    },
+    {
+      "id": "e_refill",
+      "name": "다시 채움",
+      "who": "common",
+      "tags": [
+        "time"
+      ],
+      "ops": [
+        "buff"
+      ],
+      "cost": 2,
+      "params": {
+        "cdr": {
+          "min": 0.1,
+          "max": 0.3
+        }
+      },
+      "desc": "다른 스킬의 기다리는 시간을 줄인다."
+    },
+    {
+      "id": "es_impact",
+      "name": "쾅",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "impact"
+      ],
+      "ops": [
+        "damage"
+      ],
+      "cost": 1,
+      "params": {
+        "mult": {
+          "min": 1,
+          "max": 2.2
+        }
+      },
+      "desc": "방패가 부딪힌 만큼 아프다. 방패전사의 기본 피해."
+    },
+    {
+      "id": "es_crush",
+      "name": "벽에 짓누름",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "impact",
+        "wall"
+      ],
+      "ops": [
+        "damage",
+        "push"
+      ],
+      "cost": 2,
+      "params": {
+        "mult": {
+          "min": 1.5,
+          "max": 3
+        }
+      },
+      "desc": "밀려난 적이 벽이나 꽂힌 방패에 닿으면 큰 피해."
+    },
+    {
+      "id": "es_reflect",
+      "name": "되돌려 주기",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "reflect"
+      ],
+      "ops": [
+        "reflect"
+      ],
+      "cost": 1,
+      "params": {
+        "pct": {
+          "min": 0.8,
+          "max": 2
+        }
+      },
+      "desc": "막은 투사체와 타격을 준 쪽으로 되돌린다."
+    },
+    {
+      "id": "es_release",
+      "name": "모았다 터뜨림",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "stored"
+      ],
+      "ops": [
+        "absorb",
+        "damage"
+      ],
+      "cost": 2,
+      "params": {
+        "keep": {
+          "min": 0.5,
+          "max": 1.2
+        },
+        "capx": 6
+      },
+      "desc": "막아서 모은 피해를 방패 충격으로 한 번에 내보낸다."
+    },
+    {
+      "id": "es_ricochet",
+      "name": "이 적에서 저 적으로",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "chain"
+      ],
+      "ops": [
+        "chain",
+        "damage"
+      ],
+      "cost": 2,
+      "params": {
+        "hops": {
+          "min": 2,
+          "max": 5
+        },
+        "falloff": 0.8
+      },
+      "desc": "방패가 적 사이를 튕겨 다닌다."
+    },
+    {
+      "id": "es_taunt",
+      "name": "나만 봐",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "taunt"
+      ],
+      "ops": [
+        "debuff"
+      ],
+      "cost": 1,
+      "params": {
+        "dur": {
+          "min": 3,
+          "max": 6
+        },
+        "radius": 150
+      },
+      "desc": "주변 적이 나만 노린다. 막을 것이 많아진다."
+    },
+    {
+      "id": "es_ride",
+      "name": "태워서 던짐",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "knock"
+      ],
+      "ops": [
+        "push",
+        "transform"
+      ],
+      "cost": 2,
+      "params": {
+        "dist": {
+          "min": 200,
+          "max": 350
+        },
+        "mult": {
+          "min": 1.2,
+          "max": 2
+        }
+      },
+      "desc": "적을 방패에 얹어 던진다. 날아가는 적이 탄환이 된다."
+    },
+    {
+      "id": "es_quake",
+      "name": "땅 울림",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "impact",
+        "stone"
+      ],
+      "ops": [
+        "damage",
+        "stun"
+      ],
+      "cost": 2,
+      "params": {
+        "radius": {
+          "min": 90,
+          "max": 160
+        },
+        "mult": {
+          "min": 0.8,
+          "max": 1.4
+        }
+      },
+      "desc": "방패가 닿은 땅이 둥글게 흔들린다."
+    },
+    {
+      "id": "es_clone",
+      "name": "방패 한 장 더",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "summon"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "cost": 3,
+      "params": {
+        "count": {
+          "min": 1,
+          "max": 2
+        },
+        "dur": 5,
+        "power": 0.5
+      },
+      "desc": "힘이 절반인 헛방패가 똑같이 따라 한다."
+    },
+    {
+      "id": "es_grow",
+      "name": "커지는 방패",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "giant"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "cost": 2,
+      "params": {
+        "scale": {
+          "min": 1.3,
+          "max": 2.2
+        },
+        "dur": 5
+      },
+      "desc": "방패가 커진다. 막는 폭과 치는 폭이 같이 넓어진다."
+    },
+    {
+      "id": "es_spike",
+      "name": "가시 면",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "thorn"
+      ],
+      "ops": [
+        "aura",
+        "damage"
+      ],
+      "cost": 1,
+      "params": {
+        "mult": {
+          "min": 0.3,
+          "max": 0.6
+        }
+      },
+      "desc": "방패 면에 닿기만 해도 다친다."
+    },
+    {
+      "id": "es_magnet",
+      "name": "탄 모으기",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "metal",
+        "gravity"
+      ],
+      "ops": [
+        "pull",
+        "absorb"
+      ],
+      "cost": 2,
+      "params": {
+        "radius": {
+          "min": 120,
+          "max": 220
+        }
+      },
+      "desc": "주변 탄환이 방패로 빨려 들어 박힌다. 박힌 탄은 다음 던지기에 실린다."
+    },
+    {
+      "id": "es_billiard",
+      "name": "박치기 당구",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "knock"
+      ],
+      "ops": [
+        "push",
+        "chain",
+        "damage"
+      ],
+      "cost": 2,
+      "params": {
+        "mult": {
+          "min": 0.6,
+          "max": 1.2
+        }
+      },
+      "desc": "밀린 적이 다른 적에 부딪히면 둘 다 다친다."
+    },
+    {
+      "id": "es_bell",
+      "name": "방패 종",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "echo"
+      ],
+      "ops": [
+        "stun",
+        "chain"
+      ],
+      "cost": 2,
+      "params": {
+        "radius": {
+          "min": 100,
+          "max": 180
+        },
+        "dur": {
+          "min": 0.6,
+          "max": 1.2
+        }
+      },
+      "desc": "방패를 종처럼 울려 소리로 멍하게 만든다."
+    },
+    {
+      "id": "es_lid",
+      "name": "뚜껑 덮기",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "trap"
+      ],
+      "ops": [
+        "transform",
+        "stun"
+      ],
+      "cost": 3,
+      "params": {
+        "dur": {
+          "min": 2,
+          "max": 4
+        }
+      },
+      "desc": "작은 적을 방패 밑에 가둔다. 그 위를 밟고 지나가면 짓눌린다."
+    },
+    {
+      "id": "es_wallwalk",
+      "name": "벽 세우고 밀기",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "wall"
+      ],
+      "ops": [
+        "spawn",
+        "push"
+      ],
+      "cost": 2,
+      "params": {
+        "dur": 3,
+        "dist": 120
+      },
+      "desc": "꽂힌 방패가 스스로 앞으로 밀고 나간다."
+    },
+    {
+      "id": "ec_rot",
+      "name": "썩음",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "poison"
+      ],
+      "ops": [
+        "dot"
+      ],
+      "cost": 1,
+      "params": {
+        "dps": {
+          "min": 0.25,
+          "max": 0.5
+        },
+        "dur": {
+          "min": 6,
+          "max": 10
+        },
+        "stack": 8
+      },
+      "desc": "기본 저주. 천천히 오래 아프다."
+    },
+    {
+      "id": "ec_burn",
+      "name": "속 타는 저주",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "fire"
+      ],
+      "ops": [
+        "dot"
+      ],
+      "cost": 1,
+      "params": {
+        "dps": {
+          "min": 0.5,
+          "max": 0.9
+        },
+        "dur": {
+          "min": 3,
+          "max": 5
+        },
+        "stack": 5
+      },
+      "desc": "짧고 뜨겁다. 적이 달릴수록 더 탄다."
+    },
+    {
+      "id": "ec_bleed",
+      "name": "걸음마다 피",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "blood"
+      ],
+      "ops": [
+        "dot"
+      ],
+      "cost": 1,
+      "params": {
+        "perstep": {
+          "min": 0.04,
+          "max": 0.08
+        },
+        "dur": 8,
+        "stack": 6
+      },
+      "desc": "움직인 거리만큼 아프다. 가만히 있으면 안 아프다."
+    },
+    {
+      "id": "ec_heavy",
+      "name": "가만히 못 있는 저주",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "gravity"
+      ],
+      "ops": [
+        "dot"
+      ],
+      "cost": 1,
+      "params": {
+        "dps": {
+          "min": 0.6,
+          "max": 1
+        },
+        "dur": 6,
+        "stack": 4
+      },
+      "desc": "서 있을 때만 아프다. 걸음마다 피와 함께 걸면 달아날 곳이 없다."
+    },
+    {
+      "id": "ec_stack",
+      "name": "겹 더하기",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "stack"
+      ],
+      "ops": [
+        "repeat"
+      ],
+      "cost": 1,
+      "params": {
+        "add": {
+          "min": 1,
+          "max": 3
+        }
+      },
+      "desc": "이미 걸린 저주의 겹을 올린다."
+    },
+    {
+      "id": "ec_plague",
+      "name": "옮겨 붙기",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "spread"
+      ],
+      "ops": [
+        "spread"
+      ],
+      "cost": 2,
+      "params": {
+        "radius": {
+          "min": 80,
+          "max": 140
+        },
+        "share": {
+          "min": 0.5,
+          "max": 1
+        }
+      },
+      "desc": "가까운 적에게 같은 저주가 번진다."
+    },
+    {
+      "id": "ec_burst",
+      "name": "한꺼번에 갚기",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "detonate"
+      ],
+      "ops": [
+        "detonate"
+      ],
+      "cost": 2,
+      "params": {
+        "pct": {
+          "min": 0.6,
+          "max": 1
+        }
+      },
+      "desc": "남은 저주 피해를 지금 다 받게 한다. 저주는 사라진다."
+    },
+    {
+      "id": "ec_long",
+      "name": "끝나지 않게",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "time"
+      ],
+      "ops": [
+        "buff"
+      ],
+      "cost": 1,
+      "params": {
+        "addDur": {
+          "min": 2,
+          "max": 5
+        }
+      },
+      "desc": "걸린 저주의 남은 시간을 늘린다."
+    },
+    {
+      "id": "ec_move",
+      "name": "떠넘기기",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "spread"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "cost": 1,
+      "params": {
+        "range": 200
+      },
+      "desc": "한 적의 저주를 통째로 다른 적에게 옮긴다."
+    },
+    {
+      "id": "ec_weak",
+      "name": "약한 살",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "mark"
+      ],
+      "ops": [
+        "debuff"
+      ],
+      "cost": 1,
+      "params": {
+        "amp": {
+          "min": 0.15,
+          "max": 0.4
+        },
+        "dur": 6
+      },
+      "desc": "저주 피해를 더 크게 받게 한다."
+    },
+    {
+      "id": "ec_fear",
+      "name": "겁먹음",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "dream"
+      ],
+      "ops": [
+        "debuff"
+      ],
+      "cost": 2,
+      "params": {
+        "dur": {
+          "min": 1.5,
+          "max": 3
+        }
+      },
+      "desc": "겁먹고 달아난다. 걸음마다 피와 잘 맞는다."
+    },
+    {
+      "id": "ec_mad",
+      "name": "서로 싸워라",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "dream"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "cost": 3,
+      "params": {
+        "dur": {
+          "min": 3,
+          "max": 6
+        }
+      },
+      "desc": "적이 옆의 적을 친다. 적끼리 준 피해는 내 것이 아니다."
+    },
+    {
+      "id": "ec_debt",
+      "name": "빚",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "gold"
+      ],
+      "ops": [
+        "dot",
+        "reflect"
+      ],
+      "cost": 2,
+      "params": {
+        "pct": {
+          "min": 0.5,
+          "max": 1
+        },
+        "dur": 6
+      },
+      "desc": "적이 남에게 준 피해가 자기에게 저주로 돌아온다."
+    },
+    {
+      "id": "ec_echo",
+      "name": "죽어도 남는 저주",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "echo"
+      ],
+      "ops": [
+        "spread"
+      ],
+      "cost": 2,
+      "params": {
+        "radius": 120,
+        "share": {
+          "min": 0.5,
+          "max": 1
+        }
+      },
+      "desc": "죽으면 가까운 적에게 남은 겹이 넘어간다."
+    },
+    {
+      "id": "ec_doom",
+      "name": "남은 시간",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "time"
+      ],
+      "ops": [
+        "delay",
+        "dot"
+      ],
+      "cost": 2,
+      "params": {
+        "wait": {
+          "min": 4,
+          "max": 8
+        },
+        "mult": {
+          "min": 4,
+          "max": 8
+        }
+      },
+      "desc": "머리 위에 숫자가 뜬다. 0이 되면 아주 큰 한 번의 틱."
+    },
+    {
+      "id": "ec_puppet",
+      "name": "저주 일꾼",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "bone",
+        "summon"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "cost": 3,
+      "params": {
+        "dur": {
+          "min": 6,
+          "max": 10
+        }
+      },
+      "desc": "저주로 죽은 적이 일어나 다른 적을 껴안고 저주를 묻힌다."
+    },
+    {
+      "id": "ec_sour",
+      "name": "약이 독으로",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "salt"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "cost": 2,
+      "params": {
+        "dur": {
+          "min": 5,
+          "max": 8
+        }
+      },
+      "desc": "적이 받는 회복이 모두 저주 틱으로 바뀐다."
+    },
+    {
+      "id": "ec_mirror",
+      "name": "내 아픔 나누기",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "blood"
+      ],
+      "ops": [
+        "dot"
+      ],
+      "cost": 2,
+      "params": {
+        "share": {
+          "min": 0.5,
+          "max": 1
+        },
+        "dur": 5
+      },
+      "desc": "내가 받은 피해만큼 저주받은 적 모두가 틱으로 나눠 받는다."
+    },
+    {
+      "id": "ed_cut",
+      "name": "베기",
+      "who": "dual",
+      "tags": [
+        "blade"
+      ],
+      "ops": [
+        "damage"
+      ],
+      "cost": 1,
+      "params": {
+        "mult": {
+          "min": 0.6,
+          "max": 1.2
+        }
+      },
+      "desc": "칼로 벤다. 쌍검사의 기본 피해."
+    },
+    {
+      "id": "ed_flurry",
+      "name": "연달아 베기",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "rhythm"
+      ],
+      "ops": [
+        "damage",
+        "repeat"
+      ],
+      "cost": 2,
+      "params": {
+        "hits": {
+          "min": 3,
+          "max": 6
+        },
+        "mult": {
+          "min": 0.3,
+          "max": 0.5
+        }
+      },
+      "desc": "왼·오·왼·오로 짧게 여러 번."
+    },
+    {
+      "id": "ed_beat",
+      "name": "박자 쌓기",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "rhythm"
+      ],
+      "ops": [
+        "buff"
+      ],
+      "cost": 1,
+      "params": {
+        "add": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      "desc": "박자를 덤으로 더 쌓는다."
+    },
+    {
+      "id": "ed_finish",
+      "name": "교차 마무리",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "cross"
+      ],
+      "ops": [
+        "damage"
+      ],
+      "cost": 2,
+      "params": {
+        "perbeat": {
+          "min": 0.25,
+          "max": 0.5
+        }
+      },
+      "desc": "쌓인 박자를 모두 써서 한 번에 벤다."
+    },
+    {
+      "id": "ed_scar",
+      "name": "칼자국",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "mark"
+      ],
+      "ops": [
+        "mark",
+        "delay"
+      ],
+      "cost": 1,
+      "params": {
+        "dur": 5,
+        "mult": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      "desc": "칼자국을 남긴다. 반대 손 칼로 다시 베면 터진다."
+    },
+    {
+      "id": "ed_riposte",
+      "name": "받아치기",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "timing"
+      ],
+      "ops": [
+        "reflect",
+        "damage"
+      ],
+      "cost": 2,
+      "params": {
+        "mult": {
+          "min": 1.5,
+          "max": 3
+        }
+      },
+      "desc": "쳐낸 직후 한 번 크게 벤다."
+    },
+    {
+      "id": "ed_chase",
+      "name": "그림자 덧베기",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "shadow"
+      ],
+      "ops": [
+        "repeat",
+        "delay"
+      ],
+      "cost": 2,
+      "params": {
+        "mult": {
+          "min": 0.3,
+          "max": 0.6
+        },
+        "delay": 0.3
+      },
+      "desc": "벤 자리를 그림자 칼이 한 번 더 벤다."
+    },
+    {
+      "id": "ed_pierce",
+      "name": "꿰뚫기",
+      "who": "dual",
+      "tags": [
+        "blade"
+      ],
+      "ops": [
+        "damage"
+      ],
+      "cost": 1,
+      "params": {
+        "pierce": {
+          "min": 2,
+          "max": 5
+        },
+        "mult": {
+          "min": 0.7,
+          "max": 1
+        }
+      },
+      "desc": "줄지어 선 적을 모두 지나간다."
+    },
+    {
+      "id": "ed_execute",
+      "name": "끝내기",
+      "who": "dual",
+      "tags": [
+        "blade"
+      ],
+      "ops": [
+        "damage"
+      ],
+      "cost": 2,
+      "params": {
+        "below": {
+          "min": 0.15,
+          "max": 0.25
+        },
+        "mult": 3
+      },
+      "desc": "체력이 얼마 안 남은 적에게 세 배."
+    },
+    {
+      "id": "ed_wave",
+      "name": "칼바람",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "wind",
+        "projectile"
+      ],
+      "ops": [
+        "damage"
+      ],
+      "cost": 2,
+      "params": {
+        "range": {
+          "min": 150,
+          "max": 300
+        },
+        "mult": {
+          "min": 0.5,
+          "max": 0.9
+        }
+      },
+      "desc": "벤 방향으로 바람 칼날이 날아간다."
+    },
+    {
+      "id": "ed_lcoat",
+      "name": "왼칼에 바르기",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "left"
+      ],
+      "ops": [
+        "buff"
+      ],
+      "cost": 1,
+      "params": {
+        "dur": {
+          "min": 6,
+          "max": 10
+        }
+      },
+      "desc": "왼칼에 속성 태그 하나를 입힌다."
+    },
+    {
+      "id": "ed_rcoat",
+      "name": "오른칼에 바르기",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "right"
+      ],
+      "ops": [
+        "buff"
+      ],
+      "cost": 1,
+      "params": {
+        "dur": {
+          "min": 6,
+          "max": 10
+        }
+      },
+      "desc": "오른칼에 속성 태그 하나를 입힌다."
+    },
+    {
+      "id": "ed_fuse",
+      "name": "두 칼 부딪치기",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "cross"
+      ],
+      "ops": [
+        "detonate"
+      ],
+      "cost": 2,
+      "params": {
+        "mult": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      "desc": "왼칼과 오른칼의 태그를 그 자리에서 반응시킨다."
+    },
+    {
+      "id": "ed_swap",
+      "name": "칼 바꿔 쥐기",
+      "who": "dual",
+      "tags": [
+        "blade"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "cost": 1,
+      "params": {
+        "dur": 5
+      },
+      "desc": "왼칼과 오른칼의 성질을 서로 바꾼다. 바꾼 직후 첫 타가 세다."
+    },
+    {
+      "id": "ed_drain",
+      "name": "피 마시는 날",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "blood"
+      ],
+      "ops": [
+        "damage",
+        "heal"
+      ],
+      "cost": 2,
+      "params": {
+        "leech": {
+          "min": 0.03,
+          "max": 0.08
+        }
+      },
+      "desc": "벤 만큼 조금 되찾는다."
+    },
+    {
+      "id": "ed_haste",
+      "name": "점점 빠르게",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "rhythm"
+      ],
+      "ops": [
+        "buff"
+      ],
+      "cost": 1,
+      "params": {
+        "perbeat": {
+          "min": 0.03,
+          "max": 0.06
+        },
+        "cap": 0.6
+      },
+      "desc": "박자가 쌓일수록 손이 빨라진다."
+    },
+    {
+      "id": "ed_ghost",
+      "name": "잔상 터뜨리기",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "shadow"
+      ],
+      "ops": [
+        "spawn",
+        "detonate"
+      ],
+      "cost": 2,
+      "params": {
+        "count": {
+          "min": 2,
+          "max": 4
+        },
+        "mult": 0.6
+      },
+      "desc": "남겨 둔 잔상이 한꺼번에 벤다."
+    },
+    {
+      "id": "hl_deflect",
+      "name": "칼등 쳐내기",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "left",
+        "heritage",
+        "reflect"
+      ],
+      "ops": [
+        "reflect"
+      ],
+      "cost": 1,
+      "params": {
+        "pct": {
+          "min": 0.5,
+          "max": 1
+        },
+        "arc": 70
+      },
+      "desc": "방패의 가르침. 왼칼을 휘두르는 순간 앞에서 오는 탄환을 쳐내 되돌린다. 막기는 아니다. 휘두르는 동안만."
+    },
+    {
+      "id": "hl_shove",
+      "name": "어깨로 밀기",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "left",
+        "heritage",
+        "knock"
+      ],
+      "ops": [
+        "push",
+        "damage"
+      ],
+      "cost": 1,
+      "params": {
+        "dist": {
+          "min": 80,
+          "max": 180
+        },
+        "mult": {
+          "min": 0.6,
+          "max": 1.2
+        }
+      },
+      "desc": "방패의 가르침. 왼칼 자루로 밀친다. 밀린 적이 벽에 닿으면 한 번 더 베인다."
+    },
+    {
+      "id": "hl_bank",
+      "name": "튕기는 왼칼",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "left",
+        "heritage",
+        "thrown",
+        "wall"
+      ],
+      "ops": [
+        "damage",
+        "chain"
+      ],
+      "cost": 2,
+      "params": {
+        "bounce": {
+          "min": 2,
+          "max": 4
+        },
+        "mult": {
+          "min": 0.5,
+          "max": 0.8
+        }
+      },
+      "desc": "방패의 가르침. 왼칼을 던지면 벽에 튕기다 손으로 돌아온다. 돌아올 때까지는 오른칼뿐."
+    },
+    {
+      "id": "hl_store",
+      "name": "맞은 만큼 갚기",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "left",
+        "heritage",
+        "stored"
+      ],
+      "ops": [
+        "absorb",
+        "damage"
+      ],
+      "cost": 2,
+      "params": {
+        "keep": {
+          "min": 0.4,
+          "max": 0.8
+        },
+        "capx": 4
+      },
+      "desc": "방패의 가르침. 왼칼로 쳐낸 피해를 모아 다음 교차에 얹는다."
+    },
+    {
+      "id": "hl_carom",
+      "name": "밀어서 부딪치기",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "left",
+        "heritage",
+        "knock"
+      ],
+      "ops": [
+        "push",
+        "chain",
+        "damage"
+      ],
+      "cost": 2,
+      "params": {
+        "mult": {
+          "min": 0.5,
+          "max": 0.9
+        }
+      },
+      "desc": "방패의 가르침. 왼칼에 밀린 적이 다른 적에 부딪히면 둘 다 베인다."
+    },
+    {
+      "id": "hl_stake",
+      "name": "왼칼 말뚝",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "left",
+        "heritage",
+        "planted",
+        "wall"
+      ],
+      "ops": [
+        "spawn",
+        "stun"
+      ],
+      "cost": 2,
+      "params": {
+        "dur": {
+          "min": 3,
+          "max": 5
+        }
+      },
+      "desc": "방패의 가르침. 왼칼을 꽂아 작은 말뚝을 세운다. 탄환 몇 발을 막고, 밀린 적이 부딪히면 멍해진다."
+    },
+    {
+      "id": "hr_fester",
+      "name": "덧나는 상처",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "right",
+        "heritage",
+        "curse"
+      ],
+      "ops": [
+        "damage",
+        "dot"
+      ],
+      "cost": 1,
+      "params": {
+        "dps": {
+          "min": 0.2,
+          "max": 0.4
+        },
+        "dur": {
+          "min": 4,
+          "max": 6
+        },
+        "stack": 5
+      },
+      "desc": "저주의 가르침. 오른칼에 베인 자리가 덧나 겹으로 쌓인다."
+    },
+    {
+      "id": "hr_limp",
+      "name": "절뚝이는 상처",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "right",
+        "heritage",
+        "curse",
+        "blood"
+      ],
+      "ops": [
+        "damage",
+        "dot"
+      ],
+      "cost": 1,
+      "params": {
+        "perstep": {
+          "min": 0.03,
+          "max": 0.06
+        },
+        "dur": 6,
+        "stack": 4
+      },
+      "desc": "저주의 가르침. 오른칼에 베인 적은 움직일수록 아프다."
+    },
+    {
+      "id": "hr_catch",
+      "name": "옮는 상처",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "right",
+        "heritage",
+        "curse",
+        "spread"
+      ],
+      "ops": [
+        "spread"
+      ],
+      "cost": 2,
+      "params": {
+        "radius": {
+          "min": 70,
+          "max": 120
+        },
+        "share": 0.5
+      },
+      "desc": "저주의 가르침. 상처 난 적이 죽으면 가까운 적에게 상처가 절반 겹으로 옮는다."
+    },
+    {
+      "id": "hr_open",
+      "name": "상처 벌리기",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "cross",
+        "heritage",
+        "curse",
+        "detonate"
+      ],
+      "ops": [
+        "detonate"
+      ],
+      "cost": 2,
+      "params": {
+        "pct": {
+          "min": 0.5,
+          "max": 0.9
+        }
+      },
+      "desc": "저주의 가르침. 교차로 베면 그 적의 남은 상처를 한 번에 치른다."
+    },
+    {
+      "id": "hr_late",
+      "name": "늦게 오는 베임",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "right",
+        "heritage",
+        "curse",
+        "time"
+      ],
+      "ops": [
+        "delay",
+        "damage"
+      ],
+      "cost": 2,
+      "params": {
+        "wait": {
+          "min": 2,
+          "max": 4
+        },
+        "mult": {
+          "min": 1.8,
+          "max": 3
+        }
+      },
+      "desc": "저주의 가르침. 오른칼에 베인 적 머리 위에 숫자가 뜬다. 0이 되면 한 번 더 크게 베인다."
+    },
+    {
+      "id": "hr_dread",
+      "name": "서슬",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "right",
+        "heritage",
+        "curse",
+        "dream"
+      ],
+      "ops": [
+        "debuff"
+      ],
+      "cost": 2,
+      "params": {
+        "dur": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      "desc": "저주의 가르침. 상처가 세 겹 넘은 적은 오른칼을 보면 겁먹고 달아난다."
+    },
+    {
+      "id": "es_bladed",
+      "name": "칼 박힌 방패",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "blade",
+        "gift"
+      ],
+      "ops": [
+        "damage",
+        "dot"
+      ],
+      "cost": 2,
+      "params": {
+        "mult": {
+          "min": 0.8,
+          "max": 1.4
+        },
+        "bleed": 0.2,
+        "unlock": "dual10"
+      },
+      "desc": "제자의 답례. 방패 테두리에 칼날이 돋는다. 스친 적이 피를 흘린다. 쌍검사 레벨 10에 풀린다."
+    },
+    {
+      "id": "ec_tempo",
+      "name": "박자 저주",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "rhythm",
+        "gift"
+      ],
+      "ops": [
+        "dot"
+      ],
+      "cost": 2,
+      "params": {
+        "dps": {
+          "min": 0.4,
+          "max": 0.7
+        },
+        "dur": 8,
+        "stack": 6,
+        "unlock": "dual10"
+      },
+      "desc": "제자의 답례. 틱이 세게·약하게 번갈아 온다. 센 틱 순간에 다시 걸면 겹이 하나 더 쌓인다. 쌍검사 레벨 10에 풀린다."
+    }
+  ],
+  "modifiers": [
+    {
+      "id": "m_fork",
+      "name": "세 갈래",
+      "who": "common",
+      "tags": [
+        "form"
+      ],
+      "cost": 2,
+      "params": {
+        "add": 2,
+        "mult": 0.6
+      },
+      "desc": "하나가 셋으로 갈라진다. 하나하나는 약해진다."
+    },
+    {
+      "id": "m_chain",
+      "name": "옮겨 타기",
+      "who": "common",
+      "tags": [
+        "chain"
+      ],
+      "ops": [
+        "chain"
+      ],
+      "cost": 2,
+      "params": {
+        "hops": {
+          "min": 2,
+          "max": 4
+        },
+        "falloff": 0.75
+      },
+      "desc": "맞은 적에서 다음 적으로 건너뛴다."
+    },
+    {
+      "id": "m_big",
+      "name": "큼직하게",
+      "who": "common",
+      "tags": [
+        "size"
+      ],
+      "cost": 1,
+      "params": {
+        "area": {
+          "min": 1.3,
+          "max": 1.8
+        }
+      },
+      "desc": "범위가 넓어진다."
+    },
+    {
+      "id": "m_long",
+      "name": "오래오래",
+      "who": "common",
+      "tags": [
+        "time"
+      ],
+      "cost": 1,
+      "params": {
+        "dur": {
+          "min": 1.3,
+          "max": 2
+        }
+      },
+      "desc": "지속 시간이 길어진다."
+    },
+    {
+      "id": "m_late",
+      "name": "늦게 터짐",
+      "who": "common",
+      "tags": [
+        "delay"
+      ],
+      "ops": [
+        "delay"
+      ],
+      "cost": 1,
+      "params": {
+        "wait": {
+          "min": 1,
+          "max": 2.5
+        },
+        "mult": {
+          "min": 1.4,
+          "max": 1.8
+        }
+      },
+      "desc": "조금 기다렸다가 더 세게 발동한다."
+    },
+    {
+      "id": "m_echo",
+      "name": "한 번 더",
+      "who": "common",
+      "tags": [
+        "echo"
+      ],
+      "ops": [
+        "repeat"
+      ],
+      "cost": 2,
+      "params": {
+        "times": 1,
+        "mult": 0.5
+      },
+      "desc": "끝난 뒤 절반 힘으로 한 번 더 일어난다."
+    },
+    {
+      "id": "m_seek",
+      "name": "쫓아감",
+      "who": "common",
+      "tags": [
+        "homing"
+      ],
+      "cost": 1,
+      "params": {
+        "turn": {
+          "min": 120,
+          "max": 300
+        }
+      },
+      "desc": "가까운 적 쪽으로 휜다."
+    },
+    {
+      "id": "m_split",
+      "name": "끝에서 쪼개짐",
+      "who": "common",
+      "tags": [
+        "form"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "cost": 2,
+      "params": {
+        "count": {
+          "min": 3,
+          "max": 5
+        },
+        "mult": 0.4
+      },
+      "desc": "끝나는 자리에서 작은 것 여러 개로 흩어진다."
+    },
+    {
+      "id": "m_fire",
+      "name": "불 입히기",
+      "who": "common",
+      "tags": [
+        "fire"
+      ],
+      "cost": 1,
+      "params": {},
+      "desc": "화염 태그가 붙는다."
+    },
+    {
+      "id": "m_ice",
+      "name": "얼음 입히기",
+      "who": "common",
+      "tags": [
+        "ice"
+      ],
+      "cost": 1,
+      "params": {},
+      "desc": "얼음 태그가 붙는다."
+    },
+    {
+      "id": "m_shock",
+      "name": "번개 입히기",
+      "who": "common",
+      "tags": [
+        "shock"
+      ],
+      "cost": 1,
+      "params": {},
+      "desc": "번개 태그가 붙는다."
+    },
+    {
+      "id": "m_oil",
+      "name": "기름칠",
+      "who": "common",
+      "tags": [
+        "oil"
+      ],
+      "cost": 1,
+      "params": {},
+      "desc": "기름 태그가 붙는다. 혼자서는 미끄럽기만 하다."
+    },
+    {
+      "id": "m_sticky",
+      "name": "끈끈이",
+      "who": "common",
+      "tags": [
+        "sticky"
+      ],
+      "cost": 1,
+      "params": {},
+      "desc": "끈끈이 태그가 붙는다."
+    },
+    {
+      "id": "m_slowbig",
+      "name": "느리지만 묵직",
+      "who": "common",
+      "tags": [
+        "time"
+      ],
+      "cost": 0,
+      "params": {
+        "cd": 1.5,
+        "mult": 1.7
+      },
+      "desc": "기다리는 시간이 길어지고 그만큼 세진다."
+    },
+    {
+      "id": "m_fastsmall",
+      "name": "가볍고 빠르게",
+      "who": "common",
+      "tags": [
+        "time"
+      ],
+      "cost": 0,
+      "params": {
+        "cd": 0.6,
+        "mult": 0.65
+      },
+      "desc": "더 자주 쓰지만 약하다."
+    },
+    {
+      "id": "m_price",
+      "name": "체력으로 값 치름",
+      "who": "common",
+      "tags": [
+        "blood",
+        "risk"
+      ],
+      "cost": 0,
+      "params": {
+        "hpcost": 0.05,
+        "mult": 1.5
+      },
+      "desc": "쓸 때마다 체력 5%를 내고 세진다."
+    },
+    {
+      "id": "m_gamble",
+      "name": "동전 던지기",
+      "who": "common",
+      "tags": [
+        "gold",
+        "risk"
+      ],
+      "cost": 0,
+      "params": {
+        "chance": 0.5,
+        "mult": 2.2
+      },
+      "desc": "절반은 두 배 넘게, 절반은 헛방."
+    },
+    {
+      "id": "m_flip",
+      "name": "거꾸로",
+      "who": "common",
+      "tags": [
+        "transform"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "cost": 1,
+      "params": {},
+      "desc": "밀치기는 끌기로, 끌기는 밀치기로, 느림은 빠름으로 뒤집힌다."
+    },
+    {
+      "id": "m_close",
+      "name": "코앞일수록",
+      "who": "common",
+      "tags": [
+        "position"
+      ],
+      "cost": 1,
+      "params": {
+        "near": 1.6,
+        "far": 0.7
+      },
+      "desc": "가까운 적에게 더 세다."
+    },
+    {
+      "id": "m_far",
+      "name": "멀수록",
+      "who": "common",
+      "tags": [
+        "position"
+      ],
+      "cost": 1,
+      "params": {
+        "near": 0.7,
+        "far": 1.6
+      },
+      "desc": "먼 적에게 더 세다."
+    },
+    {
+      "id": "m_crowd",
+      "name": "많을수록",
+      "who": "common",
+      "tags": [
+        "counter"
+      ],
+      "cost": 1,
+      "params": {
+        "per": 0.06,
+        "cap": 0.9
+      },
+      "desc": "범위 안 적 한 마리마다 조금씩 세진다."
+    },
+    {
+      "id": "m_lonely",
+      "name": "혼자일수록",
+      "who": "common",
+      "tags": [
+        "counter"
+      ],
+      "cost": 1,
+      "params": {
+        "mult": 1.8
+      },
+      "desc": "범위 안에 적이 한 마리뿐이면 훨씬 세다."
+    },
+    {
+      "id": "ms_bounce",
+      "name": "벽 튕김 더",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "wall"
+      ],
+      "cost": 1,
+      "params": {
+        "add": {
+          "min": 2,
+          "max": 4
+        }
+      },
+      "desc": "던진 방패가 벽에 더 많이 튕긴다. 튕길 때마다 조금 세진다."
+    },
+    {
+      "id": "ms_heavy",
+      "name": "묵직한 방패",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "metal"
+      ],
+      "cost": 1,
+      "params": {
+        "mult": 1.5,
+        "speed": 0.7,
+        "push": 1.5
+      },
+      "desc": "느리게 날지만 더 아프고 더 멀리 민다."
+    },
+    {
+      "id": "ms_return",
+      "name": "오는 길도 친다",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "thrown"
+      ],
+      "cost": 1,
+      "params": {
+        "mult": {
+          "min": 1,
+          "max": 1.5
+        }
+      },
+      "desc": "돌아오는 방패가 한 번 더 친다. 등 뒤에서 맞으면 더 아프다."
+    },
+    {
+      "id": "ms_two",
+      "name": "두 장으로",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "form"
+      ],
+      "cost": 2,
+      "params": {
+        "scale": 0.6
+      },
+      "desc": "방패가 작은 두 장으로 갈라져 양쪽으로 난다."
+    },
+    {
+      "id": "ms_catchreset",
+      "name": "잡으면 바로 다시",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "thrown",
+        "time"
+      ],
+      "cost": 2,
+      "params": {},
+      "desc": "돌아온 방패를 잡으면 던지기를 바로 다시 쓸 수 있다."
+    },
+    {
+      "id": "ms_fence",
+      "name": "전기 울타리",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "planted",
+        "shock"
+      ],
+      "cost": 2,
+      "params": {
+        "range": 260
+      },
+      "desc": "꽂힌 방패와 나 사이에 전깃줄이 걸린다."
+    },
+    {
+      "id": "ms_stuck",
+      "name": "박힌 것도 같이",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "absorb"
+      ],
+      "cost": 1,
+      "params": {
+        "max": 12
+      },
+      "desc": "방패에 박힌 적의 탄환이 방패와 함께 날아가 같이 맞힌다."
+    },
+    {
+      "id": "ms_brace",
+      "name": "버틴 만큼",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "guard",
+        "charge"
+      ],
+      "cost": 1,
+      "params": {
+        "per": 0.2,
+        "cap": 2
+      },
+      "desc": "막고 있던 시간만큼 다음 방패 스킬이 세진다."
+    },
+    {
+      "id": "ms_roll",
+      "name": "굴러다니는 방패",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "thrown"
+      ],
+      "cost": 1,
+      "params": {
+        "dur": 3
+      },
+      "desc": "떨어진 방패가 바퀴처럼 구르며 계속 부딪친다."
+    },
+    {
+      "id": "ms_bare",
+      "name": "맨손의 용기",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "risk"
+      ],
+      "cost": 1,
+      "params": {
+        "mult": 1.5
+      },
+      "desc": "방패가 손에 없는 동안 떠나 있는 방패가 더 세다."
+    },
+    {
+      "id": "ms_back",
+      "name": "등에도 한 장",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "guard"
+      ],
+      "cost": 2,
+      "params": {
+        "arc": 360,
+        "block": 0.5
+      },
+      "desc": "뒤에서 오는 공격도 절반은 막는다."
+    },
+    {
+      "id": "ms_slick",
+      "name": "매끈한 면",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "ice"
+      ],
+      "cost": 1,
+      "params": {
+        "push": 1.6
+      },
+      "desc": "방패에 맞은 적이 얼음판처럼 미끄러져 더 멀리 간다."
+    },
+    {
+      "id": "ms_recall",
+      "name": "부르면 온다",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "thrown",
+        "metal"
+      ],
+      "cost": 1,
+      "params": {},
+      "desc": "다시 누르면 어디 있든 방패가 일직선으로 날아와 길 위의 적을 친다."
+    },
+    {
+      "id": "mc_wide",
+      "name": "겹만큼 넓게",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "spread"
+      ],
+      "cost": 1,
+      "params": {
+        "per": 12
+      },
+      "desc": "겹이 많을수록 번지는 거리가 늘어난다."
+    },
+    {
+      "id": "mc_inherit",
+      "name": "유산",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "spread"
+      ],
+      "cost": 2,
+      "params": {
+        "share": 0.5
+      },
+      "desc": "죽으면 겹의 절반이 가장 가까운 적에게 간다."
+    },
+    {
+      "id": "mc_quick",
+      "name": "빠른 틱",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "time"
+      ],
+      "cost": 2,
+      "params": {
+        "tick": 0.6
+      },
+      "desc": "아픈 간격이 짧아진다. 총 피해는 같고 빨리 끝난다."
+    },
+    {
+      "id": "mc_last",
+      "name": "마지막이 세 배",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "time"
+      ],
+      "cost": 1,
+      "params": {
+        "mult": 3
+      },
+      "desc": "저주의 마지막 틱이 세 배."
+    },
+    {
+      "id": "mc_chest",
+      "name": "보물에 걸기",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "gold",
+        "trap"
+      ],
+      "cost": 2,
+      "params": {
+        "radius": 140
+      },
+      "desc": "상자와 항아리에도 걸 수 있다. 건드린 적에게 옮는다."
+    },
+    {
+      "id": "mc_shared",
+      "name": "같이 앓기",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "risk"
+      ],
+      "cost": 0,
+      "params": {
+        "self": 0.3,
+        "mult": 1.6
+      },
+      "desc": "나도 30%만큼 앓는 대신 저주가 훨씬 세다."
+    },
+    {
+      "id": "mc_cap",
+      "name": "겹 상한 더",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "stack"
+      ],
+      "cost": 1,
+      "params": {
+        "add": {
+          "min": 2,
+          "max": 4
+        }
+      },
+      "desc": "쌓을 수 있는 겹이 늘어난다."
+    },
+    {
+      "id": "mc_variety",
+      "name": "가짓수만큼",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "stack"
+      ],
+      "cost": 1,
+      "params": {
+        "per": 0.2
+      },
+      "desc": "한 적에게 걸린 저주 종류 하나마다 모든 틱이 세진다."
+    },
+    {
+      "id": "mc_ripen",
+      "name": "묵을수록",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "time"
+      ],
+      "cost": 1,
+      "params": {
+        "per": 0.1,
+        "cap": 1.5
+      },
+      "desc": "걸린 지 오래될수록 틱이 세진다."
+    },
+    {
+      "id": "mc_hidden",
+      "name": "숨은 저주",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "delay"
+      ],
+      "cost": 1,
+      "params": {
+        "wait": 4,
+        "mult": 1.8
+      },
+      "desc": "4초 동안 아무 일도 없다가 그동안의 틱이 한꺼번에 온다."
+    },
+    {
+      "id": "mc_wall",
+      "name": "벽을 타는 저주",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "wall"
+      ],
+      "cost": 2,
+      "params": {
+        "range": 300
+      },
+      "desc": "장판과 고리가 벽을 따라 흘러 모퉁이 너머까지 간다."
+    },
+    {
+      "id": "mc_walked",
+      "name": "도망친 만큼",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "move"
+      ],
+      "cost": 1,
+      "params": {
+        "per": 0.01
+      },
+      "desc": "걸린 뒤 적이 움직인 거리만큼 겹이 저절로 오른다."
+    },
+    {
+      "id": "mc_unseen",
+      "name": "안 볼 때 더",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "shadow"
+      ],
+      "cost": 1,
+      "params": {
+        "mult": 1.5
+      },
+      "desc": "화면 밖이나 벽 뒤의 적이 받는 틱이 세진다."
+    },
+    {
+      "id": "md_leftonly",
+      "name": "왼손잡이",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "left"
+      ],
+      "cost": 0,
+      "params": {
+        "lmult": 1.5,
+        "rmult": 0.8
+      },
+      "desc": "왼칼이 세지고 오른칼이 약해진다."
+    },
+    {
+      "id": "md_rightonly",
+      "name": "오른손잡이",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "right"
+      ],
+      "cost": 0,
+      "params": {
+        "rmult": 1.5,
+        "lmult": 0.8
+      },
+      "desc": "오른칼이 세지고 왼칼이 약해진다."
+    },
+    {
+      "id": "md_hold",
+      "name": "박자 오래",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "rhythm"
+      ],
+      "cost": 1,
+      "params": {
+        "keep": {
+          "min": 1.5,
+          "max": 2.5
+        }
+      },
+      "desc": "박자가 끊기기까지의 시간이 늘어난다."
+    },
+    {
+      "id": "md_offbeat",
+      "name": "엇박",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "rhythm",
+        "timing"
+      ],
+      "cost": 1,
+      "params": {
+        "mult": 1.6
+      },
+      "desc": "일부러 한 박자 늦게 치면 더 세다."
+    },
+    {
+      "id": "md_uneven",
+      "name": "길이가 다른 칼",
+      "who": "dual",
+      "tags": [
+        "blade"
+      ],
+      "cost": 1,
+      "params": {
+        "lrange": 0.7,
+        "rrange": 1.5
+      },
+      "desc": "왼칼은 짧고 빠르게, 오른칼은 길고 느리게."
+    },
+    {
+      "id": "md_react",
+      "name": "부딪히면 두 배",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "cross"
+      ],
+      "cost": 2,
+      "params": {
+        "mult": 2
+      },
+      "desc": "두 칼의 태그가 반응할 때 반응 효과가 두 배."
+    },
+    {
+      "id": "md_same",
+      "name": "같은 손 한 번 더",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "rhythm"
+      ],
+      "cost": 1,
+      "params": {
+        "allow": 1
+      },
+      "desc": "같은 손으로 연달아 쳐도 한 번은 박자가 안 끊긴다."
+    },
+    {
+      "id": "md_ten",
+      "name": "열 박자의 분신",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "rhythm",
+        "shadow"
+      ],
+      "cost": 2,
+      "params": {
+        "beat": 10,
+        "dur": 4
+      },
+      "desc": "박자 10에 닿으면 분신이 나와 함께 벤다."
+    },
+    {
+      "id": "md_tip",
+      "name": "칼끝",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "position"
+      ],
+      "cost": 1,
+      "params": {
+        "tip": 1.8,
+        "base": 0.7
+      },
+      "desc": "칼끝에 스친 적만 크게 다친다. 거리 재기가 중요해진다."
+    },
+    {
+      "id": "md_back",
+      "name": "등 뒤 보너스",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "position"
+      ],
+      "cost": 1,
+      "params": {
+        "mult": 1.6
+      },
+      "desc": "등 뒤에서 벤 피해가 커진다."
+    },
+    {
+      "id": "md_after",
+      "name": "잔상 남김",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "shadow"
+      ],
+      "cost": 1,
+      "params": {
+        "dur": 2
+      },
+      "desc": "공격할 때마다 그 자리에 잔상이 남는다."
+    },
+    {
+      "id": "md_lone",
+      "name": "혼자 싸우는 칼",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "planted",
+        "summon"
+      ],
+      "cost": 2,
+      "params": {
+        "dur": 5
+      },
+      "desc": "꽂아 둔 칼이 스스로 주변을 벤다. 그동안 나는 한 칼뿐."
+    },
+    {
+      "id": "md_slide",
+      "name": "베고 미끄러짐",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "move"
+      ],
+      "cost": 1,
+      "params": {
+        "dist": {
+          "min": 40,
+          "max": 80
+        }
+      },
+      "desc": "벨 때마다 벤 반대쪽으로 미끄러진다."
+    },
+    {
+      "id": "md_trancelong",
+      "name": "긴 겹박",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "rhythm",
+        "trance"
+      ],
+      "cost": 2,
+      "params": {
+        "add": {
+          "min": 2,
+          "max": 3
+        }
+      },
+      "desc": "겹박이 더 오래간다. 숨차는 시간도 1초 길어진다."
+    },
+    {
+      "id": "md_trancecalm",
+      "name": "고른 숨",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "rhythm",
+        "trance"
+      ],
+      "cost": 1,
+      "params": {
+        "trance": 0.6
+      },
+      "desc": "겹박이 짧아지는 대신 끝나도 숨이 차지 않는다."
+    },
+    {
+      "id": "md_teachers",
+      "name": "두 스승",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "cross",
+        "heritage"
+      ],
+      "cost": 2,
+      "params": {
+        "mult": 1.4
+      },
+      "desc": "왼칼 유산과 오른칼 유산이 한 적에게 3초 안에 함께 들어가면 둘 다 세진다."
+    },
+    {
+      "id": "md_killkeep",
+      "name": "끊기지 않는 노래",
+      "who": "dual",
+      "tags": [
+        "blade",
+        "rhythm",
+        "onkill"
+      ],
+      "cost": 1,
+      "params": {
+        "add": 1.5
+      },
+      "desc": "적을 쓰러뜨리면 박자가 끊기기까지의 시간이 처음으로 돌아간다."
+    },
+    {
+      "id": "ms_tworhythm",
+      "name": "왼손 오른손",
+      "who": "shield",
+      "tags": [
+        "shield",
+        "rhythm",
+        "gift"
+      ],
+      "cost": 1,
+      "params": {
+        "per": 0.1,
+        "cap": 0.5,
+        "unlock": "dual20"
+      },
+      "desc": "제자의 답례. 밀어치기와 던지기를 번갈아 쓰면 방패가 점점 세진다. 쌍검사 레벨 20에 풀린다."
+    },
+    {
+      "id": "mc_crosshex",
+      "name": "엇갈린 저주",
+      "who": "hex",
+      "tags": [
+        "curse",
+        "cross",
+        "gift"
+      ],
+      "cost": 1,
+      "params": {
+        "mult": 1.5,
+        "unlock": "dual20"
+      },
+      "desc": "제자의 답례. 서로 다른 저주 둘을 1초 안에 연달아 걸면 둘 다 세진다. 쌍검사 레벨 20에 풀린다."
+    }
+  ]
+}

@@ -1,0 +1,1764 @@
+{
+  "version": 1,
+  "about": "층 = 바이옴 1 + 방 8~14개(방 모양에서 뽑아 복도로 이음) + 함정·장치(방마다 0~3) + 층 규칙 1~3 + 보물. 방 크기 단위는 타일(1타일 = 32픽셀). 바이옴의 tags 는 그 층에 깔리는 기본 장판·장치·적 속성이 뽑힐 확률을 3배로 올린다.",
+  "biomes": [
+    {
+      "id": "bi_wax",
+      "name": "촛농 지하실",
+      "tags": [
+        "fire",
+        "light"
+      ],
+      "params": {
+        "floor": "#3a2a22",
+        "wall": "#6b4a36",
+        "accent": "#f2b04a",
+        "light": 0.7
+      },
+      "desc": "녹은 초가 기둥이 된 곳. 촛불이 곳곳에 있어 밝다. 화염·기름 장치가 많다."
+    },
+    {
+      "id": "bi_library",
+      "name": "가라앉은 도서관",
+      "tags": [
+        "water",
+        "echo"
+      ],
+      "params": {
+        "floor": "#22303a",
+        "wall": "#3d5566",
+        "accent": "#9ad0e0",
+        "light": 0.6
+      },
+      "desc": "발목까지 물이 찬 서가. 물 장판이 기본으로 깔린다."
+    },
+    {
+      "id": "bi_mine",
+      "name": "버섯 폐광",
+      "tags": [
+        "spore",
+        "stone"
+      ],
+      "params": {
+        "floor": "#2e2a33",
+        "wall": "#514660",
+        "accent": "#c58bd0",
+        "light": 0.5
+      },
+      "desc": "버섯 불빛이 비추는 갱도. 굴러오는 바위와 포자 주머니."
+    },
+    {
+      "id": "bi_salt",
+      "name": "소금 동굴",
+      "tags": [
+        "salt",
+        "glass"
+      ],
+      "params": {
+        "floor": "#d8d4cc",
+        "wall": "#f0ece4",
+        "accent": "#7fb4c8",
+        "light": 0.9
+      },
+      "desc": "온통 하얗다. 회복이 잘 안 듣고 빛이 잘 반사된다."
+    },
+    {
+      "id": "bi_belfry",
+      "name": "거꾸로 선 종탑",
+      "tags": [
+        "echo",
+        "metal"
+      ],
+      "params": {
+        "floor": "#2c2c38",
+        "wall": "#575770",
+        "accent": "#d8c070",
+        "light": 0.6
+      },
+      "desc": "천장에 바닥이 있고 종이 발밑에 매달렸다. 종 장치가 많다."
+    },
+    {
+      "id": "bi_canal",
+      "name": "녹슨 수로",
+      "tags": [
+        "rust",
+        "water",
+        "metal"
+      ],
+      "params": {
+        "floor": "#2b3330",
+        "wall": "#5a4a3a",
+        "accent": "#c8703a",
+        "light": 0.5
+      },
+      "desc": "물이 흐르는 좁은 길. 물살이 한쪽으로 민다."
+    },
+    {
+      "id": "bi_green",
+      "name": "유리 온실",
+      "tags": [
+        "glass",
+        "light",
+        "thorn"
+      ],
+      "params": {
+        "floor": "#24382c",
+        "wall": "#8fc8b8",
+        "accent": "#e86a8a",
+        "light": 1
+      },
+      "desc": "유리벽 너머로 빛이 든다. 벽이 깨지고 덩굴이 자란다."
+    },
+    {
+      "id": "bi_market",
+      "name": "뼈 시장",
+      "tags": [
+        "bone",
+        "gold"
+      ],
+      "params": {
+        "floor": "#38302a",
+        "wall": "#b0a48c",
+        "accent": "#e0b040",
+        "light": 0.7
+      },
+      "desc": "뼈로 지은 가게가 늘어선 곳. 상인과 뽑기 기계가 많다."
+    },
+    {
+      "id": "bi_belly",
+      "name": "잠든 거인의 뱃속",
+      "tags": [
+        "blood",
+        "sticky"
+      ],
+      "params": {
+        "floor": "#4a2030",
+        "wall": "#8a3a4a",
+        "accent": "#f090a0",
+        "light": 0.5
+      },
+      "desc": "벽이 숨을 쉰다. 주기적으로 방이 조금씩 좁아졌다 넓어진다."
+    },
+    {
+      "id": "bi_well",
+      "name": "메아리 우물",
+      "tags": [
+        "echo",
+        "shadow"
+      ],
+      "params": {
+        "floor": "#1a1a26",
+        "wall": "#33334a",
+        "accent": "#a0a0ff",
+        "light": 0.35
+      },
+      "desc": "깊고 어둡다. 모든 소리와 일부 효과가 조금 뒤 되돌아온다."
+    },
+    {
+      "id": "bi_vault",
+      "name": "황금 곰팡이 금고",
+      "tags": [
+        "gold",
+        "spore"
+      ],
+      "params": {
+        "floor": "#2e2a18",
+        "wall": "#8a7a30",
+        "accent": "#f0d040",
+        "light": 0.8
+      },
+      "desc": "금화에 곰팡이가 핀 금고. 보물이 많고 흉내 상자도 많다."
+    },
+    {
+      "id": "bi_theater",
+      "name": "그림자 극장",
+      "tags": [
+        "shadow",
+        "dream"
+      ],
+      "params": {
+        "floor": "#241a2a",
+        "wall": "#4a2a4a",
+        "accent": "#e04a6a",
+        "light": 0.45
+      },
+      "desc": "무대와 막이 있는 곳. 조명이 비추는 자리와 어두운 자리가 나뉜다."
+    },
+    {
+      "id": "bi_clock",
+      "name": "멈춘 시계탑 속",
+      "tags": [
+        "time",
+        "metal"
+      ],
+      "params": {
+        "floor": "#2a2a22",
+        "wall": "#6a6040",
+        "accent": "#e0d090",
+        "light": 0.65
+      },
+      "desc": "톱니가 바닥이다. 바닥이 돌고, 구역마다 시간이 다르게 흐른다."
+    }
+  ],
+  "rooms": [
+    {
+      "id": "rm_box",
+      "name": "네모 방",
+      "tags": [],
+      "weight": {
+        "min": 14,
+        "max": 22
+      },
+      "params": {
+        "h": {
+          "min": 10,
+          "max": 16
+        },
+        "gen": "rect"
+      },
+      "desc": "가장 흔한 방. 기둥이 0~4개 선다."
+    },
+    {
+      "id": "rm_hall",
+      "name": "긴 복도",
+      "tags": [],
+      "weight": {
+        "min": 24,
+        "max": 36
+      },
+      "params": {
+        "h": {
+          "min": 4,
+          "max": 6
+        },
+        "gen": "rect"
+      },
+      "desc": "좁고 길다. 던진 방패와 곧은 스킬이 빛난다."
+    },
+    {
+      "id": "rm_arena",
+      "name": "둥근 마당",
+      "tags": [],
+      "params": {
+        "r": {
+          "min": 8,
+          "max": 12
+        },
+        "gen": "circle"
+      },
+      "desc": "벽이 둥글어 튕기는 각도가 재미있다."
+    },
+    {
+      "id": "rm_cross",
+      "name": "십자 방",
+      "tags": [],
+      "params": {
+        "arm": {
+          "min": 6,
+          "max": 10
+        },
+        "gen": "cross"
+      },
+      "desc": "네 갈래. 가운데가 싸움터가 된다."
+    },
+    {
+      "id": "rm_donut",
+      "name": "고리 방",
+      "tags": [],
+      "params": {
+        "r": {
+          "min": 10,
+          "max": 13
+        },
+        "hole": {
+          "min": 4,
+          "max": 6
+        },
+        "gen": "ring"
+      },
+      "desc": "가운데가 구멍이나 기둥. 빙빙 돌며 싸운다."
+    },
+    {
+      "id": "rm_forest",
+      "name": "기둥 숲",
+      "tags": [
+        "wall"
+      ],
+      "weight": {
+        "min": 16,
+        "max": 22
+      },
+      "params": {
+        "h": {
+          "min": 14,
+          "max": 18
+        },
+        "pillars": {
+          "min": 10,
+          "max": 18
+        },
+        "gen": "scatter"
+      },
+      "desc": "기둥이 빽빽하다. 튕기는 것은 강해지고 광선은 막힌다."
+    },
+    {
+      "id": "rm_isles",
+      "name": "섬과 다리",
+      "tags": [
+        "water"
+      ],
+      "params": {
+        "isles": {
+          "min": 3,
+          "max": 5
+        },
+        "bridge": {
+          "min": 2,
+          "max": 3
+        },
+        "gen": "islands"
+      },
+      "desc": "작은 섬들을 좁은 다리가 잇는다. 밀어서 떨어뜨릴 수 있다."
+    },
+    {
+      "id": "rm_maze",
+      "name": "미로 조각",
+      "tags": [
+        "wall"
+      ],
+      "weight": {
+        "min": 15,
+        "max": 21
+      },
+      "params": {
+        "h": {
+          "min": 15,
+          "max": 21
+        },
+        "gen": "maze"
+      },
+      "desc": "짧은 미로. 저주를 걸어 두고 돌아가기 좋다."
+    },
+    {
+      "id": "rm_funnel",
+      "name": "깔때기",
+      "tags": [],
+      "weight": {
+        "min": 20,
+        "max": 28
+      },
+      "params": {
+        "neck": 3,
+        "gen": "funnel"
+      },
+      "desc": "넓은 곳에서 좁은 목으로 이어진다. 목에서 적이 뭉친다."
+    },
+    {
+      "id": "rm_steps",
+      "name": "층층 방",
+      "tags": [],
+      "params": {
+        "levels": 3,
+        "gen": "terrace"
+      },
+      "desc": "단이 져 있다. 높은 곳의 탄환이 더 멀리 간다. 밀려 떨어지면 다친다."
+    },
+    {
+      "id": "rm_twin",
+      "name": "쌍둥이 방",
+      "tags": [
+        "glass"
+      ],
+      "weight": {
+        "min": 12,
+        "max": 16
+      },
+      "params": {
+        "h": {
+          "min": 10,
+          "max": 14
+        },
+        "gen": "mirror"
+      },
+      "desc": "좌우가 똑같은 두 방이 유리벽으로 나뉜다. 탄환과 저주는 유리를 넘는다."
+    },
+    {
+      "id": "rm_hive",
+      "name": "벌집",
+      "tags": [],
+      "params": {
+        "cells": {
+          "min": 7,
+          "max": 12
+        },
+        "gen": "hex"
+      },
+      "desc": "육각 칸이 이어진다. 칸마다 적이 조금씩 있다."
+    },
+    {
+      "id": "rm_spiral",
+      "name": "소용돌이",
+      "tags": [],
+      "params": {
+        "turns": {
+          "min": 2,
+          "max": 3
+        },
+        "gen": "spiral"
+      },
+      "desc": "안쪽으로 감겨 들어간다. 가운데에 보물이 있다."
+    },
+    {
+      "id": "rm_cave",
+      "name": "열린 동굴",
+      "tags": [
+        "stone"
+      ],
+      "weight": {
+        "min": 20,
+        "max": 30
+      },
+      "params": {
+        "h": {
+          "min": 16,
+          "max": 24
+        },
+        "fill": 0.45,
+        "gen": "cellular"
+      },
+      "desc": "울퉁불퉁한 자연 동굴. 매번 모양이 완전히 다르다."
+    },
+    {
+      "id": "rm_gate",
+      "name": "목과 큰 방",
+      "tags": [],
+      "weight": {
+        "min": 18,
+        "max": 26
+      },
+      "params": {
+        "gen": "bottleneck"
+      },
+      "desc": "좁은 입구 뒤에 큰 방. 입구를 방패로 막을 수 있다."
+    },
+    {
+      "id": "rm_drift",
+      "name": "떠다니는 조각",
+      "tags": [
+        "gravity"
+      ],
+      "params": {
+        "tiles": {
+          "min": 5,
+          "max": 9
+        },
+        "gen": "floating"
+      },
+      "desc": "바닥 조각이 천천히 움직인다. 붙었다 떨어졌다 한다."
+    },
+    {
+      "id": "rm_stage",
+      "name": "무대",
+      "tags": [
+        "light",
+        "shadow"
+      ],
+      "weight": {
+        "min": 18,
+        "max": 24
+      },
+      "params": {
+        "h": {
+          "min": 10,
+          "max": 14
+        },
+        "gen": "stage"
+      },
+      "desc": "한쪽이 밝은 무대, 다른 쪽이 어두운 객석."
+    }
+  ],
+  "traps": [
+    {
+      "id": "tp_spikes",
+      "name": "가시 바닥",
+      "tags": [
+        "thorn"
+      ],
+      "ops": [
+        "damage"
+      ],
+      "params": {
+        "period": 2,
+        "dmg": 1
+      },
+      "desc": "주기적으로 솟는다. 적도 다친다."
+    },
+    {
+      "id": "tp_flame",
+      "name": "불 뿜는 구멍",
+      "tags": [
+        "fire"
+      ],
+      "ops": [
+        "damage",
+        "spawn"
+      ],
+      "params": {
+        "period": 3,
+        "range": 120
+      },
+      "desc": "곧게 불을 뿜는다. 기름에 닿으면 큰일 난다."
+    },
+    {
+      "id": "tp_oil",
+      "name": "기름 웅덩이",
+      "tags": [
+        "oil"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "params": {
+        "radius": 50
+      },
+      "desc": "미끄럽고, 불이 붙는다."
+    },
+    {
+      "id": "tp_boulder",
+      "name": "굴러오는 바위",
+      "tags": [
+        "stone",
+        "knock"
+      ],
+      "ops": [
+        "damage",
+        "push"
+      ],
+      "params": {
+        "speed": 160,
+        "dmg": 2
+      },
+      "desc": "복도를 따라 굴러온다. 밀치면 방향이 바뀐다."
+    },
+    {
+      "id": "tp_arrows",
+      "name": "화살 벽",
+      "tags": [
+        "projectile"
+      ],
+      "ops": [
+        "damage"
+      ],
+      "params": {
+        "period": 2.5,
+        "count": 3
+      },
+      "desc": "발판을 밟으면 벽에서 화살이 나온다. 막으면 되돌릴 수 있다."
+    },
+    {
+      "id": "tp_icefloor",
+      "name": "얼음판",
+      "tags": [
+        "ice"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "params": {
+        "radius": 80
+      },
+      "desc": "미끄러진다. 밀려난 것이 훨씬 멀리 간다."
+    },
+    {
+      "id": "tp_belt",
+      "name": "움직이는 바닥",
+      "tags": [
+        "metal"
+      ],
+      "ops": [
+        "push"
+      ],
+      "params": {
+        "speed": 60
+      },
+      "desc": "한쪽으로 실어 나른다. 장판도 실려 간다."
+    },
+    {
+      "id": "tp_bumper",
+      "name": "튕김 버섯",
+      "tags": [
+        "spore",
+        "knock"
+      ],
+      "ops": [
+        "push"
+      ],
+      "params": {
+        "dist": 160
+      },
+      "desc": "닿으면 튕겨 나간다. 탄환과 던진 방패도 튕긴다."
+    },
+    {
+      "id": "tp_gasjar",
+      "name": "독 연기 통",
+      "tags": [
+        "poison",
+        "smoke"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "params": {
+        "radius": 90,
+        "dur": 6
+      },
+      "desc": "깨지면 독 연기가 퍼진다. 밀어서 옮길 수 있다."
+    },
+    {
+      "id": "tp_barrel",
+      "name": "터지는 통",
+      "tags": [
+        "fire"
+      ],
+      "ops": [
+        "detonate",
+        "damage"
+      ],
+      "params": {
+        "radius": 90,
+        "dmg": 3
+      },
+      "desc": "맞으면 터진다. 밀어서 적 무리로 보낼 수 있다."
+    },
+    {
+      "id": "tp_tesla",
+      "name": "번개 기둥 한 쌍",
+      "tags": [
+        "shock",
+        "metal"
+      ],
+      "ops": [
+        "damage",
+        "chain"
+      ],
+      "params": {
+        "period": 3,
+        "range": 200
+      },
+      "desc": "두 기둥 사이에 주기적으로 번개가 흐른다. 꽂힌 방패도 기둥으로 친다."
+    },
+    {
+      "id": "tp_trapdoor",
+      "name": "꺼지는 바닥",
+      "tags": [
+        "trap"
+      ],
+      "ops": [
+        "delay",
+        "damage"
+      ],
+      "params": {
+        "delay": 0.8
+      },
+      "desc": "밟고 조금 뒤 꺼진다. 적을 밀어 넣을 수 있다."
+    },
+    {
+      "id": "tp_sawblade",
+      "name": "도는 칼날",
+      "tags": [
+        "metal"
+      ],
+      "ops": [
+        "damage"
+      ],
+      "params": {
+        "path": "line",
+        "speed": 120
+      },
+      "desc": "홈을 따라 오간다."
+    },
+    {
+      "id": "tp_glue",
+      "name": "끈끈이 바닥",
+      "tags": [
+        "sticky"
+      ],
+      "ops": [
+        "slow"
+      ],
+      "params": {
+        "slow": 0.6
+      },
+      "desc": "느려진다. 구르면 떼어진다."
+    },
+    {
+      "id": "tp_portal",
+      "name": "짝 문",
+      "tags": [
+        "shadow"
+      ],
+      "ops": [
+        "teleport"
+      ],
+      "params": {
+        "pairs": 1
+      },
+      "desc": "들어가면 짝 문으로 나온다. 탄환과 적도 지나간다."
+    },
+    {
+      "id": "tp_plate",
+      "name": "누름판과 문",
+      "tags": [
+        "metal"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "params": {
+        "weight": 1
+      },
+      "desc": "무언가 올려 둬야 문이 열린다. 방패를 꽂아 두거나 시체를 밀어 올려도 된다."
+    },
+    {
+      "id": "tp_scale",
+      "name": "저울 다리",
+      "tags": [
+        "gravity"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "params": {
+        "tilt": 1
+      },
+      "desc": "무거운 쪽으로 기운다. 적이 몰리면 그쪽으로 미끄러진다."
+    },
+    {
+      "id": "tp_windtunnel",
+      "name": "바람 굴",
+      "tags": [
+        "wind"
+      ],
+      "ops": [
+        "push"
+      ],
+      "params": {
+        "force": 80
+      },
+      "desc": "한쪽으로 바람이 분다. 탄환이 휘고 연기가 밀린다."
+    },
+    {
+      "id": "tp_flood",
+      "name": "차오르는 물",
+      "tags": [
+        "water"
+      ],
+      "ops": [
+        "spawn",
+        "slow"
+      ],
+      "params": {
+        "period": 12,
+        "dur": 5
+      },
+      "desc": "주기적으로 물이 찼다 빠진다. 찬 동안은 방 전체가 물 장판."
+    },
+    {
+      "id": "tp_mirrorwall",
+      "name": "거울 벽",
+      "tags": [
+        "glass",
+        "light"
+      ],
+      "ops": [
+        "reflect"
+      ],
+      "params": {},
+      "desc": "탄환과 광선을 되튕긴다. 내 것도 적의 것도."
+    },
+    {
+      "id": "tp_bell",
+      "name": "큰 종",
+      "tags": [
+        "echo",
+        "metal"
+      ],
+      "ops": [
+        "stun",
+        "chain"
+      ],
+      "params": {
+        "radius": 220
+      },
+      "desc": "세게 치면 울려서 주변 모두가 멍해진다. 나도."
+    },
+    {
+      "id": "tp_vines",
+      "name": "덩굴 문",
+      "tags": [
+        "thorn",
+        "spore"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "params": {
+        "regrow": 8
+      },
+      "desc": "베거나 태우면 열린다. 시간이 지나면 다시 자란다."
+    },
+    {
+      "id": "tp_magnet",
+      "name": "자석 바닥",
+      "tags": [
+        "metal",
+        "gravity"
+      ],
+      "ops": [
+        "pull"
+      ],
+      "params": {
+        "radius": 100
+      },
+      "desc": "쇠 태그가 붙은 것을 끌어당긴다. 방패도 끌린다."
+    },
+    {
+      "id": "tp_lantern",
+      "name": "꺼져 가는 등불",
+      "tags": [
+        "light",
+        "time"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "params": {
+        "dur": 20
+      },
+      "desc": "때리면 켜진다. 꺼지면 방이 어두워지고 어둠 속 적이 세진다."
+    },
+    {
+      "id": "tp_cannon",
+      "name": "벽 대포",
+      "tags": [
+        "projectile",
+        "fire"
+      ],
+      "ops": [
+        "damage"
+      ],
+      "params": {
+        "period": 4,
+        "dmg": 2
+      },
+      "desc": "일정 간격으로 쏜다. 대포 앞에 적을 세울 수 있다."
+    },
+    {
+      "id": "tp_hexwell",
+      "name": "저주 우물",
+      "tags": [
+        "curse",
+        "water"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "params": {
+        "radius": 60
+      },
+      "desc": "들어간 것 모두에게 저주 태그가 묻는다. 적을 밀어 넣거나 방패를 담갔다 뺄 수 있다."
+    },
+    {
+      "id": "tp_axe",
+      "name": "흔들 도끼",
+      "tags": [
+        "metal"
+      ],
+      "ops": [
+        "damage",
+        "push"
+      ],
+      "params": {
+        "period": 2.2
+      },
+      "desc": "시계추처럼 오간다. 닿으면 옆으로 날아간다."
+    },
+    {
+      "id": "tp_sporesac",
+      "name": "포자 주머니",
+      "tags": [
+        "spore"
+      ],
+      "ops": [
+        "spawn",
+        "detonate"
+      ],
+      "params": {
+        "radius": 80
+      },
+      "desc": "터지면 포자 구름이 남는다. 불에 닿으면 불꽃놀이가 된다."
+    },
+    {
+      "id": "tp_saltlamp",
+      "name": "소금 등",
+      "tags": [
+        "salt",
+        "light"
+      ],
+      "ops": [
+        "aura"
+      ],
+      "params": {
+        "radius": 120
+      },
+      "desc": "주변에서는 회복과 재생이 멈춘다. 들고 다닐 수 있다."
+    },
+    {
+      "id": "tp_echohole",
+      "name": "메아리 구멍",
+      "tags": [
+        "echo",
+        "time"
+      ],
+      "ops": [
+        "repeat",
+        "delay"
+      ],
+      "params": {
+        "delay": 3
+      },
+      "desc": "구멍에 들어간 탄환과 스킬이 3초 뒤 같은 구멍에서 다시 나온다."
+    }
+  ],
+  "floorRules": [
+    {
+      "id": "fr_dark",
+      "name": "불빛이 없다",
+      "tags": [
+        "shadow"
+      ],
+      "kind": "bad",
+      "params": {
+        "sight": 0.4
+      },
+      "desc": "시야가 좁다. 빛 태그와 등불이 귀해진다."
+    },
+    {
+      "id": "fr_goldboom",
+      "name": "금화가 터진다",
+      "tags": [
+        "gold",
+        "fire"
+      ],
+      "kind": "odd",
+      "params": {
+        "radius": 40
+      },
+      "desc": "떨어진 금화는 2초 뒤 작게 터진다. 터지기 전에 주우면 안전하다."
+    },
+    {
+      "id": "fr_splitdeath",
+      "name": "죽으면 둘",
+      "tags": [
+        "form"
+      ],
+      "kind": "bad",
+      "params": {
+        "scale": 0.6
+      },
+      "desc": "모든 쫄몹이 죽을 때 작은 둘로 갈라진다(한 번만). 게이지는 더 빨리 찬다."
+    },
+    {
+      "id": "fr_longroll",
+      "name": "멀리 구르기",
+      "tags": [
+        "move"
+      ],
+      "kind": "good",
+      "params": {
+        "mult": 2
+      },
+      "desc": "구르기 거리가 두 배."
+    },
+    {
+      "id": "fr_bigknock",
+      "name": "잘 날아간다",
+      "tags": [
+        "knock"
+      ],
+      "kind": "odd",
+      "params": {
+        "mult": 3
+      },
+      "desc": "모든 밀치기와 끌기가 세 배. 나도 마찬가지."
+    },
+    {
+      "id": "fr_noheal",
+      "name": "약이 없다",
+      "tags": [
+        "salt"
+      ],
+      "kind": "bad",
+      "params": {
+        "reward": 2
+      },
+      "desc": "회복이 전혀 없다. 층 보상이 두 배."
+    },
+    {
+      "id": "fr_slick",
+      "name": "미끄러운 바닥",
+      "tags": [
+        "ice"
+      ],
+      "kind": "odd",
+      "params": {
+        "friction": 0.3
+      },
+      "desc": "모두가 미끄러진다."
+    },
+    {
+      "id": "fr_timer",
+      "name": "무너지는 층",
+      "tags": [
+        "time"
+      ],
+      "kind": "bad",
+      "params": {
+        "time": 240
+      },
+      "desc": "4분 뒤부터 천장이 무너진다. 서둘러야 한다."
+    },
+    {
+      "id": "fr_learn",
+      "name": "적이 배운다",
+      "tags": [
+        "tag"
+      ],
+      "kind": "bad",
+      "params": {
+        "per": 0.1,
+        "cap": 0.6
+      },
+      "desc": "내가 같은 태그를 쓸수록 적이 그 태그에 강해진다. 여러 수를 섞어야 한다."
+    },
+    {
+      "id": "fr_runloot",
+      "name": "보물이 달아난다",
+      "tags": [
+        "gold"
+      ],
+      "kind": "odd",
+      "params": {
+        "speed": 90
+      },
+      "desc": "상자에 다리가 달렸다. 구석으로 몰아야 열 수 있다."
+    },
+    {
+      "id": "fr_movewalls",
+      "name": "벽이 움직인다",
+      "tags": [
+        "wall"
+      ],
+      "kind": "odd",
+      "params": {
+        "period": 10
+      },
+      "desc": "10초마다 벽 일부가 자리를 바꾼다."
+    },
+    {
+      "id": "fr_tilt",
+      "name": "기울어진 층",
+      "tags": [
+        "gravity"
+      ],
+      "kind": "odd",
+      "params": {
+        "force": 25
+      },
+      "desc": "모든 것이 한쪽으로 조금씩 끌린다. 방향은 층마다 다르다."
+    },
+    {
+      "id": "fr_quiet",
+      "name": "쉿",
+      "tags": [
+        "echo"
+      ],
+      "kind": "odd",
+      "params": {
+        "wake": 180
+      },
+      "desc": "적은 잠들어 있다. 달리거나 큰 스킬을 쓰면 주변이 깬다. 자는 적은 첫 타를 세 배로 받는다."
+    },
+    {
+      "id": "fr_mirror",
+      "name": "거울 층",
+      "tags": [
+        "glass"
+      ],
+      "kind": "odd",
+      "params": {},
+      "desc": "지도가 좌우 대칭이다. 한쪽에서 한 일이 반대쪽 장치에도 일어난다."
+    },
+    {
+      "id": "fr_giants",
+      "name": "거인의 층",
+      "tags": [
+        "giant"
+      ],
+      "kind": "odd",
+      "params": {
+        "size": 2,
+        "count": 0.5
+      },
+      "desc": "적이 두 배로 크고 수는 절반."
+    },
+    {
+      "id": "fr_minis",
+      "name": "꼬마의 층",
+      "tags": [
+        "shrunk"
+      ],
+      "kind": "odd",
+      "params": {
+        "size": 0.5,
+        "count": 2
+      },
+      "desc": "적이 절반 크기고 수는 두 배."
+    },
+    {
+      "id": "fr_longzone",
+      "name": "마르지 않는 바닥",
+      "tags": [
+        "zone"
+      ],
+      "kind": "odd",
+      "params": {
+        "mult": 2
+      },
+      "desc": "모든 장판이 두 배로 오래 남는다."
+    },
+    {
+      "id": "fr_react",
+      "name": "끓는 층",
+      "tags": [
+        "tag"
+      ],
+      "kind": "odd",
+      "params": {
+        "mult": 2
+      },
+      "desc": "모든 태그 반응이 두 배로 세다. 적의 것도."
+    },
+    {
+      "id": "fr_extrarare",
+      "name": "손님이 하나 더",
+      "tags": [
+        "rare"
+      ],
+      "kind": "bad",
+      "params": {
+        "add": 1,
+        "reward": 1.5
+      },
+      "desc": "레어몹이 한 마리 더 나온다. 보상도 는다."
+    },
+    {
+      "id": "fr_nest",
+      "name": "마르지 않는 둥지",
+      "tags": [
+        "summon"
+      ],
+      "kind": "odd",
+      "params": {
+        "rooms": 1
+      },
+      "desc": "방 하나에서 쫄몹이 끝없이 나온다. 게이지를 채우기 좋지만 위험하다."
+    },
+    {
+      "id": "fr_glowloot",
+      "name": "빛나는 보물",
+      "tags": [
+        "light",
+        "gold"
+      ],
+      "kind": "good",
+      "params": {},
+      "desc": "어둠 속에서 보물이 빛난다. 벽 너머 보물도 보인다."
+    },
+    {
+      "id": "fr_tagrain",
+      "name": "태그 비",
+      "tags": [
+        "tag",
+        "water"
+      ],
+      "kind": "odd",
+      "params": {
+        "period": 15,
+        "dur": 5
+      },
+      "desc": "15초마다 무작위 태그의 비가 내린다. 무슨 비인지 미리 알려 준다."
+    },
+    {
+      "id": "fr_order",
+      "name": "차례대로",
+      "tags": [
+        "counter"
+      ],
+      "kind": "odd",
+      "params": {
+        "mult": 1.3
+      },
+      "desc": "스킬을 1·2·3·4 순서대로 써야 한다. 대신 모든 스킬이 세다."
+    },
+    {
+      "id": "fr_leak",
+      "name": "새는 게이지",
+      "tags": [
+        "time"
+      ],
+      "kind": "bad",
+      "params": {
+        "per": 1
+      },
+      "desc": "가만히 있으면 보스 게이지가 조금씩 줄어든다. 쉬지 않고 싸워야 한다."
+    },
+    {
+      "id": "fr_ghosts",
+      "name": "떠나지 않는 것들",
+      "tags": [
+        "bone",
+        "shadow"
+      ],
+      "kind": "bad",
+      "params": {
+        "dur": 4
+      },
+      "desc": "죽은 쫄몹이 4초 동안 유령으로 남아 느리게 쫓아온다. 유령은 때릴 수 없다."
+    },
+    {
+      "id": "fr_slowshot",
+      "name": "느린 탄환",
+      "tags": [
+        "time",
+        "projectile"
+      ],
+      "kind": "odd",
+      "params": {
+        "speed": 0.5
+      },
+      "desc": "모든 탄환이 절반 속도. 던진 방패도."
+    },
+    {
+      "id": "fr_glass",
+      "name": "모두 유리",
+      "tags": [
+        "glass"
+      ],
+      "kind": "odd",
+      "params": {
+        "hp": 0.5,
+        "dmg": 2
+      },
+      "desc": "나도 적도 체력은 절반, 주는 피해는 두 배."
+    },
+    {
+      "id": "fr_gale",
+      "name": "한쪽 바람",
+      "tags": [
+        "wind"
+      ],
+      "kind": "odd",
+      "params": {
+        "force": 40
+      },
+      "desc": "층 전체에 한 방향 바람이 분다. 바람을 등지면 빠르다."
+    },
+    {
+      "id": "fr_beat",
+      "name": "박자의 층",
+      "tags": [
+        "rhythm"
+      ],
+      "kind": "odd",
+      "params": {
+        "bpm": 100,
+        "mult": 1.25
+      },
+      "desc": "박자가 들린다. 박자에 맞춘 행동은 세고, 함정도 박자에 맞춰 움직인다."
+    },
+    {
+      "id": "fr_debt",
+      "name": "먼저 열고 나중에",
+      "tags": [
+        "gold",
+        "risk"
+      ],
+      "kind": "odd",
+      "params": {},
+      "desc": "모든 상자가 공짜로 열린다. 대신 연 만큼 보스가 세진다."
+    },
+    {
+      "id": "fr_twoshops",
+      "name": "장날",
+      "tags": [
+        "gold"
+      ],
+      "kind": "good",
+      "params": {
+        "shops": 2
+      },
+      "desc": "상인이 둘 나오고 값이 싸다."
+    },
+    {
+      "id": "fr_swap",
+      "name": "자리 바꾸기",
+      "tags": [
+        "shadow"
+      ],
+      "kind": "odd",
+      "params": {
+        "period": 12
+      },
+      "desc": "12초마다 나와 가장 먼 적의 자리가 바뀐다. 바뀌기 전에 알려 준다."
+    },
+    {
+      "id": "fr_heavyair",
+      "name": "무거운 공기",
+      "tags": [
+        "gravity"
+      ],
+      "kind": "odd",
+      "params": {},
+      "desc": "떠다니는 것이 없다. 뛰는 적은 못 뛰고, 던진 것은 금방 떨어진다."
+    },
+    {
+      "id": "fr_bloom",
+      "name": "피어나는 층",
+      "tags": [
+        "spore"
+      ],
+      "kind": "odd",
+      "params": {
+        "grow": 1.5
+      },
+      "desc": "장판이 시간이 지날수록 넓어진다. 내 것도 적의 것도."
+    },
+    {
+      "id": "fr_duet",
+      "name": "이중창",
+      "tags": [
+        "blade",
+        "rhythm"
+      ],
+      "who": "dual",
+      "kind": "odd",
+      "params": {
+        "pct": 0.4
+      },
+      "desc": "쫄몹 열에 넷은 푸른 표시나 붉은 표시를 달고 나온다. 푸른 것은 왼칼에, 붉은 것은 오른칼에 두 배로 베인다. 반대 칼로는 절반."
+    },
+    {
+      "id": "fr_tempo",
+      "name": "빨라지는 박자",
+      "tags": [
+        "rhythm",
+        "time"
+      ],
+      "who": "dual",
+      "kind": "odd",
+      "params": {
+        "per": 0.02,
+        "cap": 0.5
+      },
+      "desc": "박자 하나마다 나도 적도 2%씩 빨라진다. 겹박 때 세상이 가장 빠르다."
+    },
+    {
+      "id": "fr_applause",
+      "name": "박수 치는 굴",
+      "tags": [
+        "rhythm",
+        "echo"
+      ],
+      "who": "dual",
+      "kind": "good",
+      "params": {
+        "every": 6,
+        "stun": 0.5
+      },
+      "desc": "여섯 박자마다 굴이 박수를 쳐서 주변 적이 잠깐 멍해진다. 박자가 끊기면 야유가 쏟아져 내가 잠깐 느려진다."
+    }
+  ],
+  "treasures": [
+    {
+      "id": "tr_box",
+      "name": "나무 상자",
+      "tags": [
+        "gold"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "weight": 30,
+      "params": {
+        "gold": {
+          "min": 10,
+          "max": 30
+        },
+        "item": 0.3
+      },
+      "desc": "가장 흔한 상자. 금화와 가끔 아이템."
+    },
+    {
+      "id": "tr_locked",
+      "name": "잠긴 상자",
+      "tags": [
+        "gold",
+        "metal"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "weight": 10,
+      "params": {
+        "item": 1,
+        "key": 1
+      },
+      "desc": "열쇠가 든다. 아이템이 꼭 나오고 등급이 한 칸 높다."
+    },
+    {
+      "id": "tr_cursed",
+      "name": "저주받은 상자",
+      "tags": [
+        "curse",
+        "risk"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "weight": 5,
+      "params": {
+        "item": 1,
+        "rule": 1
+      },
+      "desc": "좋은 것이 나온다. 대신 이번 층에 나쁜 층 규칙이 하나 붙는다."
+    },
+    {
+      "id": "tr_mimic",
+      "name": "흉내 상자",
+      "tags": [
+        "gold",
+        "shadow"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "weight": 4,
+      "params": {
+        "chance": 0.12
+      },
+      "desc": "상자인 척하는 적. 잡으면 진짜 상자보다 많이 준다."
+    },
+    {
+      "id": "tr_pot",
+      "name": "금화 항아리",
+      "tags": [
+        "gold"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "weight": 25,
+      "params": {
+        "gold": {
+          "min": 5,
+          "max": 15
+        }
+      },
+      "desc": "깨면 금화가 쏟아진다. 밀어서 던질 수도 있다."
+    },
+    {
+      "id": "tr_brick",
+      "name": "블록 조각",
+      "tags": [
+        "tag"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "weight": 10,
+      "params": {
+        "blocks": 1
+      },
+      "desc": "스킬 블록 하나. 가진 스킬의 변형자 칸에 끼우거나 바꿔 끼운다."
+    },
+    {
+      "id": "tr_altar",
+      "name": "피의 제단",
+      "tags": [
+        "blood",
+        "risk"
+      ],
+      "ops": [
+        "convert"
+      ],
+      "weight": 5,
+      "params": {
+        "hp": 0.2
+      },
+      "desc": "체력 20%를 내고 블록 셋 중 하나를 고른다."
+    },
+    {
+      "id": "tr_anvil",
+      "name": "모루",
+      "tags": [
+        "metal"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "weight": 6,
+      "params": {},
+      "desc": "스킬 하나의 블록 하나를 같은 종류의 다른 블록으로 다시 뽑는다."
+    },
+    {
+      "id": "tr_spring",
+      "name": "맑은 샘",
+      "tags": [
+        "water",
+        "heal"
+      ],
+      "ops": [
+        "heal"
+      ],
+      "weight": 7,
+      "params": {
+        "pct": 0.4
+      },
+      "desc": "체력을 채운다. 태그 병을 담그면 물 병이 된다."
+    },
+    {
+      "id": "tr_map",
+      "name": "지도 두루마리",
+      "tags": [
+        "light"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "weight": 6,
+      "params": {},
+      "desc": "이 층의 지도와 숨은 방이 드러난다."
+    },
+    {
+      "id": "tr_key",
+      "name": "열쇠",
+      "tags": [
+        "metal"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "weight": 10,
+      "params": {},
+      "desc": "잠긴 상자나 잠긴 문 하나를 연다."
+    },
+    {
+      "id": "tr_bottle",
+      "name": "태그 병",
+      "tags": [
+        "tag"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "weight": 12,
+      "params": {
+        "radius": 60,
+        "dur": 6
+      },
+      "desc": "던지면 그 태그의 장판이 생긴다. 무슨 태그인지는 색으로 보인다."
+    },
+    {
+      "id": "tr_egg",
+      "name": "이상한 알",
+      "tags": [
+        "dream",
+        "summon"
+      ],
+      "ops": [
+        "delay",
+        "spawn"
+      ],
+      "weight": 3,
+      "params": {
+        "hatch": 3
+      },
+      "desc": "방 셋을 지나면 깨어난다. 무작위로 조립된 작은 동료가 나온다."
+    },
+    {
+      "id": "tr_mirror",
+      "name": "갈라진 거울",
+      "tags": [
+        "glass",
+        "echo"
+      ],
+      "ops": [
+        "repeat"
+      ],
+      "weight": 2,
+      "params": {},
+      "desc": "스킬 하나를 골라 똑같은 것을 하나 더 만든다. 복사본은 블록 하나가 다르다."
+    },
+    {
+      "id": "tr_scale",
+      "name": "합치는 저울",
+      "tags": [
+        "gravity"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "weight": 3,
+      "params": {},
+      "desc": "아이템 둘을 올리면 하나가 된다. 바탕은 한쪽, 접두·접미는 섞인다."
+    },
+    {
+      "id": "tr_gacha",
+      "name": "뽑기 기계",
+      "tags": [
+        "gold",
+        "risk"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "weight": 5,
+      "params": {
+        "cost": 40
+      },
+      "desc": "금화를 넣고 돌린다. 쓸수록 비싸지고 좋은 것이 나올 확률도 오른다."
+    },
+    {
+      "id": "tr_sealed",
+      "name": "봉인된 궤",
+      "tags": [
+        "gold",
+        "rare"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "weight": 1,
+      "params": {
+        "legend": 1
+      },
+      "desc": "이 층의 레어몹을 모두 잡아야 열린다. 전설이 나온다."
+    },
+    {
+      "id": "tr_sand",
+      "name": "시간 모래",
+      "tags": [
+        "time"
+      ],
+      "ops": [
+        "buff"
+      ],
+      "weight": 5,
+      "params": {},
+      "desc": "모든 스킬이 바로 다시 찬다. 10초 동안 기다리는 시간이 절반."
+    },
+    {
+      "id": "tr_eraser",
+      "name": "규칙 지우개",
+      "tags": [
+        "world"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "weight": 2,
+      "params": {},
+      "desc": "이 층의 층 규칙 하나를 지운다. 좋은 규칙을 지울 수도 있다."
+    },
+    {
+      "id": "tr_bead",
+      "name": "기억 구슬",
+      "tags": [
+        "light"
+      ],
+      "ops": [
+        "buff"
+      ],
+      "weight": 4,
+      "params": {
+        "xp": {
+          "min": 30,
+          "max": 80
+        }
+      },
+      "desc": "죽어도 남는 영구 경험치."
+    },
+    {
+      "id": "tr_shop",
+      "name": "떠돌이 상인",
+      "tags": [
+        "gold"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "weight": 3,
+      "params": {
+        "items": {
+          "min": 3,
+          "max": 4
+        }
+      },
+      "desc": "아이템과 블록을 판다. 내 아이템을 사 주기도 한다."
+    },
+    {
+      "id": "tr_dice",
+      "name": "규칙 주사위",
+      "tags": [
+        "world",
+        "risk"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "weight": 2,
+      "params": {},
+      "desc": "이 층의 층 규칙을 다른 것으로 다시 굴린다."
+    },
+    {
+      "id": "tr_notepage",
+      "name": "스승의 수첩 쪽",
+      "tags": [
+        "heritage"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "weight": 4,
+      "who": "dual",
+      "params": {},
+      "desc": "이번 판 동안 유산 블록 하나를 더 고른다. 왼칼 것과 오른칼 것 가운데."
+    },
+    {
+      "id": "tr_twinstone",
+      "name": "짝 숫돌",
+      "tags": [
+        "blade",
+        "tag"
+      ],
+      "ops": [
+        "buff"
+      ],
+      "weight": 4,
+      "who": "dual",
+      "params": {},
+      "desc": "이 층 동안 왼칼과 오른칼이 태그를 하나씩 더 머금는다."
+    }
+  ]
+}

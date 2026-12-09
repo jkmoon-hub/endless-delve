@@ -1,0 +1,1790 @@
+{
+  "version": 1,
+  "about": "태그는 블록끼리 서로 몰라도 반응하게 해 주는 공통 말이다. 반응은 순서가 없다(a,b 를 바꿔도 같다). element=원소, state=대상에 붙은 상태, form=생김새, class=캐릭터 매개. 반응의 mult 는 반응을 일으킨 쪽의 기본 힘에 곱한다. 저주마법사가 일으킨 반응의 damage 는 같은 양의 저주 틱(dot)으로 바꿔 준다.",
+  "kinds": {
+    "element": "원소",
+    "state": "상태",
+    "form": "생김새",
+    "class": "캐릭터 매개",
+    "meta": "분류표(반응은 없고, 조건 검사와 시너지 세기에 쓴다)"
+  },
+  "ops": [
+    {
+      "id": "damage",
+      "name": "직접 피해",
+      "desc": "한 번에 체력을 깎는다. 저주마법사의 블록에는 쓸 수 없다(반응·아이템에서 생기면 dot 로 번역)."
+    },
+    {
+      "id": "dot",
+      "name": "지속 피해",
+      "desc": "일정 간격(틱)으로 나눠 깎는다. 겹(stack)으로 쌓인다."
+    },
+    {
+      "id": "push",
+      "name": "밀치기",
+      "desc": "기준점에서 멀어지게 옮긴다. 대상에 airborne·knock 태그를 붙인다."
+    },
+    {
+      "id": "pull",
+      "name": "끌기",
+      "desc": "기준점 쪽으로 옮긴다."
+    },
+    {
+      "id": "stun",
+      "name": "멍하게",
+      "desc": "정해진 시간 동안 행동을 막는다."
+    },
+    {
+      "id": "slow",
+      "name": "늦추기",
+      "desc": "이동·공격 속도를 줄인다."
+    },
+    {
+      "id": "mark",
+      "name": "표식",
+      "desc": "다음에 받는 피해를 키우는 표시를 붙인다."
+    },
+    {
+      "id": "shield",
+      "name": "막",
+      "desc": "피해를 대신 받는 막을 준다."
+    },
+    {
+      "id": "heal",
+      "name": "회복",
+      "desc": "체력을 되찾는다. 초당 상한이 있다."
+    },
+    {
+      "id": "buff",
+      "name": "강화",
+      "desc": "자기 편의 수치를 잠깐 올린다."
+    },
+    {
+      "id": "debuff",
+      "name": "약화",
+      "desc": "상대의 수치를 잠깐 내린다(공포·봉인·도발 포함)."
+    },
+    {
+      "id": "reflect",
+      "name": "되돌림",
+      "desc": "받은 탄환·타격·피해를 준 쪽으로 돌려보낸다."
+    },
+    {
+      "id": "absorb",
+      "name": "빨아들임",
+      "desc": "받은 것을 없애지 않고 모아 둔다."
+    },
+    {
+      "id": "chain",
+      "name": "옮겨 타기",
+      "desc": "대상에서 가까운 다음 대상으로 건너간다. 깊이 상한이 있다."
+    },
+    {
+      "id": "spread",
+      "name": "번짐",
+      "desc": "상태나 저주를 주변 대상에게 복사한다."
+    },
+    {
+      "id": "spawn",
+      "name": "만들기",
+      "desc": "장판·벽·탄환·동료·물건을 새로 만든다."
+    },
+    {
+      "id": "aura",
+      "name": "오라",
+      "desc": "몸이나 물건 주변에 계속 작동하는 범위를 둔다."
+    },
+    {
+      "id": "delay",
+      "name": "늦추어 발동",
+      "desc": "정해진 시간 뒤에 일어나게 한다."
+    },
+    {
+      "id": "repeat",
+      "name": "되풀이",
+      "desc": "같은 일을 한 번 더(약하게) 일으킨다."
+    },
+    {
+      "id": "detonate",
+      "name": "한꺼번에 치르기",
+      "desc": "남은 지속 피해·장판·쌓인 것을 지금 한 번에 터뜨리고 없앤다."
+    },
+    {
+      "id": "transform",
+      "name": "바꿔치기",
+      "desc": "대상의 모양·성질·태그·규칙을 다른 것으로 바꾼다."
+    },
+    {
+      "id": "convert",
+      "name": "셈 바꾸기",
+      "desc": "한 수치를 다른 수치로 바꿔 셈한다(거리→피해, 금화→체력)."
+    },
+    {
+      "id": "steal",
+      "name": "훔치기",
+      "desc": "상대의 블록·금화·시야를 가져와 쓴다."
+    },
+    {
+      "id": "link",
+      "name": "잇기",
+      "desc": "둘 넘는 대상을 줄로 이어 상태나 피해를 나눈다."
+    },
+    {
+      "id": "grow",
+      "name": "키우기",
+      "desc": "크기·범위·지속을 시간이 갈수록 늘린다."
+    },
+    {
+      "id": "split",
+      "name": "가르기",
+      "desc": "하나를 여러 갈래로 나눈다."
+    },
+    {
+      "id": "teleport",
+      "name": "자리 옮기기",
+      "desc": "밀려가는 과정 없이 바로 자리를 바꾼다."
+    }
+  ],
+  "tags": [
+    {
+      "id": "fire",
+      "name": "화염",
+      "kind": "element",
+      "color": "#e8542e",
+      "desc": "뜨겁다. 불을 붙이고 얼음을 녹인다."
+    },
+    {
+      "id": "ice",
+      "name": "얼음",
+      "kind": "element",
+      "color": "#7fd4f0",
+      "desc": "차갑다. 늦추고 얼린다."
+    },
+    {
+      "id": "shock",
+      "name": "번개",
+      "kind": "element",
+      "color": "#f2e04a",
+      "desc": "옮겨 탄다. 물과 쇠를 좋아한다."
+    },
+    {
+      "id": "poison",
+      "name": "독",
+      "kind": "element",
+      "color": "#8fce3c",
+      "desc": "오래 아프게 한다."
+    },
+    {
+      "id": "water",
+      "name": "물",
+      "kind": "element",
+      "color": "#3d7fd6",
+      "desc": "적신다. 불을 끄고 번개를 나른다."
+    },
+    {
+      "id": "oil",
+      "name": "기름",
+      "kind": "element",
+      "color": "#6b5a2a",
+      "desc": "미끄럽다. 불이 붙으면 터진다."
+    },
+    {
+      "id": "light",
+      "name": "빛",
+      "kind": "element",
+      "color": "#fff2b0",
+      "desc": "밝힌다. 유리를 지나고 그림자를 지운다."
+    },
+    {
+      "id": "shadow",
+      "name": "그림자",
+      "kind": "element",
+      "color": "#5b4a8a",
+      "desc": "숨긴다. 빛에 지워진다."
+    },
+    {
+      "id": "wind",
+      "name": "바람",
+      "kind": "element",
+      "color": "#c8e8e0",
+      "desc": "민다. 연기와 포자와 불을 옮긴다."
+    },
+    {
+      "id": "stone",
+      "name": "돌",
+      "kind": "element",
+      "color": "#8c7b65",
+      "desc": "무겁다. 번개를 막는다."
+    },
+    {
+      "id": "metal",
+      "name": "쇠",
+      "kind": "element",
+      "color": "#9aa4b0",
+      "desc": "단단하다. 번개와 자석에 끌린다."
+    },
+    {
+      "id": "glass",
+      "name": "유리",
+      "kind": "element",
+      "color": "#bfe8e0",
+      "desc": "비치고 깨진다."
+    },
+    {
+      "id": "spore",
+      "name": "균사",
+      "kind": "element",
+      "color": "#c58bd0",
+      "desc": "자란다. 불에 잘 탄다."
+    },
+    {
+      "id": "echo",
+      "name": "메아리",
+      "kind": "element",
+      "color": "#d0d0e8",
+      "desc": "한 번 더 울린다."
+    },
+    {
+      "id": "gravity",
+      "name": "무게",
+      "kind": "element",
+      "color": "#7060a0",
+      "desc": "끌어당기고 떨어뜨린다."
+    },
+    {
+      "id": "time",
+      "name": "시간",
+      "kind": "element",
+      "color": "#e0d090",
+      "desc": "늦추고 당긴다."
+    },
+    {
+      "id": "blood",
+      "name": "피",
+      "kind": "element",
+      "color": "#b02040",
+      "desc": "체력과 바꾼다."
+    },
+    {
+      "id": "salt",
+      "name": "소금",
+      "kind": "element",
+      "color": "#f0ece4",
+      "desc": "말리고 막는다. 회복과 재생을 끊는다."
+    },
+    {
+      "id": "rust",
+      "name": "녹",
+      "kind": "element",
+      "color": "#c8703a",
+      "desc": "쇠를 갉아먹는다."
+    },
+    {
+      "id": "smoke",
+      "name": "연기",
+      "kind": "element",
+      "color": "#787878",
+      "desc": "가린다."
+    },
+    {
+      "id": "gold",
+      "name": "황금",
+      "kind": "element",
+      "color": "#f0d040",
+      "desc": "금화와 욕심."
+    },
+    {
+      "id": "dream",
+      "name": "꿈",
+      "kind": "element",
+      "color": "#f0a0d0",
+      "desc": "재우고 홀린다."
+    },
+    {
+      "id": "sticky",
+      "name": "끈끈이",
+      "kind": "element",
+      "color": "#d8c890",
+      "desc": "붙인다."
+    },
+    {
+      "id": "bone",
+      "name": "뼈",
+      "kind": "element",
+      "color": "#e8e0c8",
+      "desc": "죽은 것을 일으킨다."
+    },
+    {
+      "id": "thorn",
+      "name": "가시",
+      "kind": "element",
+      "color": "#508040",
+      "desc": "닿으면 아프다."
+    },
+    {
+      "id": "curse",
+      "name": "저주",
+      "kind": "element",
+      "color": "#a040c0",
+      "desc": "겹으로 쌓이는 지속 피해."
+    },
+    {
+      "id": "burning",
+      "name": "불붙음",
+      "kind": "state",
+      "color": "#e8542e",
+      "desc": "초마다 다친다. 가까운 것에 옮겨붙는다."
+    },
+    {
+      "id": "frozen",
+      "name": "얼어붙음",
+      "kind": "state",
+      "color": "#7fd4f0",
+      "desc": "못 움직인다. 밀면 미끄러진다."
+    },
+    {
+      "id": "wet",
+      "name": "젖음",
+      "kind": "state",
+      "color": "#3d7fd6",
+      "desc": "불이 안 붙고 번개가 잘 통한다."
+    },
+    {
+      "id": "oiled",
+      "name": "기름 묻음",
+      "kind": "state",
+      "color": "#6b5a2a",
+      "desc": "미끄럽고 불이 잘 붙는다."
+    },
+    {
+      "id": "shocked",
+      "name": "감전",
+      "kind": "state",
+      "color": "#f2e04a",
+      "desc": "잠깐씩 움찔한다."
+    },
+    {
+      "id": "cursed",
+      "name": "저주받음",
+      "kind": "state",
+      "color": "#a040c0",
+      "desc": "저주 겹이 하나 넘게 있다."
+    },
+    {
+      "id": "marked",
+      "name": "표식",
+      "kind": "state",
+      "color": "#ff6080",
+      "desc": "다음 타격을 더 아프게 받는다."
+    },
+    {
+      "id": "stunned",
+      "name": "멍함",
+      "kind": "state",
+      "color": "#ffffff",
+      "desc": "아무것도 못 한다."
+    },
+    {
+      "id": "slowed",
+      "name": "느려짐",
+      "kind": "state",
+      "color": "#90b0d0",
+      "desc": "느리다."
+    },
+    {
+      "id": "airborne",
+      "name": "날아가는 중",
+      "kind": "state",
+      "color": "#c8e8e0",
+      "desc": "밀려나거나 던져져 날아가고 있다."
+    },
+    {
+      "id": "shrunk",
+      "name": "작아짐",
+      "kind": "state",
+      "color": "#f0c0e0",
+      "desc": "작고 약하다. 밟힌다."
+    },
+    {
+      "id": "giant",
+      "name": "커짐",
+      "kind": "state",
+      "color": "#806040",
+      "desc": "크고 느리다."
+    },
+    {
+      "id": "bleeding",
+      "name": "피 흘림",
+      "kind": "state",
+      "color": "#b02040",
+      "desc": "움직일수록 다친다."
+    },
+    {
+      "id": "rooted",
+      "name": "붙박임",
+      "kind": "state",
+      "color": "#508040",
+      "desc": "못 움직이지만 공격은 한다."
+    },
+    {
+      "id": "asleep",
+      "name": "잠듦",
+      "kind": "state",
+      "color": "#f0a0d0",
+      "desc": "맞으면 깬다. 깨우는 첫 타는 크게 들어간다."
+    },
+    {
+      "id": "knock",
+      "name": "밀림",
+      "kind": "form",
+      "color": "#cccccc",
+      "desc": "밀치기·끌기로 움직이는 중이라는 표시."
+    },
+    {
+      "id": "projectile",
+      "name": "탄환",
+      "kind": "form",
+      "color": "#cccccc",
+      "desc": "날아가는 것."
+    },
+    {
+      "id": "zone",
+      "name": "장판",
+      "kind": "form",
+      "color": "#cccccc",
+      "desc": "바닥에 남아 있는 것."
+    },
+    {
+      "id": "melee",
+      "name": "근접",
+      "kind": "form",
+      "color": "#cccccc",
+      "desc": "손 닿는 거리의 타격."
+    },
+    {
+      "id": "summon",
+      "name": "불러낸 것",
+      "kind": "form",
+      "color": "#cccccc",
+      "desc": "스스로 움직이는 내 편이나 적의 편."
+    },
+    {
+      "id": "wall",
+      "name": "벽",
+      "kind": "form",
+      "color": "#cccccc",
+      "desc": "막고 튕기는 것."
+    },
+    {
+      "id": "beam",
+      "name": "광선",
+      "kind": "form",
+      "color": "#cccccc",
+      "desc": "곧게 이어지는 빛줄기."
+    },
+    {
+      "id": "trap",
+      "name": "덫",
+      "kind": "form",
+      "color": "#cccccc",
+      "desc": "밟으면 작동하는 것."
+    },
+    {
+      "id": "link",
+      "name": "이음줄",
+      "kind": "form",
+      "color": "#cccccc",
+      "desc": "둘을 잇는 줄."
+    },
+    {
+      "id": "shield",
+      "name": "방패",
+      "kind": "class",
+      "color": "#4a78c8",
+      "desc": "방패전사의 매개."
+    },
+    {
+      "id": "hex",
+      "name": "저주술",
+      "kind": "class",
+      "color": "#a040c0",
+      "desc": "저주마법사의 매개."
+    },
+    {
+      "id": "blade",
+      "name": "칼날",
+      "kind": "class",
+      "color": "#d04040",
+      "desc": "쌍검사의 매개."
+    },
+    {
+      "id": "rhythm",
+      "name": "박자",
+      "kind": "class",
+      "color": "#f0a030",
+      "desc": "쌍검사의 박자 계기."
+    },
+    {
+      "id": "active",
+      "name": "직접 누름",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "버튼으로 쓰는 것."
+    },
+    {
+      "id": "passive",
+      "name": "저절로",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "손대지 않아도 일어나는 것."
+    },
+    {
+      "id": "charge",
+      "name": "모으기",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "누르고 있으면 세지는 것."
+    },
+    {
+      "id": "move",
+      "name": "이동",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "내 몸이 움직이는 것과 얽힌 것."
+    },
+    {
+      "id": "onkill",
+      "name": "처치",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "적을 쓰러뜨릴 때 일어나는 것."
+    },
+    {
+      "id": "ontaken",
+      "name": "피격",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "내가 맞을 때 일어나는 것."
+    },
+    {
+      "id": "state",
+      "name": "내 상태",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "내 체력·자세에 따라 일어나는 것."
+    },
+    {
+      "id": "counter",
+      "name": "횟수 세기",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "몇 번째인지 세는 것."
+    },
+    {
+      "id": "world",
+      "name": "던전",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "방·층·게이지 같은 던전 규칙을 건드리는 것."
+    },
+    {
+      "id": "guard",
+      "name": "막기",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "방패로 막는 일과 얽힌 것."
+    },
+    {
+      "id": "timing",
+      "name": "때맞춤",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "정확한 순간을 요구하는 것."
+    },
+    {
+      "id": "thrown",
+      "name": "던져진 방패",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "방패가 손을 떠나 날아가는 상태."
+    },
+    {
+      "id": "planted",
+      "name": "꽂힌 것",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "방패나 칼이 땅에 꽂혀 있는 상태."
+    },
+    {
+      "id": "held",
+      "name": "손에 든 방패",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "방패가 손에 있는 상태."
+    },
+    {
+      "id": "orbit",
+      "name": "맴도는 것",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "내 주위를 도는 상태."
+    },
+    {
+      "id": "stored",
+      "name": "모아 둔 피해",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "막아서 쌓아 둔 피해."
+    },
+    {
+      "id": "impact",
+      "name": "충돌",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "방패가 부딪혀 주는 피해."
+    },
+    {
+      "id": "reflect",
+      "name": "되돌림",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "받은 것을 돌려주는 것."
+    },
+    {
+      "id": "taunt",
+      "name": "도발",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "적의 눈길을 끄는 것."
+    },
+    {
+      "id": "risk",
+      "name": "위험 부담",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "손해를 지고 이득을 얻는 것."
+    },
+    {
+      "id": "stack",
+      "name": "겹",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "저주 겹 수와 얽힌 것."
+    },
+    {
+      "id": "tick",
+      "name": "틱",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "저주가 한 번 아프게 하는 순간."
+    },
+    {
+      "id": "spread",
+      "name": "번짐",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "다른 대상으로 옮겨 가는 것."
+    },
+    {
+      "id": "detonate",
+      "name": "한꺼번에",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "남은 것을 한 번에 치르는 것."
+    },
+    {
+      "id": "aim",
+      "name": "조준",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "조준선과 얽힌 것."
+    },
+    {
+      "id": "left",
+      "name": "왼칼",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "왼손 칼."
+    },
+    {
+      "id": "right",
+      "name": "오른칼",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "오른손 칼."
+    },
+    {
+      "id": "cross",
+      "name": "교차",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "두 칼이 함께 움직이는 것."
+    },
+    {
+      "id": "position",
+      "name": "자리",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "거리·방향·등 뒤 같은 자리 조건."
+    },
+    {
+      "id": "area",
+      "name": "범위",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "한 번에 넓게 닿는 것."
+    },
+    {
+      "id": "line",
+      "name": "줄",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "곧게 뻗는 것."
+    },
+    {
+      "id": "single",
+      "name": "한 대상",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "하나만 고르는 것."
+    },
+    {
+      "id": "homing",
+      "name": "따라감",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "대상을 쫓아 휘는 것."
+    },
+    {
+      "id": "delay",
+      "name": "늦게",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "조금 뒤에 일어나는 것."
+    },
+    {
+      "id": "chain",
+      "name": "옮겨 탐",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "대상에서 대상으로 건너가는 것."
+    },
+    {
+      "id": "form",
+      "name": "모양 바꿈",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "개수·갈래·크기를 바꾸는 것."
+    },
+    {
+      "id": "size",
+      "name": "크기",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "범위를 키우는 것."
+    },
+    {
+      "id": "transform",
+      "name": "바꿔치기",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "규칙이나 성질을 뒤집는 것."
+    },
+    {
+      "id": "absorb",
+      "name": "빨아들임",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "받아서 모으는 것."
+    },
+    {
+      "id": "aura",
+      "name": "오라",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "몸 주변에 늘 깔려 있는 것."
+    },
+    {
+      "id": "ward",
+      "name": "막",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "피해를 대신 받는 막."
+    },
+    {
+      "id": "heal",
+      "name": "회복",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "체력을 되찾는 것."
+    },
+    {
+      "id": "mark",
+      "name": "표식 걸기",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "표식을 붙이는 것."
+    },
+    {
+      "id": "stun",
+      "name": "멍하게 하기",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "멍함을 거는 것."
+    },
+    {
+      "id": "slow",
+      "name": "늦추기",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "느려짐을 거는 것."
+    },
+    {
+      "id": "tag",
+      "name": "태그 다루기",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "태그와 반응 자체를 건드리는 것."
+    },
+    {
+      "id": "rare",
+      "name": "레어몹",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "레어몹과 얽힌 것."
+    },
+    {
+      "id": "boss",
+      "name": "보스",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "보스와 얽힌 것."
+    },
+    {
+      "id": "mutation",
+      "name": "돌연변이",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "적의 돌연변이와 얽힌 것."
+    },
+    {
+      "id": "heritage",
+      "name": "유산",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "두 스승(방패전사·저주마법사)에게 물려받은 쌍검사 블록."
+    },
+    {
+      "id": "trance",
+      "name": "겹박",
+      "kind": "state",
+      "color": "#f0a030",
+      "desc": "박자가 꽉 차서 두 칼이 함께 움직이는 상태."
+    },
+    {
+      "id": "gift",
+      "name": "답례",
+      "kind": "meta",
+      "color": "#888888",
+      "desc": "쌍검사를 키우면 두 스승에게 돌아가는 블록."
+    }
+  ],
+  "reactions": [
+    {
+      "id": "rx_oilfire",
+      "a": "oil",
+      "b": "fire",
+      "name": "기름 폭발",
+      "ops": [
+        "detonate",
+        "damage",
+        "push"
+      ],
+      "params": {
+        "mult": 2.5,
+        "radius": 90
+      },
+      "result": "fire",
+      "desc": "기름이 한꺼번에 터진다. 주변을 밀어내고 불 장판이 남는다."
+    },
+    {
+      "id": "rx_steam",
+      "a": "fire",
+      "b": "water",
+      "name": "김 구름",
+      "ops": [
+        "spawn",
+        "transform"
+      ],
+      "params": {
+        "radius": 80,
+        "dur": 4
+      },
+      "result": "smoke",
+      "desc": "둘 다 사라지고 앞을 가리는 김이 낀다. 안에 있으면 젖는다."
+    },
+    {
+      "id": "rx_thaw",
+      "a": "fire",
+      "b": "frozen",
+      "name": "와장창 해동",
+      "ops": [
+        "damage",
+        "transform"
+      ],
+      "params": {
+        "mult": 1.5
+      },
+      "result": "wet",
+      "desc": "얼어 있던 것이 깨지며 다치고 젖는다."
+    },
+    {
+      "id": "rx_sporefire",
+      "a": "fire",
+      "b": "spore",
+      "name": "포자 불꽃놀이",
+      "ops": [
+        "chain",
+        "detonate"
+      ],
+      "params": {
+        "pops": {
+          "min": 3,
+          "max": 6
+        },
+        "mult": 0.6
+      },
+      "result": "fire",
+      "desc": "포자가 줄줄이 터진다. 포자가 넓게 퍼져 있을수록 길게 이어진다."
+    },
+    {
+      "id": "rx_rink",
+      "a": "ice",
+      "b": "water",
+      "name": "빙판",
+      "ops": [
+        "spawn",
+        "transform"
+      ],
+      "params": {
+        "dur": 6
+      },
+      "result": "ice",
+      "desc": "물 장판이 얼어 빙판이 된다. 그 위의 젖은 적은 얼어붙는다."
+    },
+    {
+      "id": "rx_zappool",
+      "a": "shock",
+      "b": "water",
+      "name": "감전 웅덩이",
+      "ops": [
+        "chain",
+        "damage",
+        "stun"
+      ],
+      "params": {
+        "mult": 1.2,
+        "stun": 0.4
+      },
+      "result": "shock",
+      "desc": "물에 닿아 있는 모두에게 번개가 옮는다. 나도 조심."
+    },
+    {
+      "id": "rx_rod",
+      "a": "shock",
+      "b": "metal",
+      "name": "피뢰침",
+      "ops": [
+        "chain",
+        "pull"
+      ],
+      "params": {
+        "hops": 2
+      },
+      "result": "shock",
+      "desc": "번개가 쇠 태그를 가진 것으로 휘어 간다. 꽂아 둔 방패가 피뢰침이 된다."
+    },
+    {
+      "id": "rx_toxicsmoke",
+      "a": "poison",
+      "b": "fire",
+      "name": "독 연기",
+      "ops": [
+        "spawn",
+        "dot"
+      ],
+      "params": {
+        "radius": 90,
+        "dur": 5
+      },
+      "result": "smoke",
+      "desc": "독이 타서 연기가 된다. 안에 있으면 독이 묻는다."
+    },
+    {
+      "id": "rx_seep",
+      "a": "poison",
+      "b": "water",
+      "name": "독 번짐",
+      "ops": [
+        "spread",
+        "grow"
+      ],
+      "params": {
+        "grow": 1.6
+      },
+      "result": "poison",
+      "desc": "독이 물을 타고 물 장판 전체로 번진다."
+    },
+    {
+      "id": "rx_sliphell",
+      "a": "oil",
+      "b": "ice",
+      "name": "미끄럼 지옥",
+      "ops": [
+        "transform"
+      ],
+      "params": {
+        "knock": 2.5,
+        "dur": 5
+      },
+      "result": "oil",
+      "desc": "그 위에서 밀린 것은 벽에 닿을 때까지 안 멈춘다."
+    },
+    {
+      "id": "rx_firewhirl",
+      "a": "wind",
+      "b": "fire",
+      "name": "불 회오리",
+      "ops": [
+        "transform",
+        "push"
+      ],
+      "params": {
+        "speed": 80,
+        "dur": 4
+      },
+      "result": "fire",
+      "desc": "불 장판이 바람 방향으로 걸어 다닌다."
+    },
+    {
+      "id": "rx_clear",
+      "a": "wind",
+      "b": "smoke",
+      "name": "걷힘",
+      "ops": [
+        "transform"
+      ],
+      "params": {
+        "push": 120
+      },
+      "result": "wind",
+      "desc": "연기가 바람 방향으로 밀려간다. 독 연기를 적 쪽으로 보낼 수 있다."
+    },
+    {
+      "id": "rx_sporewind",
+      "a": "wind",
+      "b": "spore",
+      "name": "포자 날림",
+      "ops": [
+        "spread"
+      ],
+      "params": {
+        "range": 200
+      },
+      "result": "spore",
+      "desc": "포자가 바람을 타고 멀리 퍼진다."
+    },
+    {
+      "id": "rx_ignite",
+      "a": "oil",
+      "b": "shock",
+      "name": "불꽃 튐",
+      "ops": [
+        "transform"
+      ],
+      "params": {
+        "chance": 1
+      },
+      "result": "fire",
+      "desc": "기름에 번개가 닿으면 불이 붙는다. 그다음은 기름 폭발."
+    },
+    {
+      "id": "rx_lodestone",
+      "a": "stone",
+      "b": "shock",
+      "name": "자철",
+      "ops": [
+        "pull",
+        "aura"
+      ],
+      "params": {
+        "radius": 120,
+        "dur": 4
+      },
+      "result": "metal",
+      "desc": "번개 맞은 돌이 잠깐 자석이 되어 쇠 태그를 끌어당긴다."
+    },
+    {
+      "id": "rx_prism",
+      "a": "glass",
+      "b": "light",
+      "name": "무지개 갈래",
+      "ops": [
+        "split",
+        "chain"
+      ],
+      "params": {
+        "count": 3,
+        "mult": 0.5
+      },
+      "result": "light",
+      "desc": "빛이 유리를 지나며 셋으로 갈라진다."
+    },
+    {
+      "id": "rx_shatter",
+      "a": "glass",
+      "b": "echo",
+      "name": "산산조각",
+      "ops": [
+        "detonate",
+        "spawn"
+      ],
+      "params": {
+        "shards": 6,
+        "mult": 0.5
+      },
+      "result": "glass",
+      "desc": "소리에 유리가 깨져 조각이 사방으로 튄다."
+    },
+    {
+      "id": "rx_glassknock",
+      "a": "glass",
+      "b": "knock",
+      "name": "깨진 유리",
+      "ops": [
+        "damage",
+        "spawn"
+      ],
+      "params": {
+        "shards": 4,
+        "mult": 0.4
+      },
+      "result": "glass",
+      "desc": "유리 태그를 가진 것이 밀려 부딪히면 조각이 튄다."
+    },
+    {
+      "id": "rx_dusk",
+      "a": "light",
+      "b": "shadow",
+      "name": "해거름",
+      "ops": [
+        "detonate",
+        "stun"
+      ],
+      "params": {
+        "radius": 100,
+        "stun": 0.8
+      },
+      "result": null,
+      "desc": "빛과 그림자가 만나 둘 다 사라지며 주변이 멍해진다."
+    },
+    {
+      "id": "rx_deephex",
+      "a": "shadow",
+      "b": "curse",
+      "name": "깊어지는 저주",
+      "ops": [
+        "buff"
+      ],
+      "params": {
+        "add": 1,
+        "dur": 2
+      },
+      "result": "curse",
+      "desc": "그늘 속에서 저주가 한 겹 더 쌓이고 조금 더 오래간다."
+    },
+    {
+      "id": "rx_bloodpact",
+      "a": "curse",
+      "b": "blood",
+      "name": "피의 약속",
+      "ops": [
+        "heal",
+        "dot"
+      ],
+      "params": {
+        "leech": 0.1
+      },
+      "result": "blood",
+      "desc": "저주 틱의 일부가 건 사람의 체력으로 돌아온다."
+    },
+    {
+      "id": "rx_hexflame",
+      "a": "curse",
+      "b": "fire",
+      "name": "저주 불꽃",
+      "ops": [
+        "spawn"
+      ],
+      "params": {
+        "radius": 50,
+        "dur": 3
+      },
+      "result": "fire",
+      "desc": "저주받은 적이 죽은 자리에 저주 겹만큼 오래가는 불 장판이 남는다."
+    },
+    {
+      "id": "rx_coldhex",
+      "a": "curse",
+      "b": "ice",
+      "name": "얼린 저주",
+      "ops": [
+        "delay",
+        "transform"
+      ],
+      "params": {
+        "hold": 3
+      },
+      "result": "ice",
+      "desc": "저주의 시간이 멈춘다. 녹는 순간 멈춰 있던 틱이 한꺼번에 온다."
+    },
+    {
+      "id": "rx_hexecho",
+      "a": "curse",
+      "b": "echo",
+      "name": "저주 메아리",
+      "ops": [
+        "spread",
+        "repeat"
+      ],
+      "params": {
+        "share": 0.5
+      },
+      "result": "curse",
+      "desc": "걸린 저주가 조금 뒤 가장 가까운 다른 적에게 절반 겹으로 다시 울린다."
+    },
+    {
+      "id": "rx_cleanse",
+      "a": "curse",
+      "b": "light",
+      "name": "정산의 빛",
+      "ops": [
+        "detonate"
+      ],
+      "params": {
+        "pct": 1
+      },
+      "result": "light",
+      "desc": "저주가 빛에 타며 남은 피해를 한 번에 치른다. 저주는 사라진다."
+    },
+    {
+      "id": "rx_greedhex",
+      "a": "curse",
+      "b": "gold",
+      "name": "탐욕의 저주",
+      "ops": [
+        "spawn"
+      ],
+      "params": {
+        "gold": 1
+      },
+      "result": "gold",
+      "desc": "저주 틱마다 금화가 한 닢씩 떨어진다."
+    },
+    {
+      "id": "rx_backhex",
+      "a": "curse",
+      "b": "glass",
+      "name": "되비침",
+      "ops": [
+        "reflect",
+        "spread"
+      ],
+      "params": {
+        "share": 1
+      },
+      "result": "curse",
+      "desc": "유리 태그를 가진 것에 건 저주는 그것을 보고 있는 적에게도 걸린다."
+    },
+    {
+      "id": "rx_corrode",
+      "a": "metal",
+      "b": "rust",
+      "name": "삭음",
+      "ops": [
+        "debuff"
+      ],
+      "params": {
+        "armor": -0.3,
+        "dur": 6
+      },
+      "result": "rust",
+      "desc": "쇠가 삭아 방어가 떨어진다. 갑옷 입은 적의 약점."
+    },
+    {
+      "id": "rx_rustflow",
+      "a": "water",
+      "b": "rust",
+      "name": "녹물",
+      "ops": [
+        "spread"
+      ],
+      "params": {
+        "radius": 100
+      },
+      "result": "rust",
+      "desc": "녹이 물을 타고 주변의 쇠 태그 모두에게 옮는다."
+    },
+    {
+      "id": "rx_brine",
+      "a": "salt",
+      "b": "water",
+      "name": "소금물",
+      "ops": [
+        "debuff",
+        "transform"
+      ],
+      "params": {
+        "dur": 6
+      },
+      "result": "salt",
+      "desc": "소금물 장판. 그 위에서는 회복이 없고 번개가 두 배로 통한다."
+    },
+    {
+      "id": "rx_wither",
+      "a": "salt",
+      "b": "spore",
+      "name": "말라 죽음",
+      "ops": [
+        "damage",
+        "transform"
+      ],
+      "params": {
+        "mult": 1.5
+      },
+      "result": null,
+      "desc": "균사 장판이 사라지고 균사 속성 적이 다친다."
+    },
+    {
+      "id": "rx_seal",
+      "a": "salt",
+      "b": "curse",
+      "name": "굳은 저주",
+      "ops": [
+        "buff"
+      ],
+      "params": {
+        "hold": 3
+      },
+      "result": "curse",
+      "desc": "저주의 남은 시간이 3초 동안 줄지 않는다. 틱은 계속된다."
+    },
+    {
+      "id": "rx_orbit",
+      "a": "gravity",
+      "b": "projectile",
+      "name": "휘는 탄",
+      "ops": [
+        "transform"
+      ],
+      "params": {
+        "turns": 1.5
+      },
+      "result": "gravity",
+      "desc": "탄환이 그 주위를 한 바퀴 반 돌고 나간다. 던진 방패도 돈다."
+    },
+    {
+      "id": "rx_slam",
+      "a": "gravity",
+      "b": "airborne",
+      "name": "내리꽂기",
+      "ops": [
+        "damage",
+        "stun"
+      ],
+      "params": {
+        "mult": 1.5,
+        "radius": 60
+      },
+      "result": "stone",
+      "desc": "날아가던 것이 바로 떨어지며 주변에 충격을 준다."
+    },
+    {
+      "id": "rx_ffwd",
+      "a": "time",
+      "b": "cursed",
+      "name": "빨리 감기",
+      "ops": [
+        "repeat"
+      ],
+      "params": {
+        "ticks": 3
+      },
+      "result": "time",
+      "desc": "다음 틱 세 번이 지금 바로 일어난다."
+    },
+    {
+      "id": "rx_pause",
+      "a": "time",
+      "b": "projectile",
+      "name": "멈춘 탄",
+      "ops": [
+        "delay"
+      ],
+      "params": {
+        "hold": 2
+      },
+      "result": "time",
+      "desc": "탄환이 2초 멈췄다가 다시 날아간다. 그사이 밀어서 방향을 바꿀 수 있다."
+    },
+    {
+      "id": "rx_toll",
+      "a": "echo",
+      "b": "stunned",
+      "name": "종소리",
+      "ops": [
+        "chain",
+        "stun"
+      ],
+      "params": {
+        "radius": 120,
+        "share": 0.5
+      },
+      "result": "echo",
+      "desc": "멍함이 주변으로 절반 길이만큼 번진다."
+    },
+    {
+      "id": "rx_gluball",
+      "a": "sticky",
+      "b": "knock",
+      "name": "끈끈이 공",
+      "ops": [
+        "link",
+        "push"
+      ],
+      "params": {
+        "max": 5
+      },
+      "result": "sticky",
+      "desc": "밀려가던 것에 닿은 것들이 붙어 함께 굴러간다. 붙을수록 커지고 느려진다."
+    },
+    {
+      "id": "rx_caramel",
+      "a": "sticky",
+      "b": "fire",
+      "name": "굳은 엿",
+      "ops": [
+        "transform"
+      ],
+      "params": {
+        "root": 2.5
+      },
+      "result": "stone",
+      "desc": "끈끈이가 굳어 그 위의 것들이 붙박인다."
+    },
+    {
+      "id": "rx_risebone",
+      "a": "bone",
+      "b": "curse",
+      "name": "일어나는 뼈",
+      "ops": [
+        "spawn"
+      ],
+      "params": {
+        "dur": 6
+      },
+      "result": "bone",
+      "desc": "저주로 죽은 것의 뼈 더미가 잠깐 내 편으로 일어난다."
+    },
+    {
+      "id": "rx_nail",
+      "a": "thorn",
+      "b": "knock",
+      "name": "가시에 박힘",
+      "ops": [
+        "damage",
+        "transform"
+      ],
+      "params": {
+        "mult": 0.8,
+        "root": 1.5
+      },
+      "result": "thorn",
+      "desc": "밀려서 가시에 닿으면 박혀서 피를 흘린다."
+    },
+    {
+      "id": "rx_scent",
+      "a": "blood",
+      "b": "shadow",
+      "name": "피 냄새",
+      "ops": [
+        "buff"
+      ],
+      "params": {
+        "speed": 1.5
+      },
+      "result": "shadow",
+      "desc": "그림자로 불러낸 것들이 피 흘리는 적을 빠르게 쫓는다."
+    },
+    {
+      "id": "rx_deepsleep",
+      "a": "dream",
+      "b": "stunned",
+      "name": "깊은 잠",
+      "ops": [
+        "transform"
+      ],
+      "params": {
+        "dur": 4,
+        "wake": 2
+      },
+      "result": "dream",
+      "desc": "멍함이 잠으로 바뀐다. 오래가지만 맞으면 깬다. 깨우는 첫 타는 두 배."
+    },
+    {
+      "id": "rx_nightmare",
+      "a": "dream",
+      "b": "curse",
+      "name": "악몽",
+      "ops": [
+        "debuff"
+      ],
+      "params": {
+        "fear": 2
+      },
+      "result": "dream",
+      "desc": "저주받은 채 잠든 것은 깨어나 겁에 질려 달아난다."
+    },
+    {
+      "id": "rx_gild",
+      "a": "gold",
+      "b": "shock",
+      "name": "도금",
+      "ops": [
+        "transform",
+        "stun"
+      ],
+      "params": {
+        "dur": 1.5,
+        "gold": 3
+      },
+      "result": "gold",
+      "desc": "잠깐 금 조각상이 된다. 그 상태로 죽으면 금화가 세 배."
+    },
+    {
+      "id": "rx_shaft",
+      "a": "smoke",
+      "b": "light",
+      "name": "빛기둥",
+      "ops": [
+        "transform",
+        "debuff"
+      ],
+      "params": {
+        "dur": 3
+      },
+      "result": "light",
+      "desc": "연기 속에 빛줄기가 선다. 그 안의 적은 눈이 부셔 헛친다."
+    },
+    {
+      "id": "rx_bowling",
+      "a": "frozen",
+      "b": "knock",
+      "name": "얼음 볼링",
+      "ops": [
+        "push",
+        "chain",
+        "damage"
+      ],
+      "params": {
+        "knock": 2,
+        "mult": 0.8
+      },
+      "result": "ice",
+      "desc": "얼어붙은 것을 밀면 미끄러져 가며 부딪힌 것들을 차례로 넘어뜨린다."
+    },
+    {
+      "id": "rx_icecut",
+      "a": "frozen",
+      "b": "blade",
+      "name": "결 따라 쪼개기",
+      "ops": [
+        "detonate",
+        "spawn"
+      ],
+      "params": {
+        "shards": 5,
+        "mult": 0.5
+      },
+      "result": "ice",
+      "desc": "얼어붙은 것을 칼로 베면 얼음 조각이 부채꼴로 튄다."
+    },
+    {
+      "id": "rx_statue",
+      "a": "stone",
+      "b": "curse",
+      "name": "돌이 되는 저주",
+      "ops": [
+        "transform"
+      ],
+      "params": {
+        "stacks": 5,
+        "dur": 3
+      },
+      "result": "stone",
+      "desc": "저주 다섯 겹이 넘은 것이 돌 태그에 닿으면 조각상이 된다. 밀어서 무기로 쓴다."
+    },
+    {
+      "id": "rx_longblade",
+      "a": "wind",
+      "b": "blade",
+      "name": "긴 칼바람",
+      "ops": [
+        "grow"
+      ],
+      "params": {
+        "range": 1.5
+      },
+      "result": "wind",
+      "desc": "칼날이 바람을 타고 닿는 거리가 늘어난다."
+    },
+    {
+      "id": "rx_bellshield",
+      "a": "echo",
+      "b": "shield",
+      "name": "우는 방패",
+      "ops": [
+        "stun",
+        "aura"
+      ],
+      "params": {
+        "radius": 80,
+        "stun": 0.4
+      },
+      "result": "echo",
+      "desc": "방패가 무언가를 막을 때마다 종처럼 울려 주변이 움찔한다."
+    },
+    {
+      "id": "rx_hotshield",
+      "a": "fire",
+      "b": "shield",
+      "name": "달군 방패",
+      "ops": [
+        "buff",
+        "dot"
+      ],
+      "params": {
+        "dur": 4
+      },
+      "result": "fire",
+      "desc": "방패가 달궈진다. 닿은 적에게 불이 붙고, 막을 때마다 조금씩 식는다."
+    },
+    {
+      "id": "rx_mud",
+      "a": "water",
+      "b": "stone",
+      "name": "진창",
+      "ops": [
+        "spawn",
+        "slow"
+      ],
+      "params": {
+        "slow": 0.5,
+        "dur": 6
+      },
+      "result": "sticky",
+      "desc": "돌가루와 물이 섞여 진창이 된다."
+    },
+    {
+      "id": "rx_quench",
+      "a": "water",
+      "b": "burning",
+      "name": "불 끄기",
+      "ops": [
+        "transform"
+      ],
+      "params": {
+        "dur": 0
+      },
+      "result": "wet",
+      "desc": "불이 꺼지고 젖는다. 내 몸의 불도 꺼진다."
+    },
+    {
+      "id": "rx_mushroom",
+      "a": "spore",
+      "b": "water",
+      "name": "버섯 돋음",
+      "ops": [
+        "spawn",
+        "grow"
+      ],
+      "params": {
+        "grow": 1.5
+      },
+      "result": "spore",
+      "desc": "균사가 물을 먹고 자라 튕김 버섯이 돋는다."
+    },
+    {
+      "id": "rx_goldrust",
+      "a": "gold",
+      "b": "rust",
+      "name": "헐값",
+      "ops": [
+        "transform"
+      ],
+      "params": {
+        "gold": -0.5
+      },
+      "result": "rust",
+      "desc": "금화가 녹슨다. 녹슨 금화는 던지면 녹 태그 탄환이 된다."
+    }
+  ],
+  "fallback": [
+    {
+      "id": "fb_blend",
+      "when": "두 장판이 겹쳤고 정해진 반응이 없을 때",
+      "name": "섞임",
+      "ops": [
+        "transform"
+      ],
+      "desc": "겹친 부분은 두 태그를 모두 가진 장판이 된다. 이후 세 번째 태그가 닿으면 양쪽 반응을 모두 확인한다."
+    },
+    {
+      "id": "fb_coat",
+      "when": "탄환·방패·칼날이 장판을 지나갔고 정해진 반응이 없을 때",
+      "name": "묻혀 가기",
+      "ops": [
+        "buff"
+      ],
+      "params": {
+        "dur": 3
+      },
+      "desc": "지나간 것이 그 장판의 원소 태그를 3초 동안 묻히고 간다."
+    },
+    {
+      "id": "fb_carry",
+      "when": "상태 태그를 가진 적이 다른 적과 부딪혔을 때",
+      "name": "옮겨 묻음",
+      "ops": [
+        "spread"
+      ],
+      "params": {
+        "chance": 0.5
+      },
+      "desc": "불붙음·젖음·기름 묻음·저주받음은 부딪힌 상대에게 절반 확률로 옮는다."
+    },
+    {
+      "id": "fb_same",
+      "when": "같은 원소 태그끼리 만났을 때",
+      "name": "겹침",
+      "ops": [
+        "grow"
+      ],
+      "params": {
+        "mult": 1.25,
+        "cap": 2
+      },
+      "desc": "같은 것끼리는 커지거나 오래간다. 두 배까지만."
+    }
+  ]
+}

@@ -1,0 +1,2325 @@
+{
+  "version": 1,
+  "about": "쫄몹 = 몸체 1 + 이동 1 + 공격 1 + 속성 0~1 + 돌연변이 0~1. 레어몹 = 쫄몹 + 칭호 1 + 돌연변이 1~2 + 공격 1 추가(체력 8배). 보스 = 몸체 1(3배 크기) + 속성 1 + 페이즈 블록 3(pattern/arena 섞어서, 마지막은 final 우선) + 전환 조건. dmg 는 층 기준 피해에 곱하는 값.",
+  "bodies": [
+    {
+      "id": "bo_jelly",
+      "name": "젤리 덩이",
+      "tags": [
+        "water",
+        "sticky"
+      ],
+      "weight": 10,
+      "params": {
+        "hp": 20,
+        "speed": 50,
+        "size": 14,
+        "shape": "blob"
+      },
+      "desc": "말랑한 덩어리. 밀면 멀리 튄다."
+    },
+    {
+      "id": "bo_bones",
+      "name": "뼈 꾸러미",
+      "tags": [
+        "bone"
+      ],
+      "weight": 10,
+      "params": {
+        "hp": 16,
+        "speed": 70,
+        "size": 13,
+        "shape": "stack"
+      },
+      "desc": "뼈를 끈으로 묶은 것. 죽으면 뼈 더미가 남는다."
+    },
+    {
+      "id": "bo_cap",
+      "name": "버섯 갓",
+      "tags": [
+        "spore"
+      ],
+      "weight": 9,
+      "params": {
+        "hp": 24,
+        "speed": 40,
+        "size": 15,
+        "shape": "dome"
+      },
+      "desc": "넓은 갓 아래 짧은 다리."
+    },
+    {
+      "id": "bo_eyes",
+      "name": "눈알 뭉치",
+      "tags": [
+        "light"
+      ],
+      "weight": 7,
+      "params": {
+        "hp": 14,
+        "speed": 60,
+        "size": 12,
+        "shape": "cluster"
+      },
+      "desc": "눈이 여럿 달린 공. 멀리서 먼저 본다."
+    },
+    {
+      "id": "bo_jarcrab",
+      "name": "항아리 게",
+      "tags": [
+        "stone"
+      ],
+      "weight": 8,
+      "params": {
+        "hp": 30,
+        "speed": 45,
+        "size": 15,
+        "shape": "pot"
+      },
+      "desc": "항아리를 쓰고 다니는 게. 깨지면 안에서 뭔가 나온다."
+    },
+    {
+      "id": "bo_wax",
+      "name": "촛농 사람",
+      "tags": [
+        "fire"
+      ],
+      "weight": 8,
+      "params": {
+        "hp": 22,
+        "speed": 55,
+        "size": 14,
+        "shape": "drip"
+      },
+      "desc": "녹아내리는 사람 모양. 지나간 길에 촛농이 굳는다."
+    },
+    {
+      "id": "bo_book",
+      "name": "책벌레",
+      "tags": [
+        "echo"
+      ],
+      "weight": 6,
+      "params": {
+        "hp": 18,
+        "speed": 65,
+        "size": 13,
+        "shape": "square"
+      },
+      "desc": "펄럭이며 나는 두꺼운 책."
+    },
+    {
+      "id": "bo_toad",
+      "name": "돌 두꺼비",
+      "tags": [
+        "stone"
+      ],
+      "weight": 7,
+      "params": {
+        "hp": 40,
+        "speed": 35,
+        "size": 18,
+        "shape": "wide"
+      },
+      "desc": "납작하고 무겁다. 잘 안 밀린다."
+    },
+    {
+      "id": "bo_shell",
+      "name": "빈 갑옷",
+      "tags": [
+        "metal"
+      ],
+      "weight": 7,
+      "params": {
+        "hp": 36,
+        "speed": 50,
+        "size": 16,
+        "shape": "tall"
+      },
+      "desc": "안에 아무도 없는 갑옷."
+    },
+    {
+      "id": "bo_yarn",
+      "name": "실타래 거미",
+      "tags": [
+        "sticky",
+        "shadow"
+      ],
+      "weight": 7,
+      "params": {
+        "hp": 15,
+        "speed": 85,
+        "size": 12,
+        "shape": "spiky"
+      },
+      "desc": "다리가 실로 된 거미. 지나간 자리에 실이 남는다."
+    },
+    {
+      "id": "bo_bell",
+      "name": "종 유령",
+      "tags": [
+        "echo",
+        "metal"
+      ],
+      "weight": 6,
+      "params": {
+        "hp": 20,
+        "speed": 60,
+        "size": 14,
+        "shape": "bell"
+      },
+      "desc": "떠다니는 종. 맞으면 울린다."
+    },
+    {
+      "id": "bo_gear",
+      "name": "톱니 쥐",
+      "tags": [
+        "metal"
+      ],
+      "weight": 9,
+      "params": {
+        "hp": 10,
+        "speed": 110,
+        "size": 9,
+        "shape": "gear"
+      },
+      "desc": "작고 빠르다. 떼로 온다."
+    },
+    {
+      "id": "bo_drop",
+      "name": "물방울 정령",
+      "tags": [
+        "water"
+      ],
+      "weight": 8,
+      "params": {
+        "hp": 12,
+        "speed": 75,
+        "size": 11,
+        "shape": "drop"
+      },
+      "desc": "통통 튀는 물방울."
+    },
+    {
+      "id": "bo_moss",
+      "name": "이끼 곰",
+      "tags": [
+        "spore",
+        "stone"
+      ],
+      "weight": 4,
+      "params": {
+        "hp": 60,
+        "speed": 40,
+        "size": 22,
+        "shape": "bulky"
+      },
+      "desc": "크고 느리다. 등에서 풀이 자란다."
+    },
+    {
+      "id": "bo_deer",
+      "name": "유리 사슴",
+      "tags": [
+        "glass",
+        "light"
+      ],
+      "weight": 5,
+      "params": {
+        "hp": 14,
+        "speed": 95,
+        "size": 15,
+        "shape": "slim"
+      },
+      "desc": "빠르고 잘 깨진다. 깨지면 조각이 튄다."
+    },
+    {
+      "id": "bo_snake",
+      "name": "연기 뱀",
+      "tags": [
+        "smoke"
+      ],
+      "weight": 6,
+      "params": {
+        "hp": 18,
+        "speed": 80,
+        "size": 12,
+        "shape": "chain"
+      },
+      "desc": "마디마디 이어진 긴 몸."
+    },
+    {
+      "id": "bo_coin",
+      "name": "동전 딱정벌레",
+      "tags": [
+        "gold",
+        "metal"
+      ],
+      "weight": 5,
+      "params": {
+        "hp": 12,
+        "speed": 90,
+        "size": 10,
+        "shape": "disc"
+      },
+      "desc": "등딱지가 동전이다. 잡으면 금화가 더 나온다."
+    },
+    {
+      "id": "bo_urchin",
+      "name": "가시 공",
+      "tags": [
+        "thorn"
+      ],
+      "weight": 7,
+      "params": {
+        "hp": 22,
+        "speed": 55,
+        "size": 13,
+        "shape": "burr"
+      },
+      "desc": "온몸이 가시. 닿으면 아프다."
+    },
+    {
+      "id": "bo_keybird",
+      "name": "열쇠 새",
+      "tags": [
+        "metal",
+        "wind"
+      ],
+      "weight": 4,
+      "params": {
+        "hp": 10,
+        "speed": 120,
+        "size": 10,
+        "shape": "wing"
+      },
+      "desc": "부리가 열쇠 모양이다. 문과 상자 근처를 맴돈다."
+    },
+    {
+      "id": "bo_hand",
+      "name": "그림자 손",
+      "tags": [
+        "shadow"
+      ],
+      "weight": 6,
+      "params": {
+        "hp": 20,
+        "speed": 70,
+        "size": 14,
+        "shape": "hand"
+      },
+      "desc": "바닥을 기어다니는 커다란 손."
+    },
+    {
+      "id": "bo_mud",
+      "name": "진흙 손가락",
+      "tags": [
+        "stone",
+        "water"
+      ],
+      "weight": 6,
+      "params": {
+        "hp": 28,
+        "speed": 30,
+        "size": 13,
+        "shape": "pillar"
+      },
+      "desc": "땅에서 솟은 기둥 모양. 거의 안 움직인다."
+    },
+    {
+      "id": "bo_lid",
+      "name": "솥뚜껑 거북",
+      "tags": [
+        "metal",
+        "stone"
+      ],
+      "weight": 5,
+      "params": {
+        "hp": 34,
+        "speed": 45,
+        "size": 16,
+        "shape": "shield"
+      },
+      "desc": "등에 솥뚜껑을 얹었다. 앞에서 오는 것은 잘 막는다."
+    }
+  ],
+  "moves": [
+    {
+      "id": "mv_chase",
+      "name": "곧장 쫓기",
+      "tags": [],
+      "params": {
+        "turn": 360
+      },
+      "desc": "가장 단순하게 나를 향해 온다."
+    },
+    {
+      "id": "mv_zigzag",
+      "name": "갈지자",
+      "tags": [],
+      "params": {
+        "swing": 40,
+        "period": 0.8
+      },
+      "desc": "좌우로 꺾이며 다가온다."
+    },
+    {
+      "id": "mv_hop",
+      "name": "폴짝폴짝",
+      "tags": [],
+      "params": {
+        "hop": 70,
+        "rest": 0.5
+      },
+      "desc": "뛰었다가 쉬었다가. 공중에 있을 때는 바닥 장판을 안 밟는다."
+    },
+    {
+      "id": "mv_roll",
+      "name": "굴러오기",
+      "tags": [
+        "knock"
+      ],
+      "params": {
+        "accel": 1.5
+      },
+      "desc": "굴러올수록 빨라진다. 벽에 부딪히면 잠깐 어지러워한다."
+    },
+    {
+      "id": "mv_wall",
+      "name": "벽 타기",
+      "tags": [
+        "wall"
+      ],
+      "params": {
+        "speed": 1.2
+      },
+      "desc": "벽을 따라 돌다가 가까워지면 뛰어내린다."
+    },
+    {
+      "id": "mv_burrow",
+      "name": "땅속 잠수",
+      "tags": [
+        "stone"
+      ],
+      "params": {
+        "under": 2,
+        "up": 1.5
+      },
+      "desc": "땅속으로 다니다 내 근처에서 솟는다. 땅속에서는 안 맞는다."
+    },
+    {
+      "id": "mv_blink",
+      "name": "깜빡 이동",
+      "tags": [
+        "shadow"
+      ],
+      "params": {
+        "dist": 120,
+        "period": 2.5
+      },
+      "desc": "사라졌다가 가까운 곳에 나타난다. 나타날 자리가 먼저 보인다."
+    },
+    {
+      "id": "mv_orbit",
+      "name": "빙빙 맴돌기",
+      "tags": [],
+      "params": {
+        "radius": 140
+      },
+      "desc": "내 주위를 돌며 틈을 본다."
+    },
+    {
+      "id": "mv_keepaway",
+      "name": "거리 두기",
+      "tags": [],
+      "params": {
+        "keep": 220
+      },
+      "desc": "일정 거리를 지킨다. 다가가면 물러난다."
+    },
+    {
+      "id": "mv_hitrun",
+      "name": "치고 빠지기",
+      "tags": [],
+      "params": {
+        "retreat": 1.5
+      },
+      "desc": "한 번 공격하면 멀리 달아났다가 다시 온다."
+    },
+    {
+      "id": "mv_flock",
+      "name": "떼 지어",
+      "tags": [],
+      "params": {
+        "cohesion": 0.6
+      },
+      "desc": "같은 종류끼리 뭉쳐 물고기 떼처럼 움직인다."
+    },
+    {
+      "id": "mv_charge",
+      "name": "멈췄다 돌진",
+      "tags": [],
+      "params": {
+        "windup": 0.7,
+        "dist": 260
+      },
+      "desc": "멈춰서 노려본 뒤 곧게 달려온다. 옆으로 피하면 지나친다."
+    },
+    {
+      "id": "mv_trail",
+      "name": "내 발자취 따라",
+      "tags": [
+        "echo"
+      ],
+      "params": {
+        "delay": 1.5
+      },
+      "desc": "내가 1.5초 전에 지나간 길을 그대로 따라온다."
+    },
+    {
+      "id": "mv_rooted",
+      "name": "붙박이",
+      "tags": [],
+      "params": {
+        "turn": 90
+      },
+      "desc": "제자리에서 몸만 돌린다."
+    },
+    {
+      "id": "mv_train",
+      "name": "기차놀이",
+      "tags": [],
+      "params": {
+        "gap": 20
+      },
+      "desc": "앞 친구 꽁무니를 따라 줄지어 다닌다. 머리를 잡으면 줄이 흩어진다."
+    },
+    {
+      "id": "mv_flank",
+      "name": "등 뒤로 돌기",
+      "tags": [
+        "shadow"
+      ],
+      "params": {
+        "arc": 180
+      },
+      "desc": "내 시선을 피해 등 뒤로 돌아간다."
+    },
+    {
+      "id": "mv_drift",
+      "name": "둥실둥실",
+      "tags": [
+        "wind"
+      ],
+      "params": {
+        "drift": 0.5
+      },
+      "desc": "천천히 떠다닌다. 밀면 아주 멀리 간다. 벽을 넘는다."
+    }
+  ],
+  "attacks": [
+    {
+      "id": "at_bump",
+      "name": "몸통 박치기",
+      "tags": [
+        "melee"
+      ],
+      "ops": [
+        "damage"
+      ],
+      "params": {
+        "dmg": 1,
+        "cd": 1
+      },
+      "desc": "닿으면 다친다. 가장 흔한 공격."
+    },
+    {
+      "id": "at_spit",
+      "name": "침 뱉기",
+      "tags": [
+        "projectile"
+      ],
+      "ops": [
+        "damage"
+      ],
+      "params": {
+        "dmg": 0.8,
+        "speed": 220,
+        "cd": 2
+      },
+      "desc": "느린 탄 하나를 쏜다."
+    },
+    {
+      "id": "at_tri",
+      "name": "세 갈래 탄",
+      "tags": [
+        "projectile"
+      ],
+      "ops": [
+        "damage"
+      ],
+      "params": {
+        "dmg": 0.6,
+        "count": 3,
+        "angle": 40,
+        "cd": 2.5
+      },
+      "desc": "부채꼴로 세 발."
+    },
+    {
+      "id": "at_ring",
+      "name": "둥근 탄막",
+      "tags": [
+        "projectile"
+      ],
+      "ops": [
+        "damage"
+      ],
+      "params": {
+        "dmg": 0.5,
+        "count": {
+          "min": 8,
+          "max": 14
+        },
+        "cd": 4
+      },
+      "desc": "사방으로 퍼지는 고리. 틈이 하나 있다."
+    },
+    {
+      "id": "at_lunge",
+      "name": "물어뜯기 돌진",
+      "tags": [
+        "melee"
+      ],
+      "ops": [
+        "damage",
+        "push"
+      ],
+      "params": {
+        "dmg": 1.4,
+        "dist": 120,
+        "windup": 0.5,
+        "cd": 3
+      },
+      "desc": "짧게 뛰어들어 문다."
+    },
+    {
+      "id": "at_stomp",
+      "name": "쿵 내려찍기",
+      "tags": [
+        "area"
+      ],
+      "ops": [
+        "damage",
+        "stun"
+      ],
+      "params": {
+        "dmg": 1.5,
+        "radius": 70,
+        "windup": 0.8,
+        "cd": 4
+      },
+      "desc": "바닥에 둥근 예고가 뜬 뒤 찍는다."
+    },
+    {
+      "id": "at_puddle",
+      "name": "웅덩이 깔기",
+      "tags": [
+        "zone"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "params": {
+        "radius": 50,
+        "dur": 6,
+        "cd": 5
+      },
+      "desc": "자기 속성의 장판을 발밑에 남긴다."
+    },
+    {
+      "id": "at_boom",
+      "name": "자폭",
+      "tags": [
+        "area"
+      ],
+      "ops": [
+        "damage",
+        "detonate"
+      ],
+      "params": {
+        "dmg": 2.5,
+        "radius": 80,
+        "fuse": 1.2
+      },
+      "desc": "가까이 오면 부풀다가 터진다. 밀어내면 다른 적 옆에서 터진다."
+    },
+    {
+      "id": "at_call",
+      "name": "친구 부르기",
+      "tags": [
+        "summon"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "params": {
+        "count": {
+          "min": 2,
+          "max": 3
+        },
+        "cd": 8
+      },
+      "desc": "작은 쫄몹을 불러낸다."
+    },
+    {
+      "id": "at_hook",
+      "name": "낚아채기",
+      "tags": [
+        "projectile"
+      ],
+      "ops": [
+        "pull"
+      ],
+      "params": {
+        "dist": 200,
+        "cd": 5
+      },
+      "desc": "갈고리를 던져 나를 끌어당긴다. 막으면 내가 당길 수 있다."
+    },
+    {
+      "id": "at_beam",
+      "name": "예고 광선",
+      "tags": [
+        "beam"
+      ],
+      "ops": [
+        "damage"
+      ],
+      "params": {
+        "dmg": 1.8,
+        "windup": 1,
+        "width": 20,
+        "cd": 5
+      },
+      "desc": "가는 줄이 보인 뒤 굵은 광선이 지나간다. 거울에 반사된다."
+    },
+    {
+      "id": "at_boomer",
+      "name": "돌아오는 탄",
+      "tags": [
+        "projectile"
+      ],
+      "ops": [
+        "damage"
+      ],
+      "params": {
+        "dmg": 0.9,
+        "range": 260,
+        "cd": 3
+      },
+      "desc": "갔다가 되돌아온다. 돌아올 때 주인도 맞을 수 있다."
+    },
+    {
+      "id": "at_orb",
+      "name": "느린 따라오는 공",
+      "tags": [
+        "projectile",
+        "homing"
+      ],
+      "ops": [
+        "damage"
+      ],
+      "params": {
+        "dmg": 1.6,
+        "speed": 70,
+        "dur": 6,
+        "cd": 6
+      },
+      "desc": "아주 느리게 쫓아온다. 밀치면 방향이 바뀐다."
+    },
+    {
+      "id": "at_snare",
+      "name": "덫 놓기",
+      "tags": [
+        "trap"
+      ],
+      "ops": [
+        "spawn",
+        "slow"
+      ],
+      "params": {
+        "dur": 10,
+        "slow": 0.6,
+        "cd": 6
+      },
+      "desc": "바닥에 덫을 깐다. 적도 밟는다."
+    },
+    {
+      "id": "at_front",
+      "name": "정면 무적",
+      "tags": [
+        "guard"
+      ],
+      "ops": [
+        "shield"
+      ],
+      "params": {
+        "arc": 120
+      },
+      "desc": "앞에서 오는 것은 다 막는다. 뒤나 옆을 노려야 한다."
+    },
+    {
+      "id": "at_mend",
+      "name": "친구 고치기",
+      "tags": [
+        "heal"
+      ],
+      "ops": [
+        "heal"
+      ],
+      "params": {
+        "pct": 0.15,
+        "range": 160,
+        "cd": 5
+      },
+      "desc": "다친 친구를 고친다. 먼저 잡아야 한다."
+    },
+    {
+      "id": "at_cheer",
+      "name": "북돋우기",
+      "tags": [
+        "aura"
+      ],
+      "ops": [
+        "buff",
+        "aura"
+      ],
+      "params": {
+        "radius": 140,
+        "speed": 0.3,
+        "dmg": 0.2
+      },
+      "desc": "주변 친구들이 빨라지고 세진다."
+    },
+    {
+      "id": "at_egg",
+      "name": "알 낳기",
+      "tags": [
+        "summon"
+      ],
+      "ops": [
+        "spawn",
+        "delay"
+      ],
+      "params": {
+        "hatch": 4,
+        "cd": 7
+      },
+      "desc": "알을 낳는다. 4초 안에 깨지 않으면 새끼가 나온다."
+    },
+    {
+      "id": "at_wall",
+      "name": "담 쌓기",
+      "tags": [
+        "wall"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "params": {
+        "len": 90,
+        "dur": 6,
+        "cd": 7
+      },
+      "desc": "내 앞에 담을 세워 길을 막는다. 방패가 튕길 벽이 되기도 한다."
+    },
+    {
+      "id": "at_bank",
+      "name": "벽 튕김 탄",
+      "tags": [
+        "projectile",
+        "wall"
+      ],
+      "ops": [
+        "damage"
+      ],
+      "params": {
+        "dmg": 0.7,
+        "bounce": 3,
+        "cd": 3
+      },
+      "desc": "벽에 튕기는 탄. 어디서 올지 봐야 한다."
+    },
+    {
+      "id": "at_leap",
+      "name": "뛰어올라 덮치기",
+      "tags": [
+        "area"
+      ],
+      "ops": [
+        "damage",
+        "push"
+      ],
+      "params": {
+        "dmg": 1.3,
+        "radius": 60,
+        "air": 0.9,
+        "cd": 5
+      },
+      "desc": "그림자가 먼저 오고 몸이 떨어진다."
+    },
+    {
+      "id": "at_tether",
+      "name": "줄로 묶기",
+      "tags": [
+        "link"
+      ],
+      "ops": [
+        "slow",
+        "pull"
+      ],
+      "params": {
+        "dur": 3,
+        "range": 180,
+        "cd": 6
+      },
+      "desc": "나와 줄로 이어진다. 줄에 다른 적이 걸리면 그 적도 묶인다."
+    },
+    {
+      "id": "at_pickpocket",
+      "name": "소매치기",
+      "tags": [
+        "gold"
+      ],
+      "ops": [
+        "steal"
+      ],
+      "params": {
+        "gold": {
+          "min": 10,
+          "max": 30
+        },
+        "cd": 4
+      },
+      "desc": "금화를 훔쳐 달아난다. 잡으면 돌려받고 덤도 있다."
+    },
+    {
+      "id": "at_mimic",
+      "name": "따라 하기",
+      "tags": [
+        "echo"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "params": {
+        "delay": 3
+      },
+      "desc": "내가 마지막으로 쓴 스킬의 형태를 흉내 낸 공격을 한다."
+    },
+    {
+      "id": "at_pulse",
+      "name": "박자 탄",
+      "tags": [
+        "projectile",
+        "rhythm"
+      ],
+      "ops": [
+        "damage"
+      ],
+      "params": {
+        "dmg": 0.6,
+        "bpm": 100
+      },
+      "desc": "일정한 박자로 한 발씩 쏜다. 박자를 읽으면 쉽다."
+    },
+    {
+      "id": "at_possum",
+      "name": "죽은 척",
+      "tags": [
+        "shadow"
+      ],
+      "ops": [
+        "delay",
+        "transform"
+      ],
+      "params": {
+        "dur": 2
+      },
+      "desc": "체력이 절반이 되면 쓰러진 척한다. 지나치면 뒤에서 일어난다."
+    },
+    {
+      "id": "at_gust",
+      "name": "바람 불기",
+      "tags": [
+        "wind"
+      ],
+      "ops": [
+        "push"
+      ],
+      "params": {
+        "dist": 100,
+        "cone": 60,
+        "cd": 4
+      },
+      "desc": "나와 내 탄환, 장판을 밀어낸다."
+    }
+  ],
+  "attributes": [
+    {
+      "id": "el_fire",
+      "name": "화염",
+      "tags": [
+        "fire"
+      ],
+      "params": {
+        "color": "#e8542e",
+        "weak": "water",
+        "resist": "fire",
+        "inflict": "burning"
+      },
+      "desc": "불로 공격한다. 물에 약하다."
+    },
+    {
+      "id": "el_ice",
+      "name": "얼음",
+      "tags": [
+        "ice"
+      ],
+      "params": {
+        "color": "#7fd4f0",
+        "weak": "fire",
+        "resist": "ice",
+        "inflict": "slowed"
+      },
+      "desc": "얼리고 늦춘다. 불에 약하다."
+    },
+    {
+      "id": "el_shock",
+      "name": "번개",
+      "tags": [
+        "shock"
+      ],
+      "params": {
+        "color": "#f2e04a",
+        "weak": "stone",
+        "resist": "shock",
+        "inflict": "shocked"
+      },
+      "desc": "찌릿하게 옮겨 탄다. 돌에 약하다."
+    },
+    {
+      "id": "el_poison",
+      "name": "독",
+      "tags": [
+        "poison"
+      ],
+      "params": {
+        "color": "#8fce3c",
+        "weak": "salt",
+        "resist": "poison",
+        "inflict": "poisoned"
+      },
+      "desc": "오래 아프게 한다. 소금에 약하다."
+    },
+    {
+      "id": "el_shadow",
+      "name": "그림자",
+      "tags": [
+        "shadow"
+      ],
+      "params": {
+        "color": "#5b4a8a",
+        "weak": "light",
+        "resist": "shadow",
+        "inflict": "blind"
+      },
+      "desc": "시야를 좁힌다. 빛에 약하다."
+    },
+    {
+      "id": "el_light",
+      "name": "빛",
+      "tags": [
+        "light"
+      ],
+      "params": {
+        "color": "#fff2b0",
+        "weak": "shadow",
+        "resist": "light",
+        "inflict": "dazzled"
+      },
+      "desc": "눈부시게 한다. 그림자에 약하다."
+    },
+    {
+      "id": "el_metal",
+      "name": "쇠",
+      "tags": [
+        "metal"
+      ],
+      "params": {
+        "color": "#9aa4b0",
+        "weak": "rust",
+        "resist": "blade",
+        "inflict": "none"
+      },
+      "desc": "단단하다. 녹과 번개에 약하다."
+    },
+    {
+      "id": "el_glass",
+      "name": "유리",
+      "tags": [
+        "glass"
+      ],
+      "params": {
+        "color": "#bfe8e0",
+        "weak": "echo",
+        "resist": "light",
+        "inflict": "bleeding"
+      },
+      "desc": "빛을 흘려보낸다. 소리와 충돌에 잘 깨진다."
+    },
+    {
+      "id": "el_spore",
+      "name": "균사",
+      "tags": [
+        "spore"
+      ],
+      "params": {
+        "color": "#c58bd0",
+        "weak": "fire",
+        "resist": "poison",
+        "inflict": "spored"
+      },
+      "desc": "죽은 자리에 버섯이 핀다. 불에 잘 탄다."
+    },
+    {
+      "id": "el_water",
+      "name": "물",
+      "tags": [
+        "water"
+      ],
+      "params": {
+        "color": "#3d7fd6",
+        "weak": "shock",
+        "resist": "fire",
+        "inflict": "wet"
+      },
+      "desc": "적신다. 번개에 약하다."
+    },
+    {
+      "id": "el_stone",
+      "name": "돌",
+      "tags": [
+        "stone"
+      ],
+      "params": {
+        "color": "#8c7b65",
+        "weak": "water",
+        "resist": "shock",
+        "inflict": "none"
+      },
+      "desc": "무겁고 안 밀린다."
+    },
+    {
+      "id": "el_echo",
+      "name": "메아리",
+      "tags": [
+        "echo"
+      ],
+      "params": {
+        "color": "#d0d0e8",
+        "weak": "salt",
+        "resist": "echo",
+        "inflict": "none"
+      },
+      "desc": "한 번 한 공격이 조금 뒤 다시 울린다."
+    }
+  ],
+  "mutations": [
+    {
+      "id": "mu_twin",
+      "name": "쌍둥이",
+      "tags": [
+        "form"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "params": {
+        "split": 2,
+        "scale": 0.7
+      },
+      "desc": "죽으면 작은 둘로 갈라진다."
+    },
+    {
+      "id": "mu_huge",
+      "name": "거대",
+      "tags": [
+        "giant"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "params": {
+        "hp": 2.5,
+        "size": 1.6,
+        "speed": 0.8
+      },
+      "desc": "크고 튼튼하고 조금 느리다."
+    },
+    {
+      "id": "mu_swarm",
+      "name": "꼬마 떼",
+      "tags": [
+        "shrunk"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "params": {
+        "count": 5,
+        "hp": 0.25,
+        "size": 0.5
+      },
+      "desc": "한 마리 대신 작은 다섯 마리."
+    },
+    {
+      "id": "mu_flicker",
+      "name": "깜빡이",
+      "tags": [
+        "shadow"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "params": {
+        "on": 2,
+        "off": 1
+      },
+      "desc": "주기적으로 투명해진다. 장판과 저주는 여전히 듣는다."
+    },
+    {
+      "id": "mu_bristle",
+      "name": "가시 가죽",
+      "tags": [
+        "thorn"
+      ],
+      "ops": [
+        "reflect"
+      ],
+      "params": {
+        "pct": 0.2
+      },
+      "desc": "가까이서 때리면 되받는다. 던진 방패와 저주는 괜찮다."
+    },
+    {
+      "id": "mu_regen",
+      "name": "되살아나는 살",
+      "tags": [
+        "heal"
+      ],
+      "ops": [
+        "heal"
+      ],
+      "params": {
+        "pct": 0.03
+      },
+      "desc": "초마다 체력이 찬다. 소금 태그로 멈춘다."
+    },
+    {
+      "id": "mu_pop",
+      "name": "죽으면 펑",
+      "tags": [
+        "fire"
+      ],
+      "ops": [
+        "detonate",
+        "damage"
+      ],
+      "params": {
+        "radius": 70,
+        "dmg": 1.5
+      },
+      "desc": "죽을 때 터진다. 적도 휘말린다."
+    },
+    {
+      "id": "mu_rage",
+      "name": "막판 발악",
+      "tags": [
+        "blood"
+      ],
+      "ops": [
+        "buff"
+      ],
+      "params": {
+        "below": 0.3,
+        "speed": 1.6
+      },
+      "desc": "체력이 얼마 안 남으면 빨라진다."
+    },
+    {
+      "id": "mu_bubble",
+      "name": "비눗방울 막",
+      "tags": [
+        "ward"
+      ],
+      "ops": [
+        "shield"
+      ],
+      "params": {
+        "hits": 1,
+        "regen": 6
+      },
+      "desc": "첫 한 방을 막는 막. 6초 뒤 다시 생긴다. 지속 피해는 막을 통과한다."
+    },
+    {
+      "id": "mu_magnet",
+      "name": "자석 몸",
+      "tags": [
+        "metal",
+        "gravity"
+      ],
+      "ops": [
+        "pull"
+      ],
+      "params": {
+        "radius": 120
+      },
+      "desc": "탄환과 던진 방패가 이쪽으로 휜다."
+    },
+    {
+      "id": "mu_slippery",
+      "name": "미끌미끌",
+      "tags": [
+        "oil"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "params": {
+        "knock": 2
+      },
+      "desc": "밀면 두 배로 멀리 간다."
+    },
+    {
+      "id": "mu_rooted",
+      "name": "뿌리 내림",
+      "tags": [
+        "stone"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "params": {
+        "knock": 0
+      },
+      "desc": "절대 안 밀린다. 대신 밀려야 할 힘이 피해로 바뀐다."
+    },
+    {
+      "id": "mu_hexeater",
+      "name": "저주 먹보",
+      "tags": [
+        "curse"
+      ],
+      "ops": [
+        "absorb",
+        "transform"
+      ],
+      "params": {
+        "grow": 0.1,
+        "burst": 6
+      },
+      "desc": "저주 겹을 먹고 커진다. 여섯 겹을 넘기면 배가 터진다."
+    },
+    {
+      "id": "mu_mirrorshell",
+      "name": "거울 껍데기",
+      "tags": [
+        "glass",
+        "light"
+      ],
+      "ops": [
+        "reflect"
+      ],
+      "params": {
+        "arc": 120
+      },
+      "desc": "앞에서 온 탄환을 되튕긴다."
+    },
+    {
+      "id": "mu_corpsewall",
+      "name": "굳는 시체",
+      "tags": [
+        "stone"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "params": {
+        "dur": 8
+      },
+      "desc": "죽은 자리에 기둥이 남는다. 방패가 튕길 수 있다."
+    },
+    {
+      "id": "mu_bonded",
+      "name": "짝꿍",
+      "tags": [
+        "link"
+      ],
+      "ops": [
+        "link"
+      ],
+      "params": {
+        "range": 300
+      },
+      "desc": "다른 한 마리와 체력을 나눠 쓴다. 한쪽의 저주도 같이 앓는다."
+    },
+    {
+      "id": "mu_fused",
+      "name": "시한부",
+      "tags": [
+        "time"
+      ],
+      "ops": [
+        "delay",
+        "detonate"
+      ],
+      "params": {
+        "life": 10,
+        "reward": 3
+      },
+      "desc": "10초 뒤 스스로 터진다. 그 전에 잡으면 보상이 세 배."
+    },
+    {
+      "id": "mu_thief",
+      "name": "손버릇",
+      "tags": [
+        "gold"
+      ],
+      "ops": [
+        "steal"
+      ],
+      "params": {
+        "gold": 15
+      },
+      "desc": "닿으면 금화를 훔친다."
+    },
+    {
+      "id": "mu_coward",
+      "name": "겁쟁이",
+      "tags": [
+        "dream"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "params": {
+        "below": 0.5
+      },
+      "desc": "다치면 달아나 다른 무리를 데려온다."
+    },
+    {
+      "id": "mu_avenger",
+      "name": "복수심",
+      "tags": [
+        "blood"
+      ],
+      "ops": [
+        "buff"
+      ],
+      "params": {
+        "per": 0.15
+      },
+      "desc": "친구가 죽을 때마다 세진다. 이 녀석부터 잡을지 마지막에 잡을지."
+    },
+    {
+      "id": "mu_trail",
+      "name": "끈적한 꼬리",
+      "tags": [
+        "zone"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "params": {
+        "dur": 4
+      },
+      "desc": "지나간 길에 자기 속성 장판이 남는다."
+    },
+    {
+      "id": "mu_phase",
+      "name": "벽 뚫기",
+      "tags": [
+        "shadow"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "params": {},
+      "desc": "벽을 지나다닌다. 벽 안에 있을 때는 느리다."
+    },
+    {
+      "id": "mu_rider",
+      "name": "올라탐",
+      "tags": [
+        "form"
+      ],
+      "ops": [
+        "link"
+      ],
+      "params": {},
+      "desc": "다른 적 위에 타고 다닌다. 탄 녀석이 죽어야 내린다."
+    },
+    {
+      "id": "mu_alarm",
+      "name": "종지기",
+      "tags": [
+        "echo"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "params": {
+        "count": 4
+      },
+      "desc": "나를 보면 종을 울려 옆방의 적을 부른다. 울리기 전에 잡으면 조용하다."
+    },
+    {
+      "id": "mu_golden",
+      "name": "황금",
+      "tags": [
+        "gold"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "params": {
+        "gold": 5,
+        "flee": 1
+      },
+      "desc": "금화를 잔뜩 품었다. 나를 보면 달아난다. 시간이 지나면 사라진다."
+    },
+    {
+      "id": "mu_mirrorstep",
+      "name": "거울 걸음",
+      "tags": [
+        "glass"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "params": {},
+      "desc": "내 움직임의 좌우 반대로 움직인다. 내가 다가가면 저쪽도 다가온다."
+    },
+    {
+      "id": "mu_latehurt",
+      "name": "늦게 아픔",
+      "tags": [
+        "time"
+      ],
+      "ops": [
+        "delay"
+      ],
+      "params": {
+        "delay": 0.6
+      },
+      "desc": "맞은 피해를 0.6초 뒤에 받는다. 그사이 받은 피해가 한꺼번에 온다."
+    },
+    {
+      "id": "mu_balloon",
+      "name": "풍선",
+      "tags": [
+        "wind"
+      ],
+      "ops": [
+        "transform",
+        "delay"
+      ],
+      "params": {
+        "air": 2
+      },
+      "desc": "죽으면 떠올랐다가 2초 뒤 떨어져 충격을 준다. 떨어질 자리를 밀어서 바꿀 수 있다."
+    },
+    {
+      "id": "mu_passhex",
+      "name": "저주 떠넘김",
+      "tags": [
+        "curse"
+      ],
+      "ops": [
+        "spread"
+      ],
+      "params": {
+        "period": 3
+      },
+      "desc": "3초마다 자기 저주를 가까운 다른 적에게 넘긴다. 저주사에게는 선물이다."
+    },
+    {
+      "id": "mu_dense",
+      "name": "묵직함",
+      "tags": [
+        "stone",
+        "metal"
+      ],
+      "ops": [
+        "push"
+      ],
+      "params": {
+        "recoil": 60
+      },
+      "desc": "부딪히면 내가 밀린다. 방패 돌진이 튕겨 나온다."
+    },
+    {
+      "id": "mu_beat",
+      "name": "박자 껍데기",
+      "tags": [
+        "rhythm"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "params": {
+        "bpm": 90,
+        "open": 0.3
+      },
+      "desc": "박자에 맞춰 껍데기가 열릴 때만 제대로 다친다."
+    },
+    {
+      "id": "mu_copyel",
+      "name": "물드는 몸",
+      "tags": [
+        "tag"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "params": {
+        "dur": 5
+      },
+      "desc": "마지막에 맞은 태그의 속성으로 바뀌고 그 태그에 저항이 생긴다."
+    }
+  ],
+  "rareTitles": [
+    {
+      "id": "rt_bellman",
+      "name": "굶주린 종지기",
+      "tags": [
+        "echo"
+      ],
+      "ops": [
+        "stun",
+        "spawn"
+      ],
+      "params": {
+        "period": 6,
+        "radius": 200
+      },
+      "desc": "여섯 박자마다 종을 친다. 울릴 때 움직이고 있으면 멍해진다."
+    },
+    {
+      "id": "rt_creditor",
+      "name": "빚쟁이",
+      "tags": [
+        "gold"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "params": {
+        "per": 0.002
+      },
+      "desc": "내가 가진 금화가 많을수록 튼튼하다. 싸우기 전에 금화를 쓰면 약해진다."
+    },
+    {
+      "id": "rt_collector",
+      "name": "수집가",
+      "tags": [
+        "tag"
+      ],
+      "ops": [
+        "steal"
+      ],
+      "params": {
+        "n": 3
+      },
+      "desc": "내가 이번 층에서 가장 많이 쓴 태그 셋을 두르고 나온다."
+    },
+    {
+      "id": "rt_copycat",
+      "name": "따라쟁이",
+      "tags": [
+        "echo"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "params": {
+        "delay": 1
+      },
+      "desc": "내 스킬 하나를 그대로 흉내 내어 쓴다."
+    },
+    {
+      "id": "rt_gatekeeper",
+      "name": "문지기",
+      "tags": [
+        "wall"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "params": {
+        "doors": "all"
+      },
+      "desc": "방의 문을 잠그고, 벽을 조금씩 좁혀 온다."
+    },
+    {
+      "id": "rt_clockmaker",
+      "name": "시계공",
+      "tags": [
+        "time"
+      ],
+      "ops": [
+        "aura",
+        "slow"
+      ],
+      "params": {
+        "radius": 160,
+        "slow": 0.5
+      },
+      "desc": "주변에서는 내 기다리는 시간이 절반 속도로 간다."
+    },
+    {
+      "id": "rt_gardener",
+      "name": "정원사",
+      "tags": [
+        "spore"
+      ],
+      "ops": [
+        "spawn",
+        "grow"
+      ],
+      "params": {
+        "period": 2
+      },
+      "desc": "균사 장판을 심고 키운다. 장판 위에서는 스스로 회복한다."
+    },
+    {
+      "id": "rt_judge",
+      "name": "판사",
+      "tags": [
+        "light"
+      ],
+      "ops": [
+        "debuff"
+      ],
+      "params": {
+        "seal": 5
+      },
+      "desc": "내가 가장 자주 쓴 스킬을 5초 동안 봉한다. 다른 스킬을 써야 한다."
+    },
+    {
+      "id": "rt_twinking",
+      "name": "쌍둥이 왕",
+      "tags": [
+        "link"
+      ],
+      "ops": [
+        "link",
+        "heal"
+      ],
+      "params": {
+        "range": 400
+      },
+      "desc": "둘이 함께 나온다. 한쪽만 죽이면 4초 뒤 되살아난다."
+    },
+    {
+      "id": "rt_lampthief",
+      "name": "등불 도둑",
+      "tags": [
+        "shadow"
+      ],
+      "ops": [
+        "steal"
+      ],
+      "params": {
+        "sight": 0.4
+      },
+      "desc": "내 시야를 훔쳐 간다. 때릴 때마다 조금씩 돌려받는다."
+    },
+    {
+      "id": "rt_smith",
+      "name": "대장장이",
+      "tags": [
+        "metal"
+      ],
+      "ops": [
+        "buff",
+        "aura"
+      ],
+      "params": {
+        "armor": 0.5,
+        "radius": 180
+      },
+      "desc": "주변 쫄몹에게 갑옷을 입힌다."
+    },
+    {
+      "id": "rt_tuner",
+      "name": "조율사",
+      "tags": [
+        "rhythm"
+      ],
+      "ops": [
+        "aura"
+      ],
+      "params": {
+        "bpm": 110
+      },
+      "desc": "방 전체가 박자를 탄다. 엇박에 준 피해는 절반."
+    },
+    {
+      "id": "rt_taxman",
+      "name": "세금 징수원",
+      "tags": [
+        "gold"
+      ],
+      "ops": [
+        "steal"
+      ],
+      "params": {
+        "pct": 0.1,
+        "period": 5
+      },
+      "desc": "5초마다 내 금화의 10%를 걷어 간다. 잡으면 두 배로 돌려준다."
+    },
+    {
+      "id": "rt_encore",
+      "name": "앙코르",
+      "tags": [
+        "echo"
+      ],
+      "ops": [
+        "repeat"
+      ],
+      "params": {
+        "mult": 0.5
+      },
+      "desc": "죽은 뒤 절반 체력으로 한 번 더 일어난다. 두 번째는 패턴이 거꾸로다."
+    },
+    {
+      "id": "rt_reflection",
+      "name": "거울상",
+      "tags": [
+        "glass"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "params": {},
+      "desc": "내 캐릭터와 같은 모양, 같은 기본기를 쓴다."
+    },
+    {
+      "id": "rt_stormherd",
+      "name": "폭풍 목동",
+      "tags": [
+        "shock",
+        "wind"
+      ],
+      "ops": [
+        "push",
+        "chain"
+      ],
+      "params": {
+        "period": 4
+      },
+      "desc": "번개 구름 세 덩이를 몰고 다닌다. 구름은 밀 수 있다."
+    },
+    {
+      "id": "rt_salter",
+      "name": "소금 장수",
+      "tags": [
+        "salt"
+      ],
+      "ops": [
+        "debuff"
+      ],
+      "params": {
+        "radius": 250
+      },
+      "desc": "근처에서는 누구도 회복하지 못한다. 적도 마찬가지다."
+    },
+    {
+      "id": "rt_puppeteer",
+      "name": "인형사",
+      "tags": [
+        "link",
+        "shadow"
+      ],
+      "ops": [
+        "link",
+        "buff"
+      ],
+      "params": {
+        "strings": 5
+      },
+      "desc": "쫄몹 다섯을 줄로 조종한다. 줄을 지나가며 끊을 수 있다."
+    },
+    {
+      "id": "rt_mapeater",
+      "name": "지도 먹는 자",
+      "tags": [
+        "shadow"
+      ],
+      "ops": [
+        "steal"
+      ],
+      "params": {
+        "rooms": "all"
+      },
+      "desc": "살아 있는 동안 지도가 지워진다. 잡으면 숨은 방까지 드러난다."
+    },
+    {
+      "id": "rt_gambler",
+      "name": "내기꾼",
+      "tags": [
+        "gold",
+        "risk"
+      ],
+      "ops": [
+        "buff",
+        "debuff"
+      ],
+      "params": {
+        "period": 8
+      },
+      "desc": "8초마다 주사위를 굴려, 나온 효과를 나와 자기에게 똑같이 건다."
+    },
+    {
+      "id": "rt_hoarder",
+      "name": "쌓아 두는 자",
+      "tags": [
+        "gold"
+      ],
+      "ops": [
+        "absorb",
+        "spawn"
+      ],
+      "params": {
+        "n": 5
+      },
+      "desc": "이 층의 상자 하나를 등에 지고 있다. 맞을 때마다 보물을 흘린다."
+    },
+    {
+      "id": "rt_undertaker",
+      "name": "장의사",
+      "tags": [
+        "bone"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "params": {
+        "period": 5
+      },
+      "desc": "죽은 쫄몹을 다시 일으킨다. 시체를 밀어 멀리 치우면 못 일으킨다."
+    }
+  ],
+  "bossPhases": [
+    {
+      "id": "bp_rose",
+      "name": "탄막 장미",
+      "tags": [
+        "projectile"
+      ],
+      "ops": [
+        "damage",
+        "repeat"
+      ],
+      "kind": "pattern",
+      "params": {
+        "arms": {
+          "min": 4,
+          "max": 6
+        },
+        "spin": 40
+      },
+      "desc": "꽃잎처럼 도는 탄막. 도는 방향이 주기적으로 바뀐다."
+    },
+    {
+      "id": "bp_pillars",
+      "name": "기둥 숨바꼭질",
+      "tags": [
+        "wall"
+      ],
+      "ops": [
+        "spawn",
+        "damage"
+      ],
+      "kind": "arena",
+      "params": {
+        "pillars": {
+          "min": 4,
+          "max": 6
+        }
+      },
+      "desc": "기둥이 솟는다. 큰 공격은 기둥 뒤에서만 피할 수 있다. 기둥은 방패가 튕기는 벽이기도 하다."
+    },
+    {
+      "id": "bp_crumble",
+      "name": "무너지는 바닥",
+      "tags": [
+        "trap"
+      ],
+      "ops": [
+        "spawn",
+        "delay"
+      ],
+      "kind": "arena",
+      "params": {
+        "tiles": 0.3
+      },
+      "desc": "바닥이 조각조각 꺼진다. 꺼진 곳은 잠시 뒤 돌아온다."
+    },
+    {
+      "id": "bp_waves",
+      "name": "쫄몹 물결",
+      "tags": [
+        "summon"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "kind": "pattern",
+      "params": {
+        "waves": 3,
+        "count": {
+          "min": 6,
+          "max": 10
+        }
+      },
+      "desc": "이 층의 쫄몹 조합이 물결로 몰려온다. 보스는 그동안 지켜본다."
+    },
+    {
+      "id": "bp_split",
+      "name": "셋으로 갈라짐",
+      "tags": [
+        "form"
+      ],
+      "ops": [
+        "spawn",
+        "link"
+      ],
+      "kind": "pattern",
+      "params": {
+        "parts": 3
+      },
+      "desc": "셋으로 갈라진다. 셋의 체력이 비슷해야 다시 합쳐질 때 약해진다."
+    },
+    {
+      "id": "bp_hearts",
+      "name": "바깥 심장",
+      "tags": [
+        "link"
+      ],
+      "ops": [
+        "shield",
+        "spawn"
+      ],
+      "kind": "pattern",
+      "params": {
+        "hearts": 3
+      },
+      "desc": "보스는 안 다친다. 방 구석의 심장 셋을 먼저 깨야 한다."
+    },
+    {
+      "id": "bp_sweep",
+      "name": "쓸어 가는 광선",
+      "tags": [
+        "beam"
+      ],
+      "ops": [
+        "damage"
+      ],
+      "kind": "pattern",
+      "params": {
+        "turns": 1.5,
+        "windup": 1
+      },
+      "desc": "굵은 광선이 방을 한 바퀴 반 돈다. 거울 방패로 되쏠 수 있다."
+    },
+    {
+      "id": "bp_dark",
+      "name": "불 끄기",
+      "tags": [
+        "shadow"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "kind": "arena",
+      "params": {
+        "sight": 0.35
+      },
+      "desc": "방이 어두워진다. 보스의 눈과 탄환만 빛난다."
+    },
+    {
+      "id": "bp_shrinkroom",
+      "name": "좁아지는 방",
+      "tags": [
+        "wall"
+      ],
+      "ops": [
+        "spawn",
+        "push"
+      ],
+      "kind": "arena",
+      "params": {
+        "to": 0.5
+      },
+      "desc": "벽이 다가와 싸울 자리가 절반이 된다."
+    },
+    {
+      "id": "bp_doppel",
+      "name": "나의 복제",
+      "tags": [
+        "echo"
+      ],
+      "ops": [
+        "spawn",
+        "transform"
+      ],
+      "kind": "pattern",
+      "params": {
+        "count": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      "desc": "내 캐릭터의 그림자가 나와 내 스킬을 쓴다."
+    },
+    {
+      "id": "bp_pieces",
+      "name": "흩어진 조각",
+      "tags": [
+        "form"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "kind": "pattern",
+      "params": {
+        "pieces": 5
+      },
+      "desc": "보스가 흩어진다. 조각을 한곳에 밀어 모아야 다시 때릴 수 있다."
+    },
+    {
+      "id": "bp_weakspot",
+      "name": "도는 약점",
+      "tags": [
+        "mark"
+      ],
+      "ops": [
+        "mark",
+        "transform"
+      ],
+      "kind": "pattern",
+      "params": {
+        "arc": 60,
+        "spin": 30
+      },
+      "desc": "빛나는 한쪽 면만 제대로 다친다. 약점이 천천히 돈다."
+    },
+    {
+      "id": "bp_shift",
+      "name": "옷 갈아입기",
+      "tags": [
+        "tag"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "kind": "pattern",
+      "params": {
+        "period": 8
+      },
+      "desc": "8초마다 속성이 바뀐다. 직전에 약했던 태그에 강해진다."
+    },
+    {
+      "id": "bp_ruleflip",
+      "name": "층 규칙 뒤집기",
+      "tags": [
+        "world"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "kind": "arena",
+      "params": {},
+      "desc": "이 층의 층 규칙이 거꾸로 뒤집힌다(어둠이면 눈부심, 미끄러움이면 끈적함)."
+    },
+    {
+      "id": "bp_lootrain",
+      "name": "보물 비",
+      "tags": [
+        "gold"
+      ],
+      "ops": [
+        "spawn",
+        "damage"
+      ],
+      "kind": "arena",
+      "params": {
+        "dur": 10
+      },
+      "desc": "천장에서 보물과 바위가 함께 떨어진다. 욕심낼수록 위험하다."
+    },
+    {
+      "id": "bp_mirrors",
+      "name": "거울 방",
+      "tags": [
+        "glass",
+        "light"
+      ],
+      "ops": [
+        "reflect",
+        "spawn"
+      ],
+      "kind": "arena",
+      "params": {
+        "mirrors": 4
+      },
+      "desc": "거울 넷이 선다. 모든 탄환과 던진 방패가 거울에 튕긴다."
+    },
+    {
+      "id": "bp_dance",
+      "name": "박자 싸움",
+      "tags": [
+        "rhythm"
+      ],
+      "ops": [
+        "damage",
+        "stun"
+      ],
+      "kind": "pattern",
+      "params": {
+        "bpm": 100
+      },
+      "desc": "바닥이 박자에 맞춰 번갈아 빛난다. 빛나는 칸은 곧 아프다."
+    },
+    {
+      "id": "bp_titan",
+      "name": "거인이 됨",
+      "tags": [
+        "giant"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "kind": "pattern",
+      "params": {
+        "size": 2,
+        "speed": 0.6
+      },
+      "desc": "두 배로 커지고 느려진다. 발밑이 가장 안전한 곳이 된다."
+    },
+    {
+      "id": "bp_mite",
+      "name": "작아짐",
+      "tags": [
+        "shrunk"
+      ],
+      "ops": [
+        "transform"
+      ],
+      "kind": "pattern",
+      "params": {
+        "size": 0.4,
+        "speed": 2
+      },
+      "desc": "아주 작고 빨라진다. 넓은 공격이 아니면 맞히기 어렵다."
+    },
+    {
+      "id": "bp_lastclock",
+      "name": "막판 시계",
+      "tags": [
+        "time"
+      ],
+      "ops": [
+        "delay",
+        "detonate"
+      ],
+      "kind": "final",
+      "params": {
+        "time": 30
+      },
+      "desc": "30초 시계가 돈다. 그 안에 못 잡으면 방 전체가 터진다."
+    },
+    {
+      "id": "bp_devour",
+      "name": "먹어 치우기",
+      "tags": [
+        "heal"
+      ],
+      "ops": [
+        "pull",
+        "heal"
+      ],
+      "kind": "pattern",
+      "params": {
+        "per": 0.05
+      },
+      "desc": "쫄몹을 끌어당겨 먹고 회복한다. 쫄몹을 밀어내거나 먼저 잡아야 한다."
+    },
+    {
+      "id": "bp_trail",
+      "name": "불타는 발자국",
+      "tags": [
+        "zone"
+      ],
+      "ops": [
+        "spawn"
+      ],
+      "kind": "pattern",
+      "params": {
+        "dur": 8
+      },
+      "desc": "보스가 지나간 곳마다 속성 장판이 남아 방이 좁아진다."
+    },
+    {
+      "id": "bp_borrow",
+      "name": "플레이어 따라잡기",
+      "tags": [
+        "echo"
+      ],
+      "ops": [
+        "steal"
+      ],
+      "kind": "final",
+      "params": {
+        "n": 2
+      },
+      "desc": "막판에 내가 이 싸움에서 가장 많이 쓴 태그 둘에 저항이 생긴다. 다른 수를 꺼내야 한다."
+    }
+  ],
+  "bossTransitions": [
+    {
+      "id": "tr_hp",
+      "name": "체력 칸",
+      "desc": "체력이 66%, 33%가 되면 다음 페이즈로 넘어간다."
+    },
+    {
+      "id": "tr_time",
+      "name": "시간",
+      "desc": "한 페이즈가 40초를 넘기면 체력과 상관없이 다음으로 넘어간다."
+    },
+    {
+      "id": "tr_object",
+      "name": "물건 파괴",
+      "desc": "방 안의 정해진 물건(심장, 기둥, 거울)을 모두 깨면 넘어간다."
+    },
+    {
+      "id": "tr_adds",
+      "name": "쫄몹 정리",
+      "desc": "불러낸 쫄몹을 모두 잡으면 넘어간다."
+    }
+  ]
+}
