@@ -1,1 +1,14 @@
-{ "about": "바이옴 전용 타일 시트 목록. art/tiles/tiles-<id>.png 를 놓고 여기에 id를 더하면 그 바이옴은 물들인 촛농 시트 대신 전용 시트를 쓴다.", "sheets": ["bi_wax"] }
+{
+  "about": "바이옴 전용 타일 시트 목록. art/tiles/tiles-<id>.png 를 놓고 sheets 에 id를 더하면 그 바이옴은 전용 시트를 쓴다. alias: 시트가 없는 바이옴이 가까운 바이옴 시트를 자기 색으로 물들여 쓴다(값=원본 바이옴). floor: 시트별 바닥 누르기(sat=회색으로 당기기 0~1, dark=어둡게 0~1). 목록에 없으면 기본값(sat 0.42, dark 0.12).",
+  "sheets": ["bi_wax", "bi_library", "bi_mine", "bi_salt", "bi_belfry"],
+  "alias": {
+    "bi_clock": "bi_belfry",
+    "bi_vault": "bi_mine"
+  },
+  "floor": {
+    "bi_library": { "sat": 0.3, "dark": 0.06 },
+    "bi_mine": { "sat": 0.32, "dark": 0.06 },
+    "bi_salt": { "sat": 0.2, "dark": 0.4 },
+    "bi_belfry": { "sat": 0.4, "dark": 0.14 }
+  }
+}
