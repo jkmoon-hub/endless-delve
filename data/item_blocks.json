@@ -781,6 +781,20 @@
   ],
   "prefixes": [
     {
+      "id": "p_mending",
+      "name": "아무는",
+      "tags": [
+        "blood"
+      ],
+      "params": {
+        "val": {
+          "min": 0.002,
+          "max": 0.006
+        }
+      },
+      "desc": "맞지 않고 있으면 저절로 차는 체력(재생)이 빨라진다."
+    },
+    {
       "id": "p_lit",
       "name": "불붙은",
       "tags": [
@@ -1373,6 +1387,34 @@
     }
   ],
   "suffixes": [
+    {
+      "id": "s_suture",
+      "name": "꿰매는 이의",
+      "tags": [
+        "blood"
+      ],
+      "params": {
+        "val": {
+          "min": 0.3,
+          "max": 0.6
+        }
+      },
+      "desc": "맞은 뒤 저절로 차기 시작하는 때가 앞당겨진다."
+    },
+    {
+      "id": "s_spring",
+      "name": "샘의",
+      "tags": [
+        "blood"
+      ],
+      "params": {
+        "val": {
+          "min": 0.12,
+          "max": 0.2
+        }
+      },
+      "desc": "층마다 저절로 차는 체력의 총량(회복 여력)이 늘어난다."
+    },
     {
       "id": "s_patience",
       "name": "인내의",

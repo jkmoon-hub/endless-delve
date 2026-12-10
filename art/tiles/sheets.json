@@ -1,5 +1,5 @@
 {
-  "about": "바이옴 전용 타일 시트 목록. art/tiles/tiles-<id>.png 를 놓고 sheets 에 id를 더하면 그 바이옴은 전용 시트를 쓴다. alias: 시트가 없는 바이옴이 가까운 바이옴 시트를 자기 색으로 물들여 쓴다(값=원본 바이옴). floor: 시트별 바닥 누르기(sat=회색으로 당기기 0~1, dark=어둡게 0~1). 목록에 없으면 기본값(sat 0.42, dark 0.12). wallTop: 벽 윗면(행1 열0·1) 누르기 {sat, dark}. floorCell: 바닥 칸별 누르기 {열: {sat, dark, gain}}(가장자리 이음은 그대로, 안쪽만). decalSkip: 그리지 않을 데칼 열. decalFringe: 데칼 칸의 밝은 회색 안개 걷기 {cols, keep=남길 알파, dark=색 배율}.",
+  "about": "바이옴 전용 타일 시트 목록. art/tiles/tiles-<id>.png 를 놓고 sheets 에 id를 더하면 그 바이옴은 전용 시트를 쓴다. alias: 시트가 없는 바이옴이 가까운 바이옴 시트를 자기 색으로 물들여 쓴다(값=원본 바이옴). floor: 시트별 바닥 누르기(sat=회색으로 당기기 0~1, dark=어둡게 0~1). 목록에 없으면 기본값(sat 0.42, dark 0.12). wallTop: 벽 윗면(행1 열0·1) 누르기 {sat, dark}. floorCell: 바닥 칸별 누르기 {열: {sat, dark, gain}}(가장자리 이음은 그대로, 안쪽만). decalSkip: 그리지 않을 데칼 열. decalFringe: 데칼 칸의 밝은 회색 안개 걷기 {cols, keep=남길 알파, dark=색 배율}. wallFill: 벽 앞면(열 2~5)의 투명한 자리에 벽 윗면 칸을 dark 만큼 어둡게 깔아 벽을 잇는다 {dark}.",
   "sheets": [
     "bi_wax",
     "bi_library",
@@ -8,7 +8,10 @@
     "bi_belfry",
     "bi_canal",
     "bi_green",
-    "bi_market"
+    "bi_market",
+    "bi_belly",
+    "bi_well",
+    "bi_theater"
   ],
   "alias": {
     "bi_clock": "bi_belfry",
@@ -42,6 +45,18 @@
     "bi_market": {
       "sat": 0.35,
       "dark": 0.1
+    },
+    "bi_belly": {
+      "sat": 0.45,
+      "dark": 0.1
+    },
+    "bi_well": {
+      "sat": 0.25,
+      "dark": 0.04
+    },
+    "bi_theater": {
+      "sat": 0.35,
+      "dark": 0.06
     }
   },
   "wallTop": {
@@ -75,6 +90,36 @@
       ],
       "keep": 0.3,
       "dark": 0.35
+    },
+    "bi_well": {
+      "cols": [
+        0,
+        7
+      ],
+      "keep": 0.35,
+      "dark": 0.4
+    },
+    "bi_belly": {
+      "cols": [
+        7
+      ],
+      "keep": 0.35,
+      "dark": 0.4
+    },
+    "bi_theater": {
+      "cols": [
+        7
+      ],
+      "keep": 0.35,
+      "dark": 0.4
+    }
+  },
+  "wallFill": {
+    "bi_well": {
+      "dark": 0.45
+    },
+    "bi_belly": {
+      "dark": 0.4
     }
   }
 }
