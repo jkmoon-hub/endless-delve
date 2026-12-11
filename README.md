@@ -1,4 +1,4 @@
-# ENDLESS DUNGEON
+# THREE HERO DUNGEON
 
 매판 새로 조립되는 던전 액션 로그라이크 (베타). 브라우저에서 바로 플레이할 수 있습니다.
 A dungeon action roguelike where skills, items, enemies and maps are rebuilt from blocks every run. Play free in your browser.
@@ -7,7 +7,7 @@ A dungeon action roguelike where skills, items, enemies and maps are rebuilt fro
 
 PC와 폰(가로 화면) 모두 됩니다.
 
-![ENDLESS DUNGEON](art/game/title-art.jpg)
+![THREE HERO DUNGEON](art/game/title-art.jpg)
 
 ## 어떤 게임인가요 · About
 
