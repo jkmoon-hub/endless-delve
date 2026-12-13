@@ -11,7 +11,8 @@
     "bi_market",
     "bi_belly",
     "bi_well",
-    "bi_theater"
+    "bi_theater",
+    "bi_choir"
   ],
   "alias": {
     "bi_clock": "bi_belfry",
@@ -57,6 +58,10 @@
     "bi_theater": {
       "sat": 0.35,
       "dark": 0.06
+    },
+    "bi_choir": {
+      "sat": 0.1,
+      "dark": 0.0
     }
   },
   "wallTop": {
