@@ -6,10 +6,110 @@
   <meta name="theme-color" content="#000000">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Three Hero">
   <link rel="icon" href="art/icon/icon-192.png">
-  <title>Three Hero Dungeon</title>
-  <link rel="stylesheet" href="g.css">
+  <link rel="apple-touch-icon" href="art/ui/app-icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
+  <title>Three Hero Dungeon</title>
+  <script id="inapp-boot">
+  // 앱 안 브라우저(카카오톡·라인·네이버·인스타그램 등)에서 열리면 게임보다 먼저 바깥 브라우저로 옮긴다.
+  // 판정·주소 만들기는 여기 한 곳에만 있다(js/ui/inapp.js 가 window.__inappBoot 로 쓰고, tools/inapp-test.mjs 가 이 글을 꺼내 시험한다).
+  // ?noext=1 이면 아무것도 안 한다. ?inapp=kakao|kakao-ios|line|line-ios|naver|instagram|instagram-ios|ios-safari|ios-chrome 는 시험용(이동하지 않고 안내만 띄움).
+  (function (w) {
+    'use strict';
+    // 안드로이드에서 크롬으로 넘길 앱 안 브라우저 표시 글자 [UA 안 글자, 이름] (카카오톡·라인은 따로 처리)
+    var INAPP = [['NAVER(inapp', 'naver'], ['Instagram', 'instagram'], ['FBAN', 'facebook'], ['FBAV', 'facebook'], ['FB_IAB', 'facebook'],
+      ['DaumApps', 'daum'], ['everytimeApp', 'everytime'], ['KAKAOSTORY', 'kakaostory'], ['BAND/', 'band'], ['Snapchat', 'snapchat'],
+      ['musical_ly', 'tiktok'], ['BytedanceWebview', 'tiktok'], ['Twitter', 'twitter']];
+    function detectInApp(ua, standalone, touchPoints) {
+      ua = String(ua || '');
+      var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && (touchPoints || 0) > 1);
+      var android = !ios && /Android/i.test(ua);
+      var os = ios ? 'ios' : android ? 'android' : 'other';
+      var app = null;
+      if (/KAKAOTALK/i.test(ua)) app = 'kakao';
+      else if (ua.indexOf(' Line/') >= 0) app = 'line';
+      else for (var i = 0; i < INAPP.length; i++) if (ua.indexOf(INAPP[i][0]) >= 0) { app = INAPP[i][1]; break; }
+      var action = 'none';
+      if (app && os !== 'other') action = app === 'kakao' ? 'kakao' : app === 'line' ? 'line' : android ? 'intent' : 'guide';
+      var iosBrowser = null;
+      if (ios && !app) iosBrowser = /CriOS\//.test(ua) ? 'chrome' : /FxiOS|EdgiOS|OPiOS|YaBrowser|Whale\//.test(ua) ? 'other' : /Safari\//.test(ua) ? 'safari' : 'other';
+      return { app: app, os: os, inApp: !!app, action: action, iosBrowser: iosBrowser, standalone: !!standalone,
+        addToHome: ios && !app && !standalone && (iosBrowser === 'safari' || iosBrowser === 'chrome') };
+    }
+    // 이 쪽 주소에서 시험용 값만 뺀 것(개인 정보 없음: 쪽 자기 주소만 넘긴다)
+    function ownParts(loc) {
+      var s = String(loc.search || '').replace(/^\?/, '').split('&').filter(function (p) { return p && !/^(inapp|dry|noext|guide)=/.test(p); }).join('&');
+      return { protocol: loc.protocol, host: loc.host, pathname: loc.pathname, search: s ? '?' + s : '', hash: loc.hash || '' };
+    }
+    function externalUrl(action, loc) {
+      var p = ownParts(loc), href = p.protocol + '//' + p.host + p.pathname + p.search + p.hash;
+      if (action === 'kakao') return 'kakaotalk://web/openExternal?url=' + encodeURIComponent(href);
+      if (action === 'line') return /[?&]openExternalBrowser=1(&|$)/.test(p.search) ? href
+        : p.protocol + '//' + p.host + p.pathname + (p.search ? p.search + '&' : '?') + 'openExternalBrowser=1' + p.hash;
+      if (action === 'intent') return 'intent://' + p.host + p.pathname + p.search + '#Intent;scheme=' + p.protocol.replace(':', '') + ';package=com.android.chrome;end';
+      return null;
+    }
+    // 시험용 UA (?inapp=...)
+    var SAMPLE = {
+      kakao: 'Mozilla/5.0 (Linux; Android 14; SM-S918N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36;KAKAOTALK 2410830',
+      'kakao-ios': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 KAKAOTALK 10.8.5',
+      line: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36 Line/14.3.1',
+      'line-ios': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Safari Line/14.3.1',
+      naver: 'Mozilla/5.0 (Linux; Android 14; SM-S918N; wv) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36 NAVER(inapp; search; 2000; 12.5.3)',
+      instagram: 'Mozilla/5.0 (Linux; Android 14; Pixel 8; wv) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36 Instagram 310.0.0.0',
+      'instagram-ios': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 310.0.0.0',
+      'ios-safari': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1',
+      'ios-chrome': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/120.0 Mobile/15E148 Safari/604.1'
+    };
+    var boot = { detectInApp: detectInApp, externalUrl: externalUrl, SAMPLE: SAMPLE, INAPP: INAPP };
+    w.__inappBoot = boot;
+    if (!w.location || !w.navigator) return; // 시험(node)에서는 함수만 내놓는다
+
+    var q = {};
+    String(w.location.search).replace(/^\?/, '').split('&').forEach(function (p) {
+      var i = p.indexOf('=');
+      try { if (p) q[decodeURIComponent(i < 0 ? p : p.slice(0, i))] = i < 0 ? '' : decodeURIComponent(p.slice(i + 1)); } catch (e) { /* 무시 */ }
+    });
+    if (q.noext === '1') return;
+    var ss = {
+      get: function (k) { try { return w.sessionStorage.getItem(k); } catch (e) { return null; } },
+      set: function (k) { try { w.sessionStorage.setItem(k, '1'); } catch (e) { /* 무시 */ } }
+    };
+    boot.ss = ss;
+    var nav = w.navigator, mm = function (s) { try { return w.matchMedia(s).matches; } catch (e) { return false; } };
+    var standalone = nav.standalone === true || mm('(display-mode: standalone)') || mm('(display-mode: fullscreen)');
+    var dbg = q.inapp && SAMPLE[q.inapp] ? q.inapp : null;
+    var info = detectInApp(dbg ? SAMPLE[dbg] : nav.userAgent, dbg ? false : standalone, dbg ? 0 : nav.maxTouchPoints);
+    boot.info = info;
+    boot.debug = dbg;
+    boot.dry = !!dbg || q.dry === '1'; // 시험 주소는 언제나 이동하지 않는다
+    boot.target = externalUrl(info.action, w.location);
+    boot.overlay = info.action !== 'none' && ss.get('delve.inapp.stay') !== '1';
+    boot.attempted = false;
+    boot.go = function () {
+      if (!boot.target) return false;
+      if (!boot.dry) ss.set('delve.inapp.tried');
+      if (boot.dry) return false;
+      w.location.href = boot.target;
+      return true;
+    };
+    if (!boot.overlay) return;
+    // 처음 한 번만 저절로 옮긴다(되돌아와도 고리에 빠지지 않게). 라인은 이미 openExternalBrowser=1 이면 다시 하지 않는다
+    var lineDone = info.action === 'line' && /[?&]openExternalBrowser=1(&|$)/.test(w.location.search);
+    if (boot.target && ss.get('delve.inapp.tried') !== '1' && !lineDone) boot.attempted = boot.go() || boot.dry;
+    // 안내가 덮여 있는 동안 누름·키를 게임(소리 깨우기 포함)에 넘기지 않는다. 안내의 단추는 onEvent(js/ui/inapp.js)가 처리한다
+    boot.blocking = true;
+    ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'mouseup', 'click', 'keydown', 'keyup'].forEach(function (t) {
+      w.addEventListener(t, function (e) {
+        if (!boot.blocking) return;
+        try { if (boot.onEvent) boot.onEvent(e); } finally { e.stopImmediatePropagation(); }
+      }, true);
+    });
+  })(window);
+  </script>
+  <link rel="stylesheet" href="g.css">
 </head>
 <body>
   <canvas id="game" aria-label="Three Hero Dungeon 게임 화면"></canvas>
