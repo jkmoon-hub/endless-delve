@@ -126,5 +126,6 @@
     "bi_belly": {
       "dark": 0.4
     }
-  }
+  },
+  "dropins": ["aurel_heads", "aurel_body", "first_egg", "aurel_vfx", "aurel_flight", "ember_tiles", "story_s3_end"]
 }
