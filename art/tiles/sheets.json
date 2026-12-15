@@ -127,5 +127,5 @@
       "dark": 0.4
     }
   },
-  "dropins": ["aurel_heads", "aurel_body", "first_egg", "aurel_vfx", "aurel_flight", "ember_tiles", "story_s3_end", "title_clear", "ember_nests", "goddess_gift", "ember_tiles_deep", "ember_hazards"]
+  "dropins": ["aurel_heads", "aurel_body", "aurel_shell", "first_egg", "aurel_vfx", "aurel_flight", "ember_tiles", "story_s3_end", "title_clear", "ember_nests", "goddess_gift", "ember_tiles_deep", "ember_hazards"]
 }
