@@ -116,7 +116,7 @@
       ],
       "weight": 7,
       "params": {
-        "hp": 40,
+        "hp": 28,
         "speed": 35,
         "size": 18,
         "shape": "wide"
@@ -1472,7 +1472,7 @@
     },
     {
       "id": "mu_alarm",
-      "name": "종지기",
+      "name": "경종",
       "tags": [
         "echo"
       ],
@@ -1602,7 +1602,7 @@
   "rareTitles": [
     {
       "id": "rt_bellman",
-      "name": "굶주린 종지기",
+      "name": "굶주린 종치기",
       "tags": [
         "echo"
       ],

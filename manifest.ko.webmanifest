@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "THREE HERO DUNGEON",
+  "short_name": "Three Hero",
+  "description": "세 영웅 중 하나로 끝없는 던전을 내려가는 로그라이크",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#0d0a14",
+  "theme_color": "#000000",
+  "icons": [
+    { "src": "art/ui/app-icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "art/ui/app-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "art/ui/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "art/ui/app-icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
