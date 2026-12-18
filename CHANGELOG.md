@@ -3,6 +3,15 @@
 계속 테스트하면서 고치고 있습니다. 버전은 타이틀 화면 왼쪽 아래에 보입니다.
 The game is still being tested and updated. The version is shown at the bottom left of the title screen.
 
+## v0.9.4 — 2026-12-18
+
+- 저주 줄기 색이 적에게 쌓인 저주 겹 수에 따라 초록 → 청록 → 보라 → 어두운 자줏빛(8겹)으로 짙어집니다. 저주 폭주 번개도 어두운 자줏빛입니다.
+  The hex bolt darkens with the curse stacks on its target: green, teal, violet, then deep purple at 8 stacks.
+- 타격음을 시즌마다 다르게: 시즌 1 괴물·요괴는 살·가죽을 패는 "퍽", 시즌 2는 맑은 종, 시즌 3은 용 비늘. 연달아 때리면 음이 계단처럼 오르고 4·8타에 강세가 붙어 연타가 신납니다.
+  Hit sounds now depend on the season: fleshy thwacks on Season 1 monsters, clear bells in Season 2, dragon scales in Season 3. Chained hits climb a scale with accents on the 4th and 8th hit.
+- 저주 쏘기·걸림 소리, 시즌 2 처치 "타라랑"과 큰 울림을 다시 다듬었습니다.
+  Reworked the hex cast and curse sounds, and the Season 2 bell cascade on kills.
+
 ## v0.9.3 — 2026-12-18
 
 - 저주술사의 저주 줄기가 몸이 아니라 쭉 뻗은 손끝에서, 손을 뻗는 순간에 나갑니다. 움직여도 손끝과 대상을 따라갑니다.
