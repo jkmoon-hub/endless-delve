@@ -3,6 +3,11 @@
 계속 테스트하면서 고치고 있습니다. 버전은 타이틀 화면 왼쪽 아래에 보입니다.
 The game is still being tested and updated. The version is shown at the bottom left of the title screen.
 
+## v0.9.5 — 2026-12-18
+
+- 저주술사 기본 공격(손짓) 소리를 가볍고 또렷하게 바꾸고 작게 줄였습니다. 둔탁한 저음을 빼고 "칙" 불꽃과 유리 방울 소리로.
+  The Curse Mage's basic hex sound is now lighter, crisper and quieter, with no muddy low end.
+
 ## v0.9.4 — 2026-12-18
 
 - 저주 줄기 색이 적에게 쌓인 저주 겹 수에 따라 초록 → 청록 → 보라 → 어두운 자줏빛(8겹)으로 짙어집니다. 저주 폭주 번개도 어두운 자줏빛입니다.
