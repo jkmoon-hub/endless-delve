@@ -70,12 +70,13 @@ Each season ends with a final boss whose lethal attacks you must learn to counte
 
 ## 업데이트 · Updates
 
-계속 테스트하면서 고치고 있습니다. 지금 버전은 **v0.9.1** (2026-12-18)이고, 타이틀 화면 왼쪽 아래에 보입니다.
-Still in testing and updated often. Current version: **v0.9.1** (2026-12-18), shown at the bottom left of the title screen.
+계속 테스트하면서 고치고 있습니다. 지금 버전은 **v0.9.2** (2026-12-18)이고, 타이틀 화면 왼쪽 아래에 보입니다.
+Still in testing and updated often. Current version: **v0.9.2** (2026-12-18), shown at the bottom left of the title screen.
 
-- 영웅마다 F·D 키: 방패 F 던지기 · D 막기, 저주 F·D 저주, 쌍검 D 왼칼 · F 오른칼 / Per-hero F and D keys
-- 키 동작은 커서가 아니라 가까운 적(없으면 보는 쪽)으로 / Key actions aim at the nearest foe, not the hovering cursor
-- 첫 화면 Press Start, 시즌 시작 순서(내려가기 → 스토리 → 여신상) 수정 / Press Start screen, season start order fixed
+- 저주 손짓이 꼬불꼬불한 번개 줄기로, 쏘는 소리·걸리는 소리 새로 / Jagged lightning-like hex with new cast and curse sounds
+- 시즌 2는 맑은 종소리 타격, 한꺼번에 터뜨리면 "타라랑" / Season 2 hits ring bells, mass pops ring a cascade
+- 시즌 3는 용 비늘 치는 타격음 / Season 3 hits sound like dragon scales
+- (v0.9.1) 영웅마다 F·D 키, 키 동작은 가까운 적 쪽으로 / Per-hero F and D keys aimed at the nearest foe
 
 전체 내역 · Full list: [CHANGELOG.md](CHANGELOG.md)
 

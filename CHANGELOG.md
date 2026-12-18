@@ -3,6 +3,16 @@
 계속 테스트하면서 고치고 있습니다. 버전은 타이틀 화면 왼쪽 아래에 보입니다.
 The game is still being tested and updated. The version is shown at the bottom left of the title screen.
 
+## v0.9.2 — 2026-12-18
+
+**연출·소리 · Effects and sound**
+- 저주술사의 손짓이 직선 대신 꼬불꼬불한 번개 같은 저주 줄기로 나갑니다. 쏘는 소리("치직")와 저주가 걸리는 소리("철컥·우웅")도 새로 만들었습니다.
+  The Curse Mage's hex now crackles out as a jagged, lightning-like curse. New sounds for casting the hex and for the curse taking hold.
+- 시즌 2(종을 인 합창단): 때리면 맑고 작은 종소리가 납니다. 여럿을 한꺼번에 터뜨리면 종이 차례로 올라가며 "타라랑" 울려 퍼집니다.
+  Season 2 (the bell-carrying choir): hits ring soft, clear bells. Pop many at once and the bells climb in a ringing cascade.
+- 시즌 3(드래곤): 때리면 단단한 비늘을 치는 소리가 납니다. 큰 적과 보스는 묵직하게 울립니다.
+  Season 3 (dragons): hits sound like striking hard scales, heavier on big foes and the boss.
+
 ## v0.9.1 — 2026-12-18
 
 **키보드 조작 · Keyboard controls**
