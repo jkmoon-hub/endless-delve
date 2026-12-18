@@ -3,6 +3,17 @@
 계속 테스트하면서 고치고 있습니다. 버전은 타이틀 화면 왼쪽 아래에 보입니다.
 The game is still being tested and updated. The version is shown at the bottom left of the title screen.
 
+## v0.10.0 — 2026-12-19
+
+- 이름만 있던 스킬 변형 블록 7개가 실제로 동작합니다: 버틴 만큼·등에도 한 장(방패), 박자 오래·같은 손 한 번 더·열 박자의 분신(쌍검 — 박자 10에서 붉은 분신이 4초 동안 같이 벤다), 유산·도망친 만큼(저주).
+  Seven skill modifiers that did nothing now work, including the Dual Blades' shadow twin at beat 10.
+- 효과를 만들지 않은 변형 블록 7개는 더 이상 나오지 않습니다.
+  Seven modifiers without an effect no longer appear.
+- 접사: 축축한(불 피해 -25%), 거인의(몸이 커짐), 깃털 같은(더 멀리 밀려남)이 설명대로 동작하고, 고집 센은 설명을 실제(밀림 저항)대로 고쳤습니다.
+  Damp, Giant's and Feather affixes now do everything they say; Stubborn's text now matches its effect.
+- 보스 보상 카드: 긴 영어 이름은 두 줄, 앞면엔 수치만.
+  Reward cards: long English names wrap, the front shows stats only.
+
 ## v0.9.9 — 2026-12-18
 
 - 아이템 카드와 보스 보상 카드에 "끼면 체력 135 → 254 · 공격 10 → 23"처럼 끼었을 때 바뀌는 실제 숫자가 나옵니다. 보상 카드 앞면의 블록 칩은 빼고 능력치를 보여 줍니다(블록 설명은 길게 누르면).
