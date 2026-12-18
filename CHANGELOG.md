@@ -3,6 +3,11 @@
 계속 테스트하면서 고치고 있습니다. 버전은 타이틀 화면 왼쪽 아래에 보입니다.
 The game is still being tested and updated. The version is shown at the bottom left of the title screen.
 
+## v0.9.8 — 2026-12-18
+
+- 저주술사로 싸우는 종지기(시즌 1 마지막 보스) 체력을 절반으로 줄였습니다. 쉬움에서 보스전이 4분 넘게 걸리던 것이 쌍검사와 비슷한 1분 40초 안팎이 됩니다.
+  The Bell Keeper now has half the health when fought as the Curse Mage, bringing the fight down from over four minutes to about the same length as with the Dual Blades.
+
 ## v0.9.7 — 2026-12-18
 
 - 저주 폭주 소리: 보스에 꽂히는 번개마다 "콰직" 번개 소리와 짧은 천둥이 나고, 폭주 중 손짓은 전기가 터지는 "파직" 소리로 바뀝니다.
