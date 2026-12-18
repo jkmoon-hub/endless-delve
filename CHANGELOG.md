@@ -3,6 +3,15 @@
 계속 테스트하면서 고치고 있습니다. 버전은 타이틀 화면 왼쪽 아래에 보입니다.
 The game is still being tested and updated. The version is shown at the bottom left of the title screen.
 
+## v0.9.9 — 2026-12-18
+
+- 아이템 카드와 보스 보상 카드에 "끼면 체력 135 → 254 · 공격 10 → 23"처럼 끼었을 때 바뀌는 실제 숫자가 나옵니다. 보상 카드 앞면의 블록 칩은 빼고 능력치를 보여 줍니다(블록 설명은 길게 누르면).
+  Item and boss reward cards now show the real change if equipped (e.g. "HP 135 → 254 · ATK 10 → 23"), and reward cards show stats instead of block chips.
+- '보물 사냥꾼의' 접사가 설명대로 동작합니다: 금화·물건을 주우면 몇 초 동안 빨라지고 세집니다. 전에는 값이 운 300~600%로 잘못 들어가 점수가 수백 점 부풀었습니다(저장된 물건도 고쳐짐).
+  The Bounty affix now works as described (speed and power after picking up loot); it no longer inflates item score with bogus luck. Saved items are fixed on load.
+- 운(동전 한 닢·열쇠 목걸이)이 실제로 무작위 드롭 등급을 조금 올립니다.
+  Luck now actually raises the rarity of random drops a little.
+
 ## v0.9.8 — 2026-12-18
 
 - 저주술사로 싸우는 종지기(시즌 1 마지막 보스) 체력을 절반으로 줄였습니다. 쉬움에서 보스전이 4분 넘게 걸리던 것이 쌍검사와 비슷한 1분 40초 안팎이 됩니다.
