@@ -1,0 +1,29 @@
+# 업데이트 내역 · Updates
+
+계속 테스트하면서 고치고 있습니다. 버전은 타이틀 화면 왼쪽 아래에 보입니다.
+The game is still being tested and updated. The version is shown at the bottom left of the title screen.
+
+## v0.9.1 — 2026-12-18
+
+**키보드 조작 · Keyboard controls**
+- 영웅마다 F·D 키를 나눴습니다. 방패전사는 F 방패 던지기·D 누르고 있으면 막기, 저주술사는 F·D 가까운 적에게 저주, 쌍검사는 D 왼칼·F 오른칼입니다.
+  F and D now depend on the hero: Shield Warrior F throws the shield and holding D blocks; Curse Mage F or D hexes the nearest foe; Twin Blades D is the left blade and F the right.
+- 키로 쓰는 동작(F·D·Q W E R)은 떠 있는 마우스 커서를 보지 않고, 가장 가까운 적 쪽으로, 없으면 영웅이 보는 쪽으로 나갑니다. 커서 방향은 클릭할 때만 씁니다.
+  Key actions (F, D, Q W E R) no longer follow a hovering cursor. They aim at the nearest foe, or where the hero faces. The cursor only matters when you click.
+- 1층 안내에 키보드 조작 카드를 넣었습니다. 이미 안내를 본 분께도 한 번 보입니다.
+  A Keyboard Controls card was added to the first-floor guide, shown once even if you have seen the guide before.
+
+**화면 · Screens**
+- 게임을 켜면 먼저 제목과 "Press Start"만 보이는 화면이 나옵니다.
+  The game now opens on a simple title screen with Press Start.
+- 시즌 2·3 시작 순서를 바로잡았습니다: 내려가기 → 스토리 → 여신상 순서로 한 번만 나옵니다.
+  Fixed the season start order: descent, then story, then the goddess, shown once.
+- 보스 단계 이름과 "무적" 표시가 겹치던 것을 고쳤습니다.
+  The boss phase label no longer overlaps the Immune tag.
+
+## v0.9.0 — 2026-12-17 (itch.io 공개 · itch.io release)
+
+- 영어 지원(깃허브판은 한국어·영어 전환, itch판은 영어). English support (the GitHub build switches between Korean and English; the itch build is English).
+- 시즌 마지막 보스의 즉사 공격 경고(붉은 원 밖으로, 초록 띠·장막 안으로). Warnings for each season boss's lethal attacks.
+- 난이도 다시 맞춤: 쉬움은 더 쉽게(적 공격력 -15%, 자연 회복 +20%). Difficulty retuned; Easy is easier (foe attack -15%, regen +20%).
+- 보스 게이지 100~500, 미니맵은 화면 밖 적만 표시, 이름·문구 다듬기. Boss gauge 100 to 500, the minimap shows only off-screen foes, names and wording polished.

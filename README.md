@@ -68,6 +68,17 @@ Each season ends with a final boss whose lethal attacks you must learn to counte
 | 구르기 (짧은 무적) | 스페이스 | 구르기 버튼 |
 | 일시정지 | Esc · P | 톱니바퀴 |
 
+## 업데이트 · Updates
+
+계속 테스트하면서 고치고 있습니다. 지금 버전은 **v0.9.1** (2026-12-18)이고, 타이틀 화면 왼쪽 아래에 보입니다.
+Still in testing and updated often. Current version: **v0.9.1** (2026-12-18), shown at the bottom left of the title screen.
+
+- 영웅마다 F·D 키: 방패 F 던지기 · D 막기, 저주 F·D 저주, 쌍검 D 왼칼 · F 오른칼 / Per-hero F and D keys
+- 키 동작은 커서가 아니라 가까운 적(없으면 보는 쪽)으로 / Key actions aim at the nearest foe, not the hovering cursor
+- 첫 화면 Press Start, 시즌 시작 순서(내려가기 → 스토리 → 여신상) 수정 / Press Start screen, season start order fixed
+
+전체 내역 · Full list: [CHANGELOG.md](CHANGELOG.md)
+
 ## 버그 제보 · Feedback
 
 버그나 의견은 [Issues](https://github.com/jkmoon-hub/endless-delve/issues)에 남겨 주세요. 플레이해 보시고 ⭐ 하나 눌러 주시면 큰 힘이 됩니다.
