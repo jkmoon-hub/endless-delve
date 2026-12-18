@@ -70,9 +70,10 @@ Each season ends with a final boss whose lethal attacks you must learn to counte
 
 ## 업데이트 · Updates
 
-계속 테스트하면서 고치고 있습니다. 지금 버전은 **v0.9.6** (2026-12-18)이고, 타이틀 화면 왼쪽 아래에 보입니다.
-Still in testing and updated often. Current version: **v0.9.6** (2026-12-18), shown at the bottom left of the title screen.
+계속 테스트하면서 고치고 있습니다. 지금 버전은 **v0.9.7** (2026-12-18)이고, 타이틀 화면 왼쪽 아래에 보입니다.
+Still in testing and updated often. Current version: **v0.9.7** (2026-12-18), shown at the bottom left of the title screen.
 
+- 저주 폭주 때 번개·천둥 소리 / Curse Frenzy cracks with lightning and thunder
 - 탈출 문은 시즌마다 5층부터 / The light exit opens from floor 5 of each season
 - 저주술사 기본 공격 소리를 가볍고 작게 / Lighter, quieter Curse Mage hex
 - 시즌마다 다른 타격음(괴물 퍽 · 종 · 용 비늘), 연타가 이어질수록 음이 올라감 / Season-specific hit sounds that climb as you chain hits

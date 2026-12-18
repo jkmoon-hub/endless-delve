@@ -3,6 +3,11 @@
 계속 테스트하면서 고치고 있습니다. 버전은 타이틀 화면 왼쪽 아래에 보입니다.
 The game is still being tested and updated. The version is shown at the bottom left of the title screen.
 
+## v0.9.7 — 2026-12-18
+
+- 저주 폭주 소리: 보스에 꽂히는 번개마다 "콰직" 번개 소리와 짧은 천둥이 나고, 폭주 중 손짓은 전기가 터지는 "파직" 소리로 바뀝니다.
+  Curse Frenzy now sounds like lightning: each strike on the boss cracks with a short thunder roll, and hexes during the frenzy zap with electric crackle.
+
 ## v0.9.6 — 2026-12-18
 
 - 탈출(빛) 문이 시즌마다 5층부터 나옵니다. 화면 층 표기처럼 시즌 2·3도 1~4층은 계단만, 5층부터 탈출 문이 함께 열립니다(시즌 마지막 층 제외).
