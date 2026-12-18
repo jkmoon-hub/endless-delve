@@ -3,6 +3,11 @@
 계속 테스트하면서 고치고 있습니다. 버전은 타이틀 화면 왼쪽 아래에 보입니다.
 The game is still being tested and updated. The version is shown at the bottom left of the title screen.
 
+## v0.9.6 — 2026-12-18
+
+- 탈출(빛) 문이 시즌마다 5층부터 나옵니다. 화면 층 표기처럼 시즌 2·3도 1~4층은 계단만, 5층부터 탈출 문이 함께 열립니다(시즌 마지막 층 제외).
+  The light exit now appears from floor 5 of each season, matching the on-screen floor numbers (not on season finale floors).
+
 ## v0.9.5 — 2026-12-18
 
 - 저주술사 기본 공격(손짓) 소리를 가볍고 또렷하게 바꾸고 작게 줄였습니다. 둔탁한 저음을 빼고 "칙" 불꽃과 유리 방울 소리로.
