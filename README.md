@@ -70,9 +70,11 @@ Each season ends with a final boss whose lethal attacks you must learn to counte
 
 ## 업데이트 · Updates
 
-계속 테스트하면서 고치고 있습니다. 지금 버전은 **v0.9.2** (2026-12-18)이고, 타이틀 화면 왼쪽 아래에 보입니다.
-Still in testing and updated often. Current version: **v0.9.2** (2026-12-18), shown at the bottom left of the title screen.
+계속 테스트하면서 고치고 있습니다. 지금 버전은 **v0.9.3** (2026-12-18)이고, 타이틀 화면 왼쪽 아래에 보입니다.
+Still in testing and updated often. Current version: **v0.9.3** (2026-12-18), shown at the bottom left of the title screen.
 
+- 저주 줄기가 쭉 뻗은 손끝에서 나감 / The hex leaves from the outstretched fingertip
+- 필살기가 한눈에: 충격파·화면 가장자리 빛, 저주 폭주는 보스에 번개, 쌍검 난무는 도는 칼빛 / Ultimates are now unmistakable
 - 저주 손짓이 꼬불꼬불한 번개 줄기로, 쏘는 소리·걸리는 소리 새로 / Jagged lightning-like hex with new cast and curse sounds
 - 시즌 2는 맑은 종소리 타격, 한꺼번에 터뜨리면 "타라랑" / Season 2 hits ring bells, mass pops ring a cascade
 - 시즌 3는 용 비늘 치는 타격음 / Season 3 hits sound like dragon scales

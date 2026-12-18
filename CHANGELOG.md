@@ -3,6 +3,17 @@
 계속 테스트하면서 고치고 있습니다. 버전은 타이틀 화면 왼쪽 아래에 보입니다.
 The game is still being tested and updated. The version is shown at the bottom left of the title screen.
 
+## v0.9.3 — 2026-12-18
+
+- 저주술사의 저주 줄기가 몸이 아니라 쭉 뻗은 손끝에서, 손을 뻗는 순간에 나갑니다. 움직여도 손끝과 대상을 따라갑니다.
+  The Curse Mage's hex now leaves from the tip of the outstretched finger, right as the hand extends, and follows both hand and target.
+- 필살기가 켜지면 한눈에 보이게: 영웅 색 충격파와 번쩍임, 켜져 있는 동안 화면 가장자리가 영웅 색으로 빛납니다.
+  Ultimates now announce themselves: a hero-colored shockwave and flash, and the screen edges glow while it lasts.
+- 저주 폭주: 키를 넘는 보랏빛 불길과 솟는 불씨, 손끝에서 보스로 굵은 저주 번개가 계속 내리꽂힙니다.
+  Curse Frenzy: taller violet flames, rising sparks, and thick curse lightning striking the boss from your fingertip.
+- 쌍검 난무: 몸을 도는 파랑·주홍 칼빛과 더 진한 잔상.
+  Blade Storm: blue and orange blade light circling the hero and stronger afterimages.
+
 ## v0.9.2 — 2026-12-18
 
 **연출·소리 · Effects and sound**
