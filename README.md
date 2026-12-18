@@ -12,6 +12,12 @@ No install · PC & mobile (landscape) · Free
 
 ![THREE HERO DUNGEON](art/game/title-art.jpg)
 
+### 🎬 [플레이 영상 · Gameplay video](https://www.youtube.com/watch?v=nn20j1mRG7M)
+
+[![Gameplay video](https://img.youtube.com/vi/nn20j1mRG7M/hqdefault.jpg)](https://www.youtube.com/watch?v=nn20j1mRG7M)
+
+itch.io에서도 · Also on itch.io: [jkclub2026.itch.io/three-hero-dungeon](https://jkclub2026.itch.io/three-hero-dungeon)
+
 </div>
 
 ## 시즌과 최종 보스 · Seasons & Bosses
