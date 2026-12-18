@@ -63,6 +63,7 @@ Each season ends with a final boss whose lethal attacks you must learn to counte
 |---|---|---|
 | 이동 | 바닥 클릭 · 방향키 | 왼쪽 화면 끌기 |
 | 기본기 | 적 클릭 · F | 오른쪽 아래 버튼 |
+| 고유기 (막기·손짓·오른칼) | 우클릭 · D (누르고 있기) | 기본 버튼 꾹 |
 | 스킬 | Q W E R | 스킬 칸 |
 | 구르기 (짧은 무적) | 스페이스 | 구르기 버튼 |
 | 일시정지 | Esc · P | 톱니바퀴 |
