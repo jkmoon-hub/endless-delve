@@ -70,9 +70,10 @@ Each season ends with a final boss whose lethal attacks you must learn to counte
 
 ## 업데이트 · Updates
 
-계속 테스트하면서 고치고 있습니다. 지금 버전은 **v0.11.6** (2026-12-20)이고, 타이틀 화면 왼쪽 아래에 보입니다.
-Still in testing and updated often. Current version: **v0.11.6** (2026-12-20), shown at the bottom left of the title screen.
+계속 테스트하면서 고치고 있습니다. 지금 버전은 **v0.12.0** (2026-12-20)이고, 타이틀 화면 왼쪽 아래에 보입니다.
+Still in testing and updated often. Current version: **v0.12.0** (2026-12-20), shown at the bottom left of the title screen.
 
+- 마법사 몸 장비의 수호 주문: 얼음 갑옷(근접을 막고 얼림)·방벽(투사체를 되쏨), 얼음 깨기 / Mage wards: Frost Armor freezes melee attackers, Barrier reflects shots, Hex shatters frozen foes
 - 영구 강화 '날 선 출발'이 시즌 2·3 여신 장비도 한 등급 올림 / Armed Start upgrade now also upgrades the Goddess's Season 2·3 gear
 - 쌍검사 왼칼 막기(꾹 누르기)·받아치기 / Dual Blades: hold left to guard, parry on time
 - 여러 적을 한 번에 치면 가까운 적부터 차례로 쓰러짐(멀수록 피해 조금 줄어듦) / Multi-hits land nearest first, packs fall one after another

@@ -3,6 +3,21 @@
 계속 테스트하면서 고치고 있습니다. 버전은 타이틀 화면 왼쪽 아래에 보입니다.
 The game is still being tested and updated. The version is shown at the bottom left of the title screen.
 
+## v0.12.0 — 2026-12-20
+
+- 마법사의 몸 장비에 수호 주문이 하나씩 붙습니다(등급에 따라 1~3번).
+  The Mage's body armor now carries a ward, with 1–3 charges depending on its grade.
+  - 얼음 갑옷: 붙어서 때리는 공격을 막고, 그 순간 주위로 얼음이 뻗어 적이 얼어붙습니다(보스는 느려지기만). 5초마다 하나씩 다시 찹니다. 투사체는 못 막습니다.
+    Frost Armor: blocks a melee hit and freezes everything around you (bosses are only slowed). Recharges one every 5 s. Doesn't stop projectiles.
+  - 방벽: 날아오는 투사체를 막아 쏜 적에게 저주 탄으로 되돌려 보냅니다. 10초마다 하나씩 다시 찹니다.
+    Barrier: stops a projectile and sends it back at the shooter as a curse bolt. Recharges one every 10 s.
+  - 연타나 여러 발이 한꺼번에 와도 한 번만 씁니다.
+    A flurry of hits or a volley only uses one charge.
+- 얼음 깨기: 얼어붙은 적에게 손짓하면 얼음이 깨지며 남은 저주 피해가 한꺼번에 터집니다.
+  Shatter: Hex a frozen enemy to break the ice and deal all its remaining curse damage at once.
+- 전투 오토 마법사가 체력이 가득할 때 무리에서 너무 자주 순간이동으로 빠지던 것을 줄였습니다(체력이 닳을수록 잘 빠집니다). 얼음 갑옷이 있으면 버티며 얼리고 깹니다.
+  The auto-battling Mage no longer blinks out of every crowd at full health — it escapes more readily as its health drops, and with Frost Armor up it stands its ground, freezes and shatters.
+
 ## v0.11.6 — 2026-12-20
 
 - 영구 강화 '날 선 출발'이 시즌 2·3에서도 효과가 있습니다. 11·21층 여신이 주는 장비가 1단계부터 무기, 2단계부터 몸, 3단계부터 장신구까지 한 등급 높은 레어로 나옵니다. 전에는 시즌 1 시작 장비에만 적용됐습니다.
