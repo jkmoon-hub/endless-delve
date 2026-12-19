@@ -3,6 +3,13 @@
 계속 테스트하면서 고치고 있습니다. 버전은 타이틀 화면 왼쪽 아래에 보입니다.
 The game is still being tested and updated. The version is shown at the bottom left of the title screen.
 
+## v0.11.5 — 2026-12-20
+
+- 쌍검사가 왼칼로 막습니다: 왼손(PC는 D, 모바일은 왼칼 버튼)을 짧게 누르면 왼칼 베기, 꾹 누르면 왼칼을 세워 앞에서 오는 피해를 60% 막습니다(이동 70%). 막는 동안에도 오른칼로 찌를 수 있습니다(조금 느리게).
+  The Dual Blades can now guard with the left blade: tap left to slash, hold it to block 60% of frontal damage while moving slower. You can still stab with the right blade while guarding.
+- 받아치기: 맞기 직전에 왼칼을 들면 피해를 다 막고 적이 휘청하며 박자가 2 오릅니다. 왼칼 유산(쳐내기 등)도 함께 터집니다.
+  Parry: raise the guard just before a hit to block it completely, stagger the attacker and gain 2 beats. Left-blade lessons trigger too.
+
 ## v0.11.4 — 2026-12-20
 
 - 한 번에 여러 적을 치면 가까운 적부터 차례로 맞고 쓰러집니다("타다닥"). 뒤로 갈수록 피해가 조금씩 줄어듭니다(최저 65%). 처치 타악기 소리도 그 순서대로 울립니다.
