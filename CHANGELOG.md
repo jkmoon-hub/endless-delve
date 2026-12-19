@@ -3,6 +3,13 @@
 계속 테스트하면서 고치고 있습니다. 버전은 타이틀 화면 왼쪽 아래에 보입니다.
 The game is still being tested and updated. The version is shown at the bottom left of the title screen.
 
+## v0.12.1 — 2026-12-20
+
+- 마법사·쌍검사 필살기 때 화면 왼쪽 절반이 붉게 물들던 것을 고쳤습니다. 이제 화면 둘레에 영웅 색의 얇은 테가 고르게 둘러지고, 켜지는 순간 한 번 번쩍한 뒤 은은해집니다.
+  Fixed the left half of the screen turning red during the Mage's and Dual Blades' ultimates. A thin frame in the hero's color now glows evenly around the screen, flashing once as it starts.
+- 쌍검사가 적이 아닌 것(함정 등)을 받아치면 게임이 멈출 수 있던 것을 고쳤습니다.
+  Fixed a rare freeze when the Dual Blades parried something that wasn't an enemy.
+
 ## v0.12.0 — 2026-12-20
 
 - 마법사의 몸 장비에 수호 주문이 하나씩 붙습니다(등급에 따라 1~3번).
