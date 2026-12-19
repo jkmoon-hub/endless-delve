@@ -3,6 +3,13 @@
 계속 테스트하면서 고치고 있습니다. 버전은 타이틀 화면 왼쪽 아래에 보입니다.
 The game is still being tested and updated. The version is shown at the bottom left of the title screen.
 
+## v0.11.1 — 2026-12-20
+
+- 적을 연달아 잡으면 처치 소리가 박자에 맞춰 하나의 타악기 연주가 됩니다. 시즌마다 장르가 다릅니다: 시즌 1 풍물(꽹과리·장구·북·징), 시즌 2 종 멜로디 아래 탬버린·핸드벨, 시즌 3 판타지 영화 북(팀파니·전쟁 북·공).
+  Chained kills now play as one percussion piece on the beat — Korean folk drums in Season 1, bells with tambourine in Season 2, epic fantasy drums in Season 3.
+- 작은 적·중간 적·큰 적마다 악기가 다르고, 4·8·16번째 처치에 강세, 8·16·32연쇄에 큰 한 방, 연쇄가 끝나면 마무리 한 소절.
+  Each enemy size has its own drum, accents land every 4/8/16 kills, and a long chain ends with a short fill.
+
 ## v0.11.0 — 2026-12-20
 
 - 이름과 그림만 있던 적 블록들이 실제로 동작합니다. 난이도에 따라 켜지는 효과가 다릅니다.
