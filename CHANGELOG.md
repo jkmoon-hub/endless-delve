@@ -3,6 +3,23 @@
 계속 테스트하면서 고치고 있습니다. 버전은 타이틀 화면 왼쪽 아래에 보입니다.
 The game is still being tested and updated. The version is shown at the bottom left of the title screen.
 
+## v0.11.0 — 2026-12-20
+
+- 이름과 그림만 있던 적 블록들이 실제로 동작합니다. 난이도에 따라 켜지는 효과가 다릅니다.
+  Enemy traits that were only names now really work, and which ones appear depends on the difficulty.
+  - 쉬움부터: 둥근 탄막의 틈, 박자 탄, 알 낳기(4초 안에 깨면 막음), 깜빡 이동 도착 예고, 멈췄다 돌진, 내 발자취 따라, 쌍둥이 분열, 황금(달아나다 사라짐), 시한부(10초 자폭, 그 전에 잡으면 보상 세 배), 굳는 시체, 저주 먹보, 저주 떠넘김, 지도 먹는 자 등.
+    Easy and up: gaps in bullet rings, egg layers, telegraphed blinks and charges, splitting twins, fleeing golden foes, fused bombs that triple rewards if killed in time, and more.
+  - 보통부터: 재생, 막판 발악, 비눗방울 막, 손버릇, 끈적한 꼬리, 꼬마 떼, 죽으면 펑, 정면 방패, 북돋우기, 가시 공, 땅속 잠수, 그림자·빛·균사 상태 이상 등.
+    Normal and up: regeneration, last-stand rage, bubble shields, thieves, hazard trails, swarms, death blasts, frontal shields, cheerleaders, burrowers and status-inflicting elements.
+  - 어려움: 복수심, 가시 가죽, 거울 껍데기, 깜빡이, 자석 몸, 묵직함, 물드는 몸, 짝꿍, 메아리, 죽은 척, 줄로 묶기, 따라 하기, 떼 지어, 등 뒤로 돌기 등.
+    Hard: avengers, thorns, mirror shells, flickering, magnets, heavyweights, element shifters, bonded pairs, echoes, possums, tethers, mimics, flocks and flankers.
+- 쉬움은 전과 거의 같은 난이도가 되도록 효과의 세기와 출현을 낮췄습니다.
+  Easy stays close to how hard it was before.
+- 효과를 만들지 않은 적 블록 10개는 더 이상 나오지 않고, 몸체 설명은 실제와 맞게 고쳤습니다.
+  Ten enemy traits without an effect no longer appear, and enemy descriptions now match what they do.
+- 새 적 효과음 20개(폭발 예고, 비눗방울, 정면 방패, 돌진, 자폭 째깍 등).
+  Twenty new enemy sounds for the new effects.
+
 ## v0.10.0 — 2026-12-19
 
 - 이름만 있던 스킬 변형 블록 7개가 실제로 동작합니다: 버틴 만큼·등에도 한 장(방패), 박자 오래·같은 손 한 번 더·열 박자의 분신(쌍검 — 박자 10에서 붉은 분신이 4초 동안 같이 벤다), 유산·도망친 만큼(저주).

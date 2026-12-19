@@ -70,9 +70,11 @@ Each season ends with a final boss whose lethal attacks you must learn to counte
 
 ## 업데이트 · Updates
 
-계속 테스트하면서 고치고 있습니다. 지금 버전은 **v0.10.0** (2026-12-19)이고, 타이틀 화면 왼쪽 아래에 보입니다.
-Still in testing and updated often. Current version: **v0.10.0** (2026-12-18), shown at the bottom left of the title screen.
+계속 테스트하면서 고치고 있습니다. 지금 버전은 **v0.11.0** (2026-12-20)이고, 타이틀 화면 왼쪽 아래에 보입니다.
+Still in testing and updated often. Current version: **v0.11.0** (2026-12-20), shown at the bottom left of the title screen.
 
+- 적 특성(돌연변이·이동·공격·속성)이 실제로 동작, 난이도가 높을수록 더 많이 켜짐 / Enemy traits now really work, more of them on higher difficulties
+- 새 적 효과음 20개 / 20 new enemy sounds
 - 스킬 변형 블록 7개 동작(쌍검 분신 등) / 7 skill modifiers now work, incl. the shadow twin
 - 아이템 카드에 끼면 바뀌는 체력·공격 숫자 / Item cards show real HP and ATK change
 - 보물 사냥꾼 접사·운 수치 고침 / Bounty affix and luck fixed
