@@ -3,6 +3,11 @@
 계속 테스트하면서 고치고 있습니다. 버전은 타이틀 화면 왼쪽 아래에 보입니다.
 The game is still being tested and updated. The version is shown at the bottom left of the title screen.
 
+## v0.11.6 — 2026-12-20
+
+- 영구 강화 '날 선 출발'이 시즌 2·3에서도 효과가 있습니다. 11·21층 여신이 주는 장비가 1단계부터 무기, 2단계부터 몸, 3단계부터 장신구까지 한 등급 높은 레어로 나옵니다. 전에는 시즌 1 시작 장비에만 적용됐습니다.
+  The Armed Start upgrade now also counts in Seasons 2 and 3: the Goddess's new gear on floors 11 and 21 comes one grade higher (Rare) — weapon from rank 1, armor from rank 2, trinket at rank 3. It used to affect only the Season 1 starting gear.
+
 ## v0.11.5 — 2026-12-20
 
 - 쌍검사가 왼칼로 막습니다: 왼손(PC는 D, 모바일은 왼칼 버튼)을 짧게 누르면 왼칼 베기, 꾹 누르면 왼칼을 세워 앞에서 오는 피해를 60% 막습니다(이동 70%). 막는 동안에도 오른칼로 찌를 수 있습니다(조금 느리게).
