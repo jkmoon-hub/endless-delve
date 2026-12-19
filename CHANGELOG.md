@@ -3,6 +3,11 @@
 계속 테스트하면서 고치고 있습니다. 버전은 타이틀 화면 왼쪽 아래에 보입니다.
 The game is still being tested and updated. The version is shown at the bottom left of the title screen.
 
+## v0.11.3 — 2026-12-20
+
+- 쌍검사의 칼소리가 시즌마다 다릅니다: 시즌 1 거친 쇠칼이 가죽을 베는 "촥", 시즌 2 은빛 칼날이 종 음계로 울리는 "칭"(왼칼 라·오른칼 레, 번갈아 베면 짧은 선율), 시즌 3 무거운 마법 검이 비늘에 부딪혀 불꽃 튀는 "캉". 박자가 오를수록 조금 더 날카롭고 힘 있게.
+  The Dual Blades now sound different each season: a rough iron slash, a silvery ringing blade tuned to the bells, and a heavy magic sword sparking off dragon scales.
+
 ## v0.11.2 — 2026-12-20
 
 - 쌍검사의 박자 게이지(12칸)가 다시 보입니다. 미니맵을 옮길 때 빠졌던 것을 미니맵 바로 아래에 되살렸고, 10칸부터 붉게 빛납니다.
