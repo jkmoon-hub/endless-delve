@@ -3,6 +3,11 @@
 계속 테스트하면서 고치고 있습니다. 버전은 타이틀 화면 왼쪽 아래에 보입니다.
 The game is still being tested and updated. The version is shown at the bottom left of the title screen.
 
+## v0.11.2 — 2026-12-20
+
+- 쌍검사의 박자 게이지(12칸)가 다시 보입니다. 미니맵을 옮길 때 빠졌던 것을 미니맵 바로 아래에 되살렸고, 10칸부터 붉게 빛납니다.
+  The Dual Blades' 12-step beat gauge is back, right under the minimap, glowing from beat 10.
+
 ## v0.11.1 — 2026-12-20
 
 - 적을 연달아 잡으면 처치 소리가 박자에 맞춰 하나의 타악기 연주가 됩니다. 시즌마다 장르가 다릅니다: 시즌 1 풍물(꽹과리·장구·북·징), 시즌 2 종 멜로디 아래 탬버린·핸드벨, 시즌 3 판타지 영화 북(팀파니·전쟁 북·공).
