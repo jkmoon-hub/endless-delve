@@ -70,9 +70,10 @@ Each season ends with a final boss whose lethal attacks you must learn to counte
 
 ## 업데이트 · Updates
 
-계속 테스트하면서 고치고 있습니다. 지금 버전은 **v0.11.3** (2026-12-20)이고, 타이틀 화면 왼쪽 아래에 보입니다.
-Still in testing and updated often. Current version: **v0.11.3** (2026-12-20), shown at the bottom left of the title screen.
+계속 테스트하면서 고치고 있습니다. 지금 버전은 **v0.11.4** (2026-12-20)이고, 타이틀 화면 왼쪽 아래에 보입니다.
+Still in testing and updated often. Current version: **v0.11.4** (2026-12-20), shown at the bottom left of the title screen.
 
+- 여러 적을 한 번에 치면 가까운 적부터 차례로 쓰러짐(멀수록 피해 조금 줄어듦) / Multi-hits land nearest first, packs fall one after another
 - 쌍검 칼소리가 시즌마다 다름(쇠칼 · 은빛 종 칼날 · 마법 검) / Dual Blades sound different each season
 - 쌍검사 박자 게이지가 미니맵 아래에 다시 보임 / The Dual Blades' beat gauge is back under the minimap
 - 연달아 잡으면 처치 소리가 박자 맞춘 타악기 연주로(시즌 1 풍물 · 2 종과 탬버린 · 3 판타지 북) / Chained kills play as a percussion piece on the beat, a different genre each season

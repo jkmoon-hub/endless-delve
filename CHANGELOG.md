@@ -3,6 +3,15 @@
 계속 테스트하면서 고치고 있습니다. 버전은 타이틀 화면 왼쪽 아래에 보입니다.
 The game is still being tested and updated. The version is shown at the bottom left of the title screen.
 
+## v0.11.4 — 2026-12-20
+
+- 한 번에 여러 적을 치면 가까운 적부터 차례로 맞고 쓰러집니다("타다닥"). 뒤로 갈수록 피해가 조금씩 줄어듭니다(최저 65%). 처치 타악기 소리도 그 순서대로 울립니다.
+  Hitting several enemies at once now lands from the nearest outward, so packs fall one after another instead of all in one frame. Each enemy further along takes a little less damage (down to 65%), and the kill percussion follows that order.
+- 화상·출혈·저주 같은 지속 피해가 적마다 조금씩 어긋난 박자로 들어가, 무리가 한 틱에 한꺼번에 쓰러지지 않습니다.
+  Damage over time ticks slightly out of step on each enemy, so a whole pack no longer drops on the same tick.
+- 화면 밖에서 영웅과 상관없이 사라지는 적(시간 끝·자폭)은 처치 소리를 내지 않습니다.
+  Enemies that vanish off-screen on their own no longer make kill sounds.
+
 ## v0.11.3 — 2026-12-20
 
 - 쌍검사의 칼소리가 시즌마다 다릅니다: 시즌 1 거친 쇠칼이 가죽을 베는 "촥", 시즌 2 은빛 칼날이 종 음계로 울리는 "칭"(왼칼 라·오른칼 레, 번갈아 베면 짧은 선율), 시즌 3 무거운 마법 검이 비늘에 부딪혀 불꽃 튀는 "캉". 박자가 오를수록 조금 더 날카롭고 힘 있게.
