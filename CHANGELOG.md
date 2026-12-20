@@ -3,6 +3,11 @@
 계속 테스트하면서 고치고 있습니다. 버전은 타이틀 화면 왼쪽 아래에 보입니다.
 The game is still being tested and updated. The version is shown at the bottom left of the title screen.
 
+## v0.14.3 — 2026-12-20
+
+- 시즌 1 드럼 모드가 처음부터 켜져 있습니다. 끄려면 일시정지 → 옵션에서 누르세요(끈 설정은 기억합니다).
+  Season 1 Drum Mode is now on by default. Turn it off from Pause → Options; your choice is remembered.
+
 ## v0.14.2 — 2026-12-20
 
 - 마법사가 기술을 쓸 때 나던 호른 같은 '벙' 소리를 바꿨습니다. 이제 공기가 '툭' 터지고 어두운 바람에 수정 가루가 흩어지는 소리가 납니다. 드럼 모드에서는 박자에 맞춘 스플래시 심벌 '치잉'이 납니다.
