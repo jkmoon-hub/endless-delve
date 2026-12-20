@@ -3,6 +3,11 @@
 계속 테스트하면서 고치고 있습니다. 버전은 타이틀 화면 왼쪽 아래에 보입니다.
 The game is still being tested and updated. The version is shown at the bottom left of the title screen.
 
+## v0.13.1 — 2026-12-20
+
+- 시즌 2·3 장비의 체력 보너스를 크게 줄였습니다. v0.13.0에서는 가만히 서 있어도 쓰러지지 않을 만큼 단단했는데, 이제 보통 난이도 11층에서 쫄몹에게 여덟 대 안팎을 맞으면 쓰러집니다. 공격력은 그대로라 쫄몹은 여전히 서너 대에 잡힙니다.
+  Season 2 and 3 gear gives much less health. In v0.13.0 you could stand still and never fall; now on Normal at floor 11, about eight hits from regular foes will take you down. Attack is unchanged, so regular foes still drop in three or four hits.
+
 ## v0.13.0 — 2026-12-20
 
 - 시즌 2·3 장비가 적이 강해진 만큼 함께 강해집니다. 11층·21층에 들어서자마자 쓰러지던 일이 없어지고, 여신이 준 장비만으로도 쫄몹을 서너 대에 잡고 버틸 수 있습니다.
