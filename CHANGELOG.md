@@ -3,6 +3,13 @@
 계속 테스트하면서 고치고 있습니다. 버전은 타이틀 화면 왼쪽 아래에 보입니다.
 The game is still being tested and updated. The version is shown at the bottom left of the title screen.
 
+## v0.14.1 — 2026-12-20
+
+- 시즌 1 드럼 모드를 록 드럼으로 다시 만들었습니다. 펀치 있는 킥, '빡' 하는 스네어, 크게 울리는 탐, 넓은 크래시. 보스전에서는 라이드 벨이 박자를 잡습니다.
+  Season 1 Drum Mode is now a rock kit: punchy kick, cracking snare, big toms and wide crashes, with a ride bell keeping time in boss fights.
+- 방패는 킥 더블과 플로어탐, 쌍검은 스네어 롤과 플램, 마법사의 저주는 8분·16분 하이햇. 싸움이 이어지는 동안에는 빈 박을 작게 받쳐 리듬이 끊기지 않습니다.
+  Shield plays double kicks and floor toms, Dual Blades roll and flam the snare, the Mage's curses tick the hi-hat. While a fight is on, soft fills keep the groove going between hits.
+
 ## v0.14.0 — 2026-12-20
 
 - 새 옵션 '시즌 1 드럼 모드'(일시정지 → 옵션, 기본은 꺼짐). 켜면 1~10층에서 적을 치고 쓰러뜨리는 소리가 드럼 연주가 됩니다.
