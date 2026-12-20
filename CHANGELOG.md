@@ -3,6 +3,21 @@
 계속 테스트하면서 고치고 있습니다. 버전은 타이틀 화면 왼쪽 아래에 보입니다.
 The game is still being tested and updated. The version is shown at the bottom left of the title screen.
 
+## v0.14.0 — 2026-12-20
+
+- 새 옵션 '시즌 1 드럼 모드'(일시정지 → 옵션, 기본은 꺼짐). 켜면 1~10층에서 적을 치고 쓰러뜨리는 소리가 드럼 연주가 됩니다.
+  New option: Season 1 Drum Mode (Pause → Options, off by default). On floors 1–10, every hit and kill becomes part of a drum groove.
+  - 박자에 맞춰 1·3박은 킥, 2·4박은 스네어, 그 사이는 하이햇이 나서 아무렇게나 쳐도 비트가 됩니다.
+    Hits snap to the beat — kick on 1 and 3, snare on 2 and 4, hi-hats in between — so even wild swings make a groove.
+  - 작은 적은 밝은 림, 큰 적일수록 낮은 탐, 레어는 플로어 탐, 보스는 팀파니. 쇠붙이·뼈·가죽 같은 몸에 따라 울림도 다릅니다.
+    Small foes ring bright, bigger ones drop to deeper toms, rares to floor toms, bosses to timpani — and metal, bone or hide each sound different.
+  - 때리면 작게, 쓰러뜨리면 크게. 4·8킬은 탐 필인, 16킬마다 크래시.
+    Hits are soft ghost notes, kills are accents. 4 and 8 kills roll a tom fill; every 16th crashes.
+  - 방패는 묵직한 킥과 탐, 쌍검은 스네어 롤, 마법사의 저주는 하이햇과 셰이커.
+    The Shield pounds kicks and toms, the Dual Blades roll the snare, the Mage's curses tick on hi-hat and shaker.
+  - 드럼 모드에서는 배경음악을 조금 낮춰 영웅이 치는 드럼이 앞에 나옵니다.
+    Music sits a little lower in Drum Mode so your drumming leads.
+
 ## v0.13.1 — 2026-12-20
 
 - 시즌 2·3 장비의 체력 보너스를 크게 줄였습니다. v0.13.0에서는 가만히 서 있어도 쓰러지지 않을 만큼 단단했는데, 이제 보통 난이도 11층에서 쫄몹에게 여덟 대 안팎을 맞으면 쓰러집니다. 공격력은 그대로라 쫄몹은 여전히 서너 대에 잡힙니다.
