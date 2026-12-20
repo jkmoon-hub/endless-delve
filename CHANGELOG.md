@@ -3,6 +3,15 @@
 계속 테스트하면서 고치고 있습니다. 버전은 타이틀 화면 왼쪽 아래에 보입니다.
 The game is still being tested and updated. The version is shown at the bottom left of the title screen.
 
+## v0.13.0 — 2026-12-20
+
+- 시즌 2·3 장비가 적이 강해진 만큼 함께 강해집니다. 11층·21층에 들어서자마자 쓰러지던 일이 없어지고, 여신이 준 장비만으로도 쫄몹을 서너 대에 잡고 버틸 수 있습니다.
+  Season 2 and 3 gear now grows with the enemies. You no longer drop the moment you reach floor 11 or 21 — the Goddess's starter gear takes down regular foes in three or four hits and lets you hold your ground.
+- 쉬움 난이도를 시즌마다 같은 흐름으로 다시 맞췄습니다. 시즌의 1~5층은 그 시즌 장비만 걸쳐도 넘길 수 있고, 6~10층은 층마다 조금씩 세져 장비를 잘 맞출수록 유리합니다.
+  Easy now follows the same arc in every season: floors 1–5 of a season are fine in any of that season's gear, and floors 6–10 ramp up so a well-chosen loadout pays off.
+- 쌍검의 시즌 장비 추가 공격 보너스를 뺐습니다(이미 충분히 빨리 잡습니다).
+  Removed the Dual Blades' extra attack bonus on season gear — they already cut through fast enough.
+
 ## v0.12.1 — 2026-12-20
 
 - 마법사·쌍검사 필살기 때 화면 왼쪽 절반이 붉게 물들던 것을 고쳤습니다. 이제 화면 둘레에 영웅 색의 얇은 테가 고르게 둘러지고, 켜지는 순간 한 번 번쩍한 뒤 은은해집니다.
