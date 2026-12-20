@@ -70,9 +70,10 @@ Each season ends with a final boss whose lethal attacks you must learn to counte
 
 ## 업데이트 · Updates
 
-계속 테스트하면서 고치고 있습니다. 지금 버전은 **v0.14.1** (2026-12-20)이고, 타이틀 화면 왼쪽 아래에 보입니다.
-Still in testing and updated often. Current version: **v0.14.1** (2026-12-20), shown at the bottom left of the title screen.
+계속 테스트하면서 고치고 있습니다. 지금 버전은 **v0.14.2** (2026-12-20)이고, 타이틀 화면 왼쪽 아래에 보입니다.
+Still in testing and updated often. Current version: **v0.14.2** (2026-12-20), shown at the bottom left of the title screen.
 
+- 마법사 기술 시전 소리 새로(드럼 모드에서는 스플래시 심벌) / New Mage cast sound (splash cymbal in Drum Mode)
 - 드럼 모드를 록 드럼으로 다시 만듦 / Drum Mode is now a rock kit
 - 새 옵션 시즌 1 드럼 모드: 치고 쓰러뜨리는 소리가 박자에 맞춘 드럼 연주가 됨 / New Season 1 Drum Mode: hits and kills play a drum groove
 - 시즌 2·3 장비 체력 보너스를 줄임(보통 11층 쫄몹 약 8대에 쓰러짐) / Season 2–3 gear gives much less health

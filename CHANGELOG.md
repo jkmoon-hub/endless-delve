@@ -3,6 +3,11 @@
 계속 테스트하면서 고치고 있습니다. 버전은 타이틀 화면 왼쪽 아래에 보입니다.
 The game is still being tested and updated. The version is shown at the bottom left of the title screen.
 
+## v0.14.2 — 2026-12-20
+
+- 마법사가 기술을 쓸 때 나던 호른 같은 '벙' 소리를 바꿨습니다. 이제 공기가 '툭' 터지고 어두운 바람에 수정 가루가 흩어지는 소리가 납니다. 드럼 모드에서는 박자에 맞춘 스플래시 심벌 '치잉'이 납니다.
+  The Mage's skill cast no longer sounds like a low horn. It's now a soft burst of air with a dark rush and scattered crystal sparkle — and in Drum Mode, an on-beat splash cymbal.
+
 ## v0.14.1 — 2026-12-20
 
 - 시즌 1 드럼 모드를 록 드럼으로 다시 만들었습니다. 펀치 있는 킥, '빡' 하는 스네어, 크게 울리는 탐, 넓은 크래시. 보스전에서는 라이드 벨이 박자를 잡습니다.
