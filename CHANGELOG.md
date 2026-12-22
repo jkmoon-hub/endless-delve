@@ -3,6 +3,11 @@
 계속 테스트하면서 고치고 있습니다. 버전은 타이틀 화면 왼쪽 아래에 보입니다.
 The game is still being tested and updated. The version is shown at the bottom left of the title screen.
 
+## v0.14.4 — 2026-12-22
+
+- 전설 효과 '한 칸 심장'이 최대 체력을 1로 만들던 것을 3분의 1로 줄이도록 바꿨습니다. 1.2초마다 피해 한 번을 막는 막은 그대로입니다.
+  The Glass Heart legendary now cuts your max HP to a third instead of dropping it to 1. It still blocks one hit every 1.2 seconds.
+
 ## v0.14.3 — 2026-12-20
 
 - 시즌 1 드럼 모드가 처음부터 켜져 있습니다. 끄려면 일시정지 → 옵션에서 누르세요(끈 설정은 기억합니다).

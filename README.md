@@ -70,9 +70,10 @@ Each season ends with a final boss whose lethal attacks you must learn to counte
 
 ## 업데이트 · Updates
 
-계속 테스트하면서 고치고 있습니다. 지금 버전은 **v0.14.3** (2026-12-20)이고, 타이틀 화면 왼쪽 아래에 보입니다.
-Still in testing and updated often. Current version: **v0.14.3** (2026-12-20), shown at the bottom left of the title screen.
+계속 테스트하면서 고치고 있습니다. 지금 버전은 **v0.14.4** (2026-12-22)이고, 타이틀 화면 왼쪽 아래에 보입니다.
+Still in testing and updated often. Current version: **v0.14.4** (2026-12-22), shown at the bottom left of the title screen.
 
+- 전설 '한 칸 심장'이 체력을 1이 아니라 3분의 1로 줄임 / Glass Heart now cuts max HP to a third, not 1
 - 시즌 1 드럼 모드가 기본으로 켜짐 / Drum Mode on by default
 - 마법사 기술 시전 소리 새로(드럼 모드에서는 스플래시 심벌) / New Mage cast sound (splash cymbal in Drum Mode)
 - 드럼 모드를 록 드럼으로 다시 만듦 / Drum Mode is now a rock kit
