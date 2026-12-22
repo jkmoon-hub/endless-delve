@@ -3,6 +3,11 @@
 계속 테스트하면서 고치고 있습니다. 버전은 타이틀 화면 왼쪽 아래에 보입니다.
 The game is still being tested and updated. The version is shown at the bottom left of the title screen.
 
+## v0.16.0 — 2026-12-22
+
+- 시작을 누르면 54초짜리 오프닝 영상이 나옵니다. 오른쪽 아래 '건너뛰기'나 Esc·Enter·스페이스로 언제든 넘길 수 있습니다. 데이터 절약 모드이거나 영상을 받지 못하면 바로 타이틀로 갑니다.
+  A 54-second opening video now plays when you press Start. Skip it any time with the Skip button or Esc, Enter or Space. With data saver on, or if the video can't load, the game goes straight to the title.
+
 ## v0.15.0 — 2026-12-22
 
 - 쌍검이 느리고 묵직해졌습니다. 왼칼과 오른칼 쿨이 각각 2초라 1초마다 번갈아 베고, 한 대 피해는 3배입니다(왼칼 2.4배, 오른칼 3.6배). 초당 피해는 전과 거의 같고, 베는 범위는 넓어졌습니다.

@@ -70,9 +70,10 @@ Each season ends with a final boss whose lethal attacks you must learn to counte
 
 ## 업데이트 · Updates
 
-계속 테스트하면서 고치고 있습니다. 지금 버전은 **v0.15.0** (2026-12-22)이고, 타이틀 화면 왼쪽 아래에 보입니다.
-Still in testing and updated often. Current version: **v0.15.0** (2026-12-22), shown at the bottom left of the title screen.
+계속 테스트하면서 고치고 있습니다. 지금 버전은 **v0.16.0** (2026-12-22)이고, 타이틀 화면 왼쪽 아래에 보입니다.
+Still in testing and updated often. Current version: **v0.16.0** (2026-12-22), shown at the bottom left of the title screen.
 
+- 시작할 때 오프닝 영상(건너뛰기 있음) / Opening video on start, with a Skip button
 - 쌍검이 느리고 묵직하게: 1초마다 번갈아 베고 한 대 피해 3배, 베는 범위 넓어짐 / Dual Blades swing slower but hit 3× harder, with wider sweeps
 - 쌍검 소리(훅·챙·푹)와 필살기 그림 새로 / New Dual Blades sounds and ultimate art
 - 전설 '한 칸 심장'이 체력을 1이 아니라 3분의 1로 줄임 / Glass Heart now cuts max HP to a third, not 1
