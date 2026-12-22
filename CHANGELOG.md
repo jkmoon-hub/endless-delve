@@ -3,6 +3,17 @@
 계속 테스트하면서 고치고 있습니다. 버전은 타이틀 화면 왼쪽 아래에 보입니다.
 The game is still being tested and updated. The version is shown at the bottom left of the title screen.
 
+## v0.15.0 — 2026-12-22
+
+- 쌍검이 느리고 묵직해졌습니다. 왼칼과 오른칼 쿨이 각각 2초라 1초마다 번갈아 베고, 한 대 피해는 3배입니다(왼칼 2.4배, 오른칼 3.6배). 초당 피해는 전과 거의 같고, 베는 범위는 넓어졌습니다.
+  The Dual Blades are slower and heavier. Each hand now has a 2-second cooldown, so you swing about once a second, and every hit deals 3× the damage (left 2.4×, right 3.6×). Damage per second is about the same, and both sweeps are wider.
+- 박자는 한 대에 2씩 오르고 2초 동안 이어집니다.
+  Each hit now builds 2 beats, and beats last 2 seconds.
+- 칼 소리를 새로 만들었습니다. 휘두르면 바람 가르는 '훅', 금속 적은 '챙', 나머지 적은 둔탁한 '푹'.
+  New blade sounds: a rush of wind on the swing, a steel clang on metal foes, and a dull thud on everything else.
+- 쌍검 필살기의 원색 X자를 강철빛과 구리빛 칼자국으로 다시 그렸습니다. 겹박의 X자도 같은 그림으로 바꿨습니다.
+  The Dual Blades ultimate has new art: steel and copper slashes replace the bright X. The trance cross uses it too.
+
 ## v0.14.4 — 2026-12-22
 
 - 전설 효과 '한 칸 심장'이 최대 체력을 1로 만들던 것을 3분의 1로 줄이도록 바꿨습니다. 1.2초마다 피해 한 번을 막는 막은 그대로입니다.

@@ -70,9 +70,11 @@ Each season ends with a final boss whose lethal attacks you must learn to counte
 
 ## 업데이트 · Updates
 
-계속 테스트하면서 고치고 있습니다. 지금 버전은 **v0.14.4** (2026-12-22)이고, 타이틀 화면 왼쪽 아래에 보입니다.
-Still in testing and updated often. Current version: **v0.14.4** (2026-12-22), shown at the bottom left of the title screen.
+계속 테스트하면서 고치고 있습니다. 지금 버전은 **v0.15.0** (2026-12-22)이고, 타이틀 화면 왼쪽 아래에 보입니다.
+Still in testing and updated often. Current version: **v0.15.0** (2026-12-22), shown at the bottom left of the title screen.
 
+- 쌍검이 느리고 묵직하게: 1초마다 번갈아 베고 한 대 피해 3배, 베는 범위 넓어짐 / Dual Blades swing slower but hit 3× harder, with wider sweeps
+- 쌍검 소리(훅·챙·푹)와 필살기 그림 새로 / New Dual Blades sounds and ultimate art
 - 전설 '한 칸 심장'이 체력을 1이 아니라 3분의 1로 줄임 / Glass Heart now cuts max HP to a third, not 1
 - 시즌 1 드럼 모드가 기본으로 켜짐 / Drum Mode on by default
 - 마법사 기술 시전 소리 새로(드럼 모드에서는 스플래시 심벌) / New Mage cast sound (splash cymbal in Drum Mode)
@@ -85,7 +87,6 @@ Still in testing and updated often. Current version: **v0.14.4** (2026-12-22), s
 - 영구 강화 '날 선 출발'이 시즌 2·3 여신 장비도 한 등급 올림 / Armed Start upgrade now also upgrades the Goddess's Season 2·3 gear
 - 쌍검사 왼칼 막기(꾹 누르기)·받아치기 / Dual Blades: hold left to guard, parry on time
 - 여러 적을 한 번에 치면 가까운 적부터 차례로 쓰러짐(멀수록 피해 조금 줄어듦) / Multi-hits land nearest first, packs fall one after another
-- 쌍검 칼소리가 시즌마다 다름(쇠칼 · 은빛 종 칼날 · 마법 검) / Dual Blades sound different each season
 - 쌍검사 박자 게이지가 미니맵 아래에 다시 보임 / The Dual Blades' beat gauge is back under the minimap
 - 연달아 잡으면 처치 소리가 박자 맞춘 타악기 연주로(시즌 1 풍물 · 2 종과 탬버린 · 3 판타지 북) / Chained kills play as a percussion piece on the beat, a different genre each season
 - 적 특성(돌연변이·이동·공격·속성)이 실제로 동작, 난이도가 높을수록 더 많이 켜짐 / Enemy traits now really work, more of them on higher difficulties
